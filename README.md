@@ -1,189 +1,61 @@
-# SA-Mem-Research
+# SA-Mem-M1
 
-Code for AAAI Research Track. This README currently only documents the LoCoMo running scripts.
+This release contains the frozen SA-Mem memory construction and retrieval experiments for LongMemEval-S and LoCoMo. M1 makes one GPT-4o-mini extraction request per MemBlock. It records event descriptions, verbatim temporal expressions, and source turns. Local resolution preserves the distinction between session time and event time.
 
-Run all commands from the project root:
+## Setup
 
-```bash
-cd /data/wjl/SA-Mem-Research
-```
-
-Set API configuration by environment variables or CLI flags:
+Use Python 3.10 on Linux with SQLite FTS5. The frozen retrieval settings use two pinned MiniLM model revisions. Model weights are obtained from Hugging Face on initial setup.
 
 ```bash
-export OPENAI_API_KEY="YOUR_KEY"
-export OPENAI_BASE_URL="YOUR_OPENAI_COMPATIBLE_BASE_URL"  # optional
+python -m pip install -r requirements.txt
+python -m unittest experiments.test_rebuild_memblock
+cp .env.example .env
 ```
 
-If memory blocks have not been built yet, run:
+Set `TSM_JUDGE_API_KEY` in the environment or in the ignored `.env` for the RelayRouter experiment runner. Set `OPENAI_API_KEY` for the standalone M1 builder when using its default OpenAI route. Input datasets are available from the [LongMemEval](https://github.com/xiaowu0162/LongMemEval) and [LoCoMo](https://github.com/snap-research/locomo) repositories.
+
+## LongMemEval-S frozen pipeline
+
+The 512-token user threshold and 2,400-token serialized dialogue threshold preserve complete dialogue rounds. A single oversized round stays intact. H1 applies the local temporal filter, fuses the BM25 and dense event rankings using RRF with `k=60`, and reranks up to 40 candidates with a MiniLM cross-encoder. The structured Reader sees the five highest-ranked complete dialogue blocks. Both judges score only the final answer.
 
 ```bash
-python build_stage_locomo.py \
-  --raw-data-file /path/to/locomo.json \
-  --run-id locomo \
-  --limit-conversations -1
+python -c 'from experiments.evaluate_locomo_htm import DenseEncoder; DenseEncoder(None, "cpu", download=True)'
+python -m experiments.prepare_lme_buffer_expansion prepare \
+  --data data/longmemeval_s_cleaned.json --shards 5 --dialogue-limit 2400
+python -m experiments.prepare_lme_buffer_expansion freeze
+python -m experiments.prepare_lme_buffer_expansion build --shards 5 --workers 9
+python -m experiments.prepare_lme_buffer_expansion offline --shards 5
+python -m experiments.prepare_lme_buffer_expansion qa --shards 5
+python -m experiments.prepare_lme_buffer_expansion judge-tsm --shards 5
 ```
 
-The following stages assume the build output is under `out/locomo/`.
+Repeat the same command to resume from checkpoints. The `prepare` stage reproduces the original five 100-question partitions from the benchmark and the frozen seeds. If a compatible smaller evaluation is present under the same run directory, the larger evaluation reuses its completed retrieval and exact-request API results.
 
-## Retrieval
+Build and retrieval outputs appear under `out/first_round_20261219/lme_buffer_expansion`. The 500-question summary is under `evaluation_500`, with the GPT-4.1-mini evaluation under `evaluation_500/tsm_gpt41_mini`. The archived 100-question boundary and Reader ablations remain available in the `evaluate_lme100_*` modules and consume their corresponding earlier run artifacts.
 
-LoCoMo retrieval uses:
+## LoCoMo MiniLM reranking and lightweight HTM ablation
+
+The package includes the 888 frozen LoCoMo block spans as numeric turn offsets and identifiers. Place the original `locomo10.json` at `data/locomo10.json`.
 
 ```bash
-python retrieval/retrieve_stage_enhanced_locomo.py
+python -m experiments.prepare_locomo_m1 --data data/locomo10.json
+python -m experiments.rebuild_memblock \
+  --cohort out/locomo-all-user/cohort.json --dataset locomo \
+  --api-route relayrouter --output-dir out/locomo-m1/locomo_m1 --resume
+
+python -m experiments.evaluate_locomo_rerank \
+  --cohort out/locomo-all-user/cohort.json --m1-root out/locomo-m1 --device cpu
+
+python -m experiments.evaluate_locomo_htm --arm all --download-dense-model \
+  --cohort out/locomo-all-user/cohort.json --m1-root out/locomo-m1
 ```
 
-### Baseline
+| Experiment | Module | Configurations |
+| --- | --- | --- |
+| MiniLM reranking | `experiments.evaluate_locomo_rerank` | A uses the fixed lexical candidates in retrieval order. B reranks the same candidates. |
+| Lightweight HTM | `experiments.evaluate_locomo_htm` | BM25 Top-20 and C (BM25 Top-40), D (BM25 prefix plus dense event candidates), E (D plus one-hop graph expansion) |
+| Paired HTM QA | `experiments.evaluate_locomo_htm_qa --run` | Scores the selected configurations after the offline comparisons complete. |
 
-Baseline is the plain vector retrieval setting.
+Lightweight HTM uses local SQLite and an event adjacency list. The LoCoMo ablation preserves its BM25 prefix and combines dense and graph additions in E. H1 on LongMemEval-S directly fuses lexical and dense rankings and does not traverse the graph. The historical LoCoMo comparison and paired Reader latency replay require the original archived A/B inputs.
 
-```bash
-python retrieval/retrieve_stage_enhanced_locomo.py \
-  --mode baseline \
-  --raw-data-file /path/to/locomo.json \
-  --run-id locomo \
-  --overwrite
-```
-
-Output:
-
-```text
-out/locomo/retrieval_baseline.jsonl
-out/locomo/retrieval_baseline.csv
-```
-
-### Time Filtering
-
-Time filtering corresponds to the code's `enhanced` mode. It enables query parsing and temporal/metadata filtering.
-
-```bash
-python retrieval/retrieve_stage_enhanced_locomo.py \
-  --mode enhanced \
-  --raw-data-file /path/to/locomo.json \
-  --run-id locomo \
-  --overwrite
-```
-
-Output:
-
-```text
-out/locomo/retrieval_enhanced.jsonl
-out/locomo/retrieval_enhanced.csv
-```
-
-### Time Filtering + Graph Expansion
-
-This uses `enhanced` mode and additionally enables graph expansion.
-
-```bash
-python retrieval/retrieve_stage_enhanced_locomo.py \
-  --mode enhanced \
-  --raw-data-file /path/to/locomo.json \
-  --run-id locomo \
-  --graph-expand \
-  --graph-min-score 0.7 \
-  --graph-limit 200 \
-  --graph-hops 1 \
-  --overwrite \
-  --output-suffix graph
-```
-
-Output:
-
-```text
-out/locomo/retrieval_enhanced_graph.jsonl
-out/locomo/retrieval_enhanced_graph.csv
-```
-
-Useful retrieval options:
-
-- `--raw-data-file`: LoCoMo data file.
-- `--run-id`: output directory name under `out/`.
-- `--final-content-file`: manually specify memory blocks if not using `out/<run-id>/final_boxes_content.jsonl`.
-- `--output-dir`: manually specify output directory.
-- `--output-suffix`: append a suffix to output filenames.
-- `--limit-conversations`: run only part of the dataset.
-- `--overwrite`: remove existing retrieval output before writing.
-
-## Generation
-
-Generate answers with the retrieval file you want to test.
-
-### From Baseline Retrieval
-
-```bash
-python generate_stage_locomo.py \
-  --run-id locomo \
-  --raw-data-file /path/to/locomo.json \
-  --retrieval-file out/locomo/retrieval_baseline.jsonl \
-  --answer-topn 5 \
-  --text-modes content \
-  --output-suffix baseline
-```
-
-### From Time Filtering Retrieval
-
-```bash
-python generate_stage_locomo.py \
-  --run-id locomo \
-  --raw-data-file /path/to/locomo.json \
-  --retrieval-file out/locomo/retrieval_enhanced.jsonl \
-  --answer-topn 5 \
-  --text-modes content \
-  --output-suffix time_filtering
-```
-
-### From Time Filtering + Graph Expansion Retrieval
-
-```bash
-python generate_stage_locomo.py \
-  --run-id locomo \
-  --raw-data-file /path/to/locomo.json \
-  --retrieval-file out/locomo/retrieval_enhanced_graph.jsonl \
-  --answer-topn 5 \
-  --text-modes content \
-  --use-graph-context \
-  --output-suffix graph
-```
-
-Useful generation options:
-
-- `--answer-topn`: number of retrieved memory blocks used for answering.
-- `--text-modes`: usually `content`; also supports `event`, `content_trace_event`, and `trace_event`.
-- `--provider openai|ollama`: choose generation provider.
-- `--llm-model`, `--api-key`, `--base-url`: model/API overrides.
-- `--use-graph-context`: inject graph context when using graph-expanded retrieval results.
-- `--graph-context-categories`: only inject graph context for selected LoCoMo categories, e.g. `3,4`.
-
-## Evaluation
-
-Evaluate any generated LoCoMo result file:
-
-```bash
-python evaluate_locomo.py \
-  --run-id locomo \
-  --generation-file out/locomo/generation_results_locomo_time_filtering.jsonl
-```
-
-For LLM-as-judge evaluation:
-
-```bash
-python evaluate_locomo.py \
-  --run-id locomo \
-  --generation-file out/locomo/generation_results_locomo_time_filtering.jsonl \
-  --use-llm-judge
-```
-
-Useful evaluation options:
-
-- `--generation-file`: generation result JSONL to evaluate.
-- `--sample-size`: evaluate only the first N samples.
-- `--eval-output`: custom detailed evaluation output path.
-- `--summary-output`: custom summary output path.
-
-## HaluMem B0/B1 baseline
-
-The isolated HaluMem B0/B1 code snapshots and results are documented in:
-
-[experiments/halumem_b0_b1/](experiments/halumem_b0_b1/)
+The LoCoMo Mem0-style judging prompt is attributed to [Mem0 evaluation code](https://github.com/mem0ai/mem0/blob/393a4fd5/evaluation/metrics/llm_judge.py). The LME GPT-4.1-mini judge follows the LongMemEval templates documented in [TSM, Appendix A.4](https://aclanthology.org/2026.findings-acl.1496.pdf).

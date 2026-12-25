@@ -35,9 +35,7 @@ class SimpleRetriever:
         graph_expand: bool = False,
         graph_min_score: float = 0.7,
         graph_limit: int = 200,
-        graph_hops: int | None = None,
         graph_include_relations: bool = True,
-        graph_person_relations: bool | None = None,
     ):
         mx = _mx()
         self.worker = worker
@@ -50,10 +48,7 @@ class SimpleRetriever:
         self.graph_expand = bool(graph_expand)
         self.graph_min_score = float(graph_min_score)
         self.graph_limit = int(graph_limit)
-        _ = graph_hops
         self.graph_include_relations = bool(graph_include_relations)
-        _ = graph_person_relations
-        self.graph_extract_source = str(mx.Config.GRAPH_EXTRACT_SOURCE or "event").strip().lower()
         self.graph: Optional[Any] = None
 
     def load(self):
@@ -209,70 +204,83 @@ class SimpleRetriever:
                 user_id=str(user_id),
                 block_ids=block_ids,
             )
-            all_event_ids = []
+            seed_event_ids: List[str] = []
+            seen_seed = set()
             for _, items in (events_by_block or {}).items():
                 for ev in items:
                     eid = ev.get("event_id")
-                    if eid:
-                        all_event_ids.append(str(eid))
+                    if not eid:
+                        continue
+                    eid_str = str(eid)
+                    if eid_str not in seen_seed:
+                        seed_event_ids.append(eid_str)
+                        seen_seed.add(eid_str)
 
             similar_edges = self.graph.get_similar_events_1hop(
                 user_id=str(user_id),
-                event_ids=all_event_ids,
+                event_ids=seed_event_ids,
                 min_score=self.graph_min_score,
                 limit=self.graph_limit,
             )
 
-            relations_by_block: Dict[str, List[Dict[str, Any]]] = {}
-            if self.graph_include_relations:
-                if self.graph_extract_source == "raw":
-                    relations_by_block = self.graph.get_relations_by_block_ids(
-                        user_id=str(user_id),
-                        block_ids=block_ids,
-                        limit=self.graph_limit,
-                    )
-                else:
-                    relations = self.graph.get_relations_by_event_ids(
-                        user_id=str(user_id),
-                        event_ids=all_event_ids,
-                        limit=self.graph_limit,
-                    )
-                    event_to_block: Dict[str, str] = {}
-                    for bid_str, evs in (events_by_block or {}).items():
-                        for ev in evs or []:
-                            eid = str(ev.get("event_id") or "").strip()
-                            if eid:
-                                event_to_block[eid] = str(bid_str)
-                    for rel in relations or []:
-                        eid = str(rel.get("event_id") or "").strip()
-                        bid_str = event_to_block.get(eid)
-                        if not bid_str:
-                            continue
-                        relations_by_block.setdefault(bid_str, []).append(rel)
-
-            events_to_edges: Dict[str, List[Dict[str, Any]]] = {}
+            seed_set = set(seed_event_ids)
+            edge_map: Dict[tuple, Dict[str, Any]] = {}
+            neighbor_ids: set[str] = set()
             for edge in similar_edges or []:
-                fe = str(edge.get("from_event_id") or "")
-                if fe:
-                    events_to_edges.setdefault(fe, []).append(edge)
+                a = str(edge.get("from_event_id") or "")
+                b = str(edge.get("to_event_id") or "")
+                if not a or not b:
+                    continue
+                left, right = (a, b) if a <= b else (b, a)
+                key = (left, right)
+                score = edge.get("score")
+                prev = edge_map.get(key)
+                if prev is None or (score is not None and score > prev.get("score", -1.0)):
+                    edge_map[key] = {
+                        "from_event_id": a,
+                        "to_event_id": b,
+                        "score": score,
+                    }
+                if a in seed_set and b not in seed_set:
+                    neighbor_ids.add(b)
+                if b in seed_set and a not in seed_set:
+                    neighbor_ids.add(a)
 
-            block_payload: Dict[str, Any] = {}
-            for bid in block_ids:
-                bid_str = str(bid)
-                evs = events_by_block.get(bid_str, []) if events_by_block else []
-                ev_ids = [str(e.get("event_id")) for e in evs if e.get("event_id")]
-                edges = []
-                for eid in ev_ids:
-                    edges.extend(events_to_edges.get(eid, []))
-                block_payload[bid_str] = {
-                    "events": evs,
-                    "similar_events": edges,
-                    "relations": relations_by_block.get(bid_str, []) if relations_by_block else [],
-                }
+            expanded_event_ids = [eid for eid in neighbor_ids if eid not in seed_set]
+            expanded_events = self.graph.get_events_by_ids(
+                user_id=str(user_id),
+                event_ids=expanded_event_ids,
+            )
+
+            relations: List[Dict[str, Any]] = []
+            if self.graph_include_relations:
+                relation_event_ids = list(seed_set | set(expanded_event_ids))
+                relations = self.graph.get_relations_by_event_ids(
+                    user_id=str(user_id),
+                    event_ids=relation_event_ids,
+                    limit=self.graph_limit,
+                )
+
+            rel_seen = set()
+            rel_out: List[Dict[str, Any]] = []
+            for rel in relations or []:
+                key = (
+                    str(rel.get("source") or ""),
+                    str(rel.get("relationship") or ""),
+                    str(rel.get("destination") or ""),
+                    str(rel.get("event_id") or ""),
+                )
+                if key in rel_seen:
+                    continue
+                rel_seen.add(key)
+                rel_out.append(rel)
 
             return {
                 "graph_enabled": True,
-                "block_graph": block_payload,
+                "seed_event_ids": seed_event_ids,
+                "expanded_events": expanded_events,
+                "similar_events": list(edge_map.values()),
+                "relations": rel_out,
             }
         except Exception as e:
             mx.logger.warning("⚠️ Graph expansion failed: %s", e)

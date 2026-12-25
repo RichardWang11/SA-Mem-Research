@@ -4,7 +4,6 @@ import csv
 import json
 import os
 import re
-import time
 from collections import defaultdict
 from typing import Any, Dict, List, Tuple
 
@@ -39,11 +38,7 @@ class AnswerGenerator:
             self.answer_topn_list = [answer_topn or mx.Config.ANSWER_TOP_N or mx.Config.TOP_K_RETRIEVE]
         self.text_modes = text_modes or mx.Config.GEN_TEXT_MODES
         self.trace_metrics = mx.Config.TRACE_METRICS
-        try:
-            self.encoding = tiktoken.encoding_for_model(mx.Config.LLM_MODEL)
-        except KeyError:
-            # Fallback for non-OpenAI model names.
-            self.encoding = tiktoken.get_encoding("cl100k_base")
+        self.encoding = tiktoken.encoding_for_model(mx.Config.LLM_MODEL)
 
         self.box_map: Dict[Any, Dict[int, str]] = {}
         self.qa_map: Dict[Any, List[Dict[str, Any]]] = {}
@@ -53,22 +48,10 @@ class AnswerGenerator:
         self.content_totals: Dict[Any, int] = defaultdict(int)
 
         self.aggregate: Dict[Tuple[str, str, str, str, int], Dict[str, float]] = defaultdict(
-            lambda: {
-                "f1_sum": 0.0,
-                "bleu_sum": 0.0,
-                "ctx_tokens_sum": 0.0,
-                "generation_latency_sum": 0.0,
-                "count": 0,
-            }
+            lambda: {"f1_sum": 0.0, "bleu_sum": 0.0, "ctx_tokens_sum": 0.0, "count": 0}
         )
         self.aggregate_by_category: Dict[Tuple[str, str, str, str, int, str], Dict[str, float]] = defaultdict(
-            lambda: {
-                "f1_sum": 0.0,
-                "bleu_sum": 0.0,
-                "ctx_tokens_sum": 0.0,
-                "generation_latency_sum": 0.0,
-                "count": 0,
-            }
+            lambda: {"f1_sum": 0.0, "bleu_sum": 0.0, "ctx_tokens_sum": 0.0, "count": 0}
         )
 
         self.conv_ctx_total: Dict[Tuple[str, Any], Dict[str, float]] = defaultdict(lambda: {"tokens": 0.0, "count": 0.0})
@@ -147,35 +130,23 @@ class AnswerGenerator:
                 if sid is None:
                     continue
 
-                features = b.get("features", {})
-                content_text = features.get("content_text", "")
-
-                # Build event-based text for event mode
+                # Build text from events since content_text doesn't exist
                 events = b.get("events", [])
                 event_descriptions = [e.get("description", "") for e in events if e.get("description")]
-                topic_kw = features.get("topic_kw_text", "")
+                topic_kw = b.get("features", {}).get("topic_kw_text", "")
 
+                # Combine topic keywords and event descriptions
                 text_parts = []
                 if topic_kw:
                     text_parts.append(f"Topics: {topic_kw}")
                 if event_descriptions:
                     text_parts.append("Events:\n" + "\n".join(f"- {desc}" for desc in event_descriptions))
-                event_text = "\n\n".join(text_parts) if text_parts else ""
 
-                # Store content text for content mode (fallback to event text if missing)
-                if not hasattr(self, "box_map_content"):
-                    self.box_map_content = {}
-                self.box_map_content.setdefault(sid, {})[bid] = content_text or event_text
+                text = "\n\n".join(text_parts) if text_parts else ""
 
-                # Store event text for event mode
-                if not hasattr(self, "box_map_event"):
-                    self.box_map_event = {}
-                self.box_map_event.setdefault(sid, {})[bid] = event_text
-
-                # Keep box_map for backward compatibility (defaults to content mode)
-                self.box_map.setdefault(sid, {})[bid] = content_text or event_text
+                self.box_map.setdefault(sid, {})[bid] = text
                 self.boxes_by_user.setdefault(sid, []).append({"block_id": bid, "coverage": b.get("coverage", {})})
-                self.content_totals[sid] += len(self.encoding.encode(content_text or event_text))
+                self.content_totals[sid] += len(self.encoding.encode(text))
 
     def _load_qa(self):
         mx = _mx()
@@ -249,189 +220,10 @@ class AnswerGenerator:
                 contexts.append(f"Events:\n{events_text}")
         return contexts
 
-    def _filter_expanded_events_for_context(self, expanded_events: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-        mx = _mx()
-        topk = getattr(mx.Config, "GRAPH_CONTEXT_EXPANDED_TOPK", None)
-        min_score = getattr(mx.Config, "GRAPH_CONTEXT_EXPANDED_MIN_SCORE", None)
-        if min_score is None:
-            min_score = 0.8
-
-        prepared: List[Dict[str, Any]] = []
-        for ev in expanded_events or []:
-            if not isinstance(ev, dict):
-                continue
-            score_raw = ev.get("graph_similarity_score")
-            score = None
-            try:
-                if score_raw is not None:
-                    score = float(score_raw)
-            except Exception:
-                score = None
-            q_score_raw = ev.get("query_similarity")
-            q_score = None
-            try:
-                if q_score_raw is not None:
-                    q_score = float(q_score_raw)
-            except Exception:
-                q_score = None
-            copied = dict(ev)
-            copied["graph_similarity_score"] = score
-            copied["query_similarity"] = q_score
-            prepared.append(copied)
-
-        total_count = len(prepared)
-        if min_score is not None:
-            prepared = [
-                ev for ev in prepared
-                if (
-                    (ev.get("query_similarity") is not None and float(ev.get("query_similarity")) >= float(min_score))
-                    or (
-                        ev.get("query_similarity") is None
-                        and ev.get("graph_similarity_score") is not None
-                        and float(ev.get("graph_similarity_score")) >= float(min_score)
-                    )
-                )
-            ]
-
-        prepared.sort(
-            key=lambda ev: (
-                -(
-                    float(ev.get("query_similarity"))
-                    if ev.get("query_similarity") is not None
-                    else (
-                        float(ev.get("graph_similarity_score"))
-                        if ev.get("graph_similarity_score") is not None
-                        else float("-inf")
-                    )
-                ),
-                str(ev.get("event_id") or ""),
-            )
-        )
-
-        if topk is not None:
-            prepared = prepared[: max(0, int(topk))]
-
-        stats = {
-            "expanded_events_total": total_count,
-            "expanded_events_kept": len(prepared),
-            "expanded_events_min_score": float(min_score) if min_score is not None else None,
-            "expanded_events_topk": int(topk) if topk is not None else None,
-        }
-        return prepared, stats
-
-    def _filter_person_relation_facts_for_context(
-        self,
-        person_relation_facts: List[Dict[str, Any]],
-    ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-        mx = _mx()
-        topk = getattr(mx.Config, "GRAPH_CONTEXT_EXPANDED_TOPK", None)
-        min_score = getattr(mx.Config, "GRAPH_CONTEXT_EXPANDED_MIN_SCORE", None)
-        if min_score is None:
-            min_score = 0.5
-
-        prepared: List[Dict[str, Any]] = []
-        total_count = 0
-        for item in person_relation_facts or []:
-            person = str(item.get("person") or "").strip()
-            facts = item.get("relation_facts") or []
-            if not person or not isinstance(facts, list):
-                continue
-            copied_facts: List[Dict[str, Any]] = []
-            for rel in facts:
-                if not isinstance(rel, dict):
-                    continue
-                score_raw = rel.get("query_similarity")
-                score = None
-                try:
-                    if score_raw is not None:
-                        score = float(score_raw)
-                except Exception:
-                    score = None
-                copied = dict(rel)
-                copied["query_similarity"] = score
-                copied_facts.append(copied)
-
-            total_count += len(copied_facts)
-            if min_score is not None:
-                copied_facts = [
-                    rel for rel in copied_facts
-                    if rel.get("query_similarity") is not None
-                    and float(rel.get("query_similarity")) >= float(min_score)
-                ]
-
-            copied_facts.sort(
-                key=lambda rel: (
-                    -(float(rel.get("query_similarity")) if rel.get("query_similarity") is not None else float("-inf")),
-                    str(rel.get("relation_id") or ""),
-                )
-            )
-
-            if topk is not None:
-                copied_facts = copied_facts[: max(0, int(topk))]
-
-            if copied_facts:
-                prepared.append({
-                    "person": person,
-                    "relation_facts": copied_facts,
-                })
-
-        kept_count = sum(len(p.get("relation_facts") or []) for p in prepared)
-        stats = {
-            "person_relation_facts_total": total_count,
-            "person_relation_facts_kept": kept_count,
-            "person_relation_facts_min_score": float(min_score),
-            "person_relation_facts_topk": int(topk) if topk is not None else None,
-        }
-        return prepared, stats
-
-    @staticmethod
-    def _format_time_range(start: Any, end: Any) -> str:
-        start_s = str(start or "").strip()
-        end_s = str(end or "").strip()
-        if not start_s and not end_s:
+    def _format_graph_context(self, graph_payload: Dict[str, Any], top_ids: List[int]) -> str:
+        if not graph_payload or not graph_payload.get("graph_enabled"):
             return ""
-        if start_s and end_s and start_s != end_s:
-            return f"{start_s} to {end_s}"
-        return start_s or end_s
-
-    def _format_graph_time_meta(self, item: Dict[str, Any]) -> str:
-        event_time = self._format_time_range(item.get("event_start_time"), item.get("event_end_time"))
-        block_time = self._format_time_range(item.get("block_event_start_time"), item.get("block_event_end_time"))
-        source = str(item.get("time_source") or "").strip()
-
-        meta: List[str] = []
-        if event_time:
-            meta.append(f"event_time={event_time}")
-        elif block_time:
-            meta.append(f"observed_time={block_time}")
-        if source:
-            meta.append(f"time_source={source}")
-        return ", ".join(meta)
-
-    def _format_relation_fact_text(self, rel: Dict[str, Any]) -> str:
-        fact_text = str(rel.get("fact_text") or "").strip()
-        if fact_text:
-            return fact_text
-        src = str(rel.get("source") or "").strip()
-        rel_type = str(rel.get("relationship") or "").strip()
-        dst = str(rel.get("destination") or "").strip()
-        return f"{src} {rel_type} {dst}".strip()
-
-    def _format_relation_lines_fl_pro(self, relations: List[Dict[str, Any]]) -> List[str]:
-        lines: List[str] = []
-        for rel in relations:
-            src = str(rel.get("source") or "").strip()
-            rel_type = str(rel.get("relationship") or "").strip()
-            dst = str(rel.get("destination") or "").strip()
-            if not (src and rel_type and dst):
-                continue
-            rel_text = rel_type.replace("_", " ").strip()
-            time_meta = self._format_graph_time_meta(rel)
-            prefix = f"[{time_meta}] " if time_meta else ""
-            lines.append(f"- {prefix}Relation between {src} and {dst}: {rel_text}.")
-        return lines
-
-    def _format_graph_context_legacy(self, block_graph: Dict[str, Any], top_ids: List[int]) -> str:
+        block_graph = graph_payload.get("block_graph") or {}
         parts: List[str] = []
         for bid in top_ids:
             block_data = block_graph.get(str(bid)) or {}
@@ -444,9 +236,7 @@ class AnswerGenerator:
                 for ev in events:
                     desc = str(ev.get("event_description") or ev.get("event_id") or "").strip()
                     if desc:
-                        time_meta = self._format_graph_time_meta(ev)
-                        prefix = f"[{time_meta}] " if time_meta else ""
-                        event_lines.append(f"- {prefix}{desc}")
+                        event_lines.append(f"- {desc}")
                 if event_lines:
                     block_parts.append("Events:")
                     block_parts.extend(event_lines)
@@ -470,98 +260,12 @@ class AnswerGenerator:
                     rel_type = str(rel.get("relationship") or "").strip()
                     dst = str(rel.get("destination") or "").strip()
                     if src and rel_type and dst:
-                        time_meta = self._format_graph_time_meta(rel)
-                        prefix = f"[{time_meta}] " if time_meta else ""
-                        rel_lines.append(f"- {prefix}{src} -- {rel_type} -- {dst}")
+                        rel_lines.append(f"- {src} -- {rel_type} -- {dst}")
                 if rel_lines:
                     block_parts.append("Relations:")
                     block_parts.extend(rel_lines)
             parts.append("\n".join(block_parts))
         return "\n\n".join(parts)
-
-    def _format_graph_context(self, graph_payload: Dict[str, Any], top_ids: List[int]) -> str:
-        mx = _mx()
-        if not graph_payload or not graph_payload.get("graph_enabled"):
-            return ""
-
-        block_graph = graph_payload.get("block_graph") or {}
-        if block_graph and not graph_payload.get("expanded_events"):
-            return self._format_graph_context_legacy(block_graph, top_ids)
-
-        events_only = bool(getattr(mx.Config, "GRAPH_CONTEXT_EVENTS_ONLY", False))
-        relations_only = bool(getattr(mx.Config, "GRAPH_CONTEXT_RELATIONS_ONLY", False))
-        use_person_profile = bool(getattr(mx.Config, "GRAPH_CONTEXT_PERSON_PROFILE", False))
-        style = str(getattr(mx.Config, "GRAPH_CONTEXT_STYLE", "default") or "default").strip().lower()
-        parts: List[str] = []
-
-        if not relations_only:
-            expanded_events = graph_payload.get("expanded_events") or []
-            expanded_events, expanded_stats = self._filter_expanded_events_for_context(expanded_events)
-            graph_payload["expanded_events_context_stats"] = expanded_stats
-            if expanded_events:
-                parts.append("Expanded events (similarity-filtered):")
-                event_lines = []
-                for ev in expanded_events:
-                    desc = str(ev.get("event_description") or ev.get("event_id") or "").strip()
-                    if not desc:
-                        continue
-                    score = ev.get("graph_similarity_score")
-                    q_score = ev.get("query_similarity")
-                    meta = []
-                    if q_score is not None:
-                        meta.append(f"query_score={float(q_score):.4f}")
-                    elif score is not None:
-                        meta.append(f"graph_score={float(score):.4f}")
-                    time_meta = self._format_graph_time_meta(ev)
-                    if time_meta:
-                        meta.append(time_meta)
-                    prefix = f"[{', '.join(meta)}] " if meta else ""
-                    event_lines.append(f"- {prefix}{desc}")
-                if event_lines:
-                    parts.extend(event_lines)
-
-        if not events_only:
-            relations = graph_payload.get("relations") or []
-            if relations:
-                parts.append("Relations:")
-                if style == "fl-pro":
-                    rel_lines = self._format_relation_lines_fl_pro(relations)
-                else:
-                    rel_lines = []
-                    for rel in relations:
-                        src = str(rel.get("source") or "").strip()
-                        rel_type = str(rel.get("relationship") or "").strip()
-                        dst = str(rel.get("destination") or "").strip()
-                        if src and rel_type and dst:
-                            time_meta = self._format_graph_time_meta(rel)
-                            prefix = f"[{time_meta}] " if time_meta else ""
-                            rel_lines.append(f"- {prefix}{src} -- {rel_type} -- {dst}")
-                if rel_lines:
-                    parts.extend(rel_lines)
-
-        if use_person_profile:
-            person_relation_facts = graph_payload.get("person_relation_facts") or []
-            if person_relation_facts:
-                filtered_profiles, profile_stats = self._filter_person_relation_facts_for_context(
-                    person_relation_facts
-                )
-                graph_payload["person_relation_facts_context_stats"] = profile_stats
-                if filtered_profiles:
-                    parts.append("Person profiles:")
-                for item in filtered_profiles:
-                    person = str(item.get("person") or "").strip()
-                    facts = item.get("relation_facts") or []
-                    if not person or not facts:
-                        continue
-                    parts.append(f"About {person}, here is related history:")
-                    for idx, rel in enumerate(facts, start=1):
-                        fact_text = self._format_relation_fact_text(rel)
-                        if fact_text:
-                            time_meta = self._format_graph_time_meta(rel)
-                            prefix = f"[{time_meta}] " if time_meta else ""
-                            parts.append(f"{idx}. {prefix}{fact_text}")
-
-        return "\n".join(parts)
 
     def _log_token_counts(self, context_text: str, question: str) -> Dict[str, Any]:
         mx = _mx()
@@ -581,7 +285,6 @@ class AnswerGenerator:
         f1: float,
         bleu: float,
         ctx_tokens: int,
-        generation_latency: float,
         sid: Any,
         category: Any,
     ):
@@ -590,7 +293,6 @@ class AnswerGenerator:
         agg["f1_sum"] += f1
         agg["bleu_sum"] += bleu
         agg["ctx_tokens_sum"] += ctx_tokens
-        agg["generation_latency_sum"] = agg.get("generation_latency_sum", 0.0) + generation_latency
         agg["count"] += 1
 
         cat_label = "uncategorized" if category is None else str(category)
@@ -599,7 +301,6 @@ class AnswerGenerator:
         cat_agg["f1_sum"] += f1
         cat_agg["bleu_sum"] += bleu
         cat_agg["ctx_tokens_sum"] += ctx_tokens
-        cat_agg["generation_latency_sum"] = cat_agg.get("generation_latency_sum", 0.0) + generation_latency
         cat_agg["count"] += 1
 
         conv_key = (ranking_strategy, sid)
@@ -632,7 +333,6 @@ class AnswerGenerator:
                     "avg_f1": round(v.get("f1_sum", 0) / count, 4),
                     "avg_bleu": round(v.get("bleu_sum", 0) / count, 4),
                     "avg_context_tokens": round(v.get("ctx_tokens_sum", 0) / count, 2),
-                    "avg_generation_latency": round(v.get("generation_latency_sum", 0.0) / count, 4),
                     "count": v.get("count", 0),
                 }
             )
@@ -652,7 +352,6 @@ class AnswerGenerator:
                     "avg_f1": round(v.get("f1_sum", 0) / count, 4),
                     "avg_bleu": round(v.get("bleu_sum", 0) / count, 4),
                     "avg_context_tokens": round(v.get("ctx_tokens_sum", 0) / count, 2),
-                    "avg_generation_latency": round(v.get("generation_latency_sum", 0.0) / count, 4),
                     "count": v.get("count", 0),
                     "type": "category_metrics",
                 }
@@ -722,32 +421,20 @@ class AnswerGenerator:
         mx = _mx()
 
         if mode == "content":
-            box_map = getattr(self, "box_map_content", self.box_map)
-            contexts = [box_map.get(sid, {}).get(bid) for bid in top_ids if box_map.get(sid, {}).get(bid)]
-        elif mode == "event":
-            box_map = getattr(self, "box_map_event", {})
-            contexts = [box_map.get(sid, {}).get(bid) for bid in top_ids if box_map.get(sid, {}).get(bid)]
+            contexts = [self.box_map.get(sid, {}).get(bid) for bid in top_ids if self.box_map.get(sid, {}).get(bid)]
         else:
             contexts = self._build_trace_contexts(sid, top_ids, trace_metric or "content_event_topic_kw", mode)
         if not contexts:
             return
 
         context_text = "\n\n".join(contexts)
-        use_graph = bool(getattr(mx.Config, "USE_GRAPH_CONTEXT", False))
-        graph_text = self._format_graph_context(graph_payload or {}, top_ids) if use_graph else ""
+        graph_text = self._format_graph_context(graph_payload or {}, top_ids)
         if graph_text:
-            graph_intro = (
-                "Supplementary Graph Evidence:\n"
-                "Use the following graph-expanded events, relation facts, and person profiles only as supporting evidence. "
-                "Prefer direct retrieved memories above, and ignore graph items that are irrelevant, weakly related, "
-                "or contradicted by the main memories.\n"
-            )
-            context_text = f"{context_text}\n\n{graph_intro}{graph_text}"
+            context_text = f"{context_text}\n\nGraph Context:\n{graph_text}"
         user_prompt = mx.Config.PROMPT_QA_ANSWER.format(memories=context_text, question=question)
         note = f"S{sid}_QA_{qid}_{ranking_strategy}_{metric}_top{topn}_{trace_metric or 'content'}_{mode}"
         token_info = self._log_token_counts(context_text, question)
 
-        generation_start = time.perf_counter()
         ans = self.worker.chat_completion(
             user_prompt,
             note=note,
@@ -757,7 +444,6 @@ class AnswerGenerator:
                 "retrieval_source": ranking_strategy,
             },
         )
-        generation_latency = time.perf_counter() - generation_start
 
         f1 = self._f1(ans, gold)
         bleu = self._bleu(ans, gold)
@@ -781,7 +467,6 @@ class AnswerGenerator:
                 targets,
                 category,
                 ctx_tokens,
-                f"{generation_latency:.6f}",
             ]
         )
 
@@ -804,23 +489,10 @@ class AnswerGenerator:
                 "target_boxes": targets,
                 "category": category,
                 "context_tokens": ctx_tokens,
-                "generation_latency": generation_latency,
             },
         )
 
-        self._record_metrics(
-            ranking_strategy,
-            metric,
-            trace_metric,
-            mode,
-            topn,
-            f1,
-            bleu,
-            ctx_tokens,
-            generation_latency,
-            sid,
-            category,
-        )
+        self._record_metrics(ranking_strategy, metric, trace_metric, mode, topn, f1, bleu, ctx_tokens, sid, category)
 
     def run(self, retrieval_jsonl: str, base_out_jsonl: str, base_out_csv: str, retrieval_source: str = "auto"):
         mx = _mx()
@@ -857,7 +529,6 @@ class AnswerGenerator:
                     "Targets",
                     "Category",
                     "Context_Tokens",
-                    "Generation_Latency",
                 ]
             )
 
@@ -908,25 +579,6 @@ class AnswerGenerator:
                             metric="content_event_topic_kw",
                             trace_metric=None,
                             mode="content",
-                            top_ids=top_ids,
-                            sid=sid,
-                            qid=qid,
-                            question=question,
-                            gold=gold,
-                            targets=targets,
-                            category=category,
-                            writer=writer_obj,
-                            out_jsonl=out_path,
-                            topn=topn,
-                            graph_payload=graph_payload,
-                        )
-
-                    if "event" in self.text_modes:
-                        self._generate_for_ranking(
-                            ranking_strategy=ranking_strategy,
-                            metric="content_event_topic_kw",
-                            trace_metric=None,
-                            mode="event",
                             top_ids=top_ids,
                             sid=sid,
                             qid=qid,

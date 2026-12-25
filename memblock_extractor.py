@@ -17,7 +17,12 @@ from typing import List, Dict, Any, Tuple, Iterable
 import tiktoken
 from openai import OpenAI
 from sklearn.metrics.pairwise import cosine_similarity
-from build_prompts_halumem import PROMPT_MSG_CONTINUATION, PROMPT_DIALOG_EXTRACT,PROMPT_DIALOG_CLASSIFICATION
+from build_prompts import (
+    PROMPT_MSG_CONTINUATION,
+    PROMPT_DIALOG_EXTRACT,
+    PROMPT_DIALOG_CLASSIFICATION,
+    PROMPT_DIALOG_EXTRACT_MERGED,
+)
 from generate_prompts import PROMPT_QA_ANSWER as PROMPT_QA_ANSWER_GEN
 from temporal_resolution_tool import resolve_temporal_expression, TEMPORAL_RESOLUTION_FUNCTION_SCHEMA
 import sys
@@ -403,12 +408,14 @@ class Config:
     LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "openai").strip().lower()
 
     # Prefer environment variables; can also be overridden by CLI flags.
-    API_KEY = os.environ.get("OPENAI_API_KEY", "sk-xx")
-    BASE_URL = os.environ.get("OPENAI_BASE_URL", "")
+    API_KEY = os.environ.get("OPENAI_API_KEY", "")
+    BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
     OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY", "ollama")
-    OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "")
+    EMBEDDING_API_KEY = os.environ.get("TSM_EMBEDDING_API_KEY")
+    EMBEDDING_BASE_URL = os.environ.get("TSM_EMBEDDING_BASE_URL")
+    OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434/v1")
 
-    RAW_DATA_FILE = "/data/locomo/data/locomo10.json"
+    RAW_DATA_FILE = "data/locomo10.json"
     OUTPUT_BASE_DIR = "out"
     RUN_ID: str | None = "locomo"
 
@@ -422,6 +429,10 @@ class Config:
     GENERATION_RESULT_FILE = os.path.join(OUTPUT_DIR, "generation_results.jsonl")
     GENERATION_REPORT_CSV = os.path.join(OUTPUT_DIR, "report_generation_qa.csv")
     TOKEN_LOG_FILE = os.path.join(OUTPUT_DIR, "token_stream.jsonl")
+    BUILD_TRACE_FILE = os.path.join(OUTPUT_DIR, "trace_build_process.jsonl")
+    TIME_TRACE_FILE = os.path.join(OUTPUT_DIR, "time_traces.jsonl")
+    TRACE_PROMPT_LOG_FILE = os.path.join(OUTPUT_DIR, "trace_prompts.jsonl")
+    TRACE_STATS_FILE = os.path.join(OUTPUT_DIR, "trace_stats.jsonl")
     BUILD_CHECKPOINT_FILE = os.path.join(OUTPUT_DIR, "build_checkpoint.json")
     BUILD_STATS_FILE = os.path.join(OUTPUT_DIR, "build_stats.jsonl")
     GEN_SUMMARY_FILE = os.path.join(OUTPUT_DIR, "generation_metrics_summary.jsonl")
@@ -435,6 +446,19 @@ class Config:
     # Set to False to skip Pass 2 LLM call (PROMPT_DIALOG_CLASSIFICATION) and use heuristic fallback
     # This saves 1 LLM call per block and reduces build time/cost
     ENABLE_EVENT_CLASSIFICATION = True  # Disable by default for cost savings
+    BUILD_VARIANT = "b0"
+
+    # Merged-extraction control (P0 token-saving knob).
+    # If True, build_impl runs ONE LLM call per block using
+    # PROMPT_DIALOG_EXTRACT_MERGED (combined Pass1 + Pass2). The output
+    # already contains description/type/start_time/end_time per event, so
+    # the second classification call is skipped entirely.
+    # Falls back to the original two-pass pipeline when False.
+    # Read from env MEMBLOCK_MERGED_EXTRACTION (1/0) so we can flip without
+    # editing code.
+    ENABLE_MERGED_EXTRACTION = os.environ.get(
+        "MEMBLOCK_MERGED_EXTRACTION", "0"
+    ) not in ("0", "", "false", "False")
 
     LIMIT_CONVERSATIONS = 2
     LIMIT_SESSIONS = None  # None 表示不限制
@@ -442,6 +466,7 @@ class Config:
     TOP_K_GENERATE = 5
     BUILD_PREV_MSGS = 2
     CHECKPOINT_EVERY_SAMPLE = True
+    TRACE_SIMILARITY_THRESHOLD = 0.5
 
     # Confidence thresholding for no-memory gate
     # If max similarity score < threshold, return empty results (refuse to answer)
@@ -449,16 +474,20 @@ class Config:
     CONFIDENCE_THRESHOLD = None  # Default: disabled (always return results)
     # Recommended starting value: 0.3-0.5 (tune based on TNR/Recall tradeoff)
 
+    TRACE_METRICS = ["content_event_topic_kw"]
+
     # 生成阶段使用的 box 数量（答案上下文 TopN）
     # 设置为20以与HaluMem基准保持一致（使用全部检索到的记忆块）
     ANSWER_TOP_N = 20
-    # 默认仅运行 content 文本模式
-    GEN_TEXT_MODES = ["content"]
+    # 默认仅运行 content 文本模式，按需开启 trace 模式
+    GEN_TEXT_MODES = ["content_trace_event"]
 
     LLM_MODEL = "gpt-4o-mini"
     EMBEDDING_MODEL = "text-embedding-3-small"
     OLLAMA_LLM_MODEL = os.environ.get("OLLAMA_LLM_MODEL", "gpt-oss:120b")
     OLLAMA_EMBEDDING_MODEL = os.environ.get("OLLAMA_EMBEDDING_MODEL", "nomic-embed-text:latest")
+    OLLAMA_NUM_CTX = int(os.environ.get("OLLAMA_NUM_CTX", "0") or 0) or None
+    OLLAMA_NUM_PREDICT = int(os.environ.get("OLLAMA_NUM_PREDICT", "0") or 0) or None
 
     @classmethod
     def effective_llm_model(cls) -> str:
@@ -479,7 +508,138 @@ class Config:
     PROMPT_MSG_CONTINUATION = PROMPT_MSG_CONTINUATION
     PROMPT_DIALOG_EXTRACT = PROMPT_DIALOG_EXTRACT
     PROMPT_DIALOG_CLASSIFICATION = PROMPT_DIALOG_CLASSIFICATION
+    PROMPT_DIALOG_EXTRACT_MERGED = PROMPT_DIALOG_EXTRACT_MERGED
+    PROMPT_TRACE_EVENT_FILTER = """You are a narrative coherence analyzer for constructing and maintaining event memory chains. Your task is to filter events from a new event list (Event List B) that are directly related to an existing event chain (Event Chain A).
 
+**Core Task:**
+Event Chain A represents an existing sequence of events (could be one or multiple events). Event List B is a set of newly observed events. Analyze each event in B to determine whether it should:
+1. Serve as a **direct continuation** of Event Chain A (directly related to A's core narrative)
+2. Be considered **unrelated** to Event Chain A (independent or belonging to a different event stream)
+
+**Analysis Principles:**
+- Identify the **core theme/activity** from Event Chain A's overall narrative
+- Assess narrative continuity: Does the event from B advance, develop, or resolve A's core activity?
+- Consider temporal/causal logic: Does the event naturally follow A's chain in time or logic?
+
+**Decision Criteria:**
+An event from B is **related** to Event Chain A if it:
+1. Continues the **same core activity** as A's chain (not just similar topic)
+2. Provides **progress, outcome, solution, or direct consequence** to A's chain
+3. Is a **logical/temporal successor** to A's chain
+
+An event from B is **unrelated** to Event Chain A if it:
+1. Initiates a **new, distinct activity** (even if topic is similar)
+2. Is a **parallel but independent** event to A's core activity
+3. Concerns a **different aspect** unrelated to A's main thread
+4. Is a **generic response** without specific progression
+
+**Output Format:**
+Strictly use this JSON format:
+{{
+    "chain_summary": "Brief summary of Event Chain A's core theme (1-2 sentences)",
+    "related_events": ["Exact text of related events from B"],
+    "unrelated_events": ["Exact text of unrelated events from B"],
+    "reasoning": {{
+        "related_reasons": ["Brief explanation for each related event"],
+        "unrelated_reasons": ["Brief explanation for each unrelated event"]
+    }}
+}}
+
+**Example 1:**
+Event Chain A: ["I'm planning a weekend hike", "I checked the weather forecast", "I bought hiking shoes"]
+Event List B: ["I mapped out the hiking route", "I replied to work emails", "I contacted hiking partners", "Went to see a movie in the evening"]
+
+Output:
+{{
+    "chain_summary": "Preparations for a weekend hiking trip",
+    "related_events": ["I mapped out the hiking route", "I contacted hiking partners"],
+    "unrelated_events": ["I replied to work emails", "Went to see a movie in the evening"],
+    "reasoning": {{
+        "related_reasons": [
+            "Mapping the route is a concrete step in hike preparation",
+            "Contacting partners directly advances the hiking activity"
+        ],
+        "unrelated_reasons": [
+            "Work emails concern a different domain (work vs. recreation)",
+            "Movie watching is a separate leisure activity"
+        ]
+    }}
+}}
+
+**Example 2:**
+Event Chain A: ["The project encountered technical difficulties", "The team met to discuss solutions"]
+Event List B: ["I researched relevant documentation", "Decided to adopt a new framework", "Had pizza for lunch", "Client sent new requirements"]
+
+Output:
+{{
+    "chain_summary": "Addressing technical challenges in a project",
+    "related_events": ["I researched relevant documentation", "Decided to adopt a new framework"],
+    "unrelated_events": ["Had pizza for lunch", "Client sent new requirements"],
+    "reasoning": {{
+        "related_reasons": [
+            "Researching documentation directly addresses the technical problem",
+            "Deciding on a new framework represents a solution to the technical challenge"
+        ],
+        "unrelated_reasons": [
+            "Lunch is a routine activity unrelated to problem-solving",
+            "New client requirements initiate a separate work thread"
+        ]
+    }}
+}}
+
+**Now analyze:**
+Event Chain A: {content_a} (Note: This is an existing event chain)
+Event List B: {content_b} (Note: This is a new event list)
+Output your analysis.
+"""
+
+    PROMPT_TRACE_INIT = """You are an event chain constructor for building coherent memory structures. Your task is to analyze a set of events and organize them into logical chains.
+
+**Task:**
+Given a set of events, identify the primary narrative thread and any associated events that form a coherent event chain.
+
+**Process:**
+1. Analyze all events to identify the most prominent theme or activity
+2. Connect events that share temporal, causal, or thematic relationships
+3. Form the most coherent sequence possible
+4. Identify any events that don't fit into the main narrative thread
+
+**Output Format:**
+{{
+    "primary_chain": ["Events forming the most coherent narrative, in logical order"],
+    "secondary_chains": [["Other potential chains, if any"]],
+    "isolated_events": ["Events that don't fit into any chain"],
+    "chain_summary": "Brief description of the primary chain's theme and context"
+}}
+
+**Examples:**
+
+Example 1:
+Events: ["I woke up at 7 AM", "I checked my email", "I had breakfast", "Then I went for a run"]
+
+Output:
+{{
+    "primary_chain": ["I woke up at 7 AM", "I had breakfast", "Then I went for a run"],
+    "secondary_chains": [],
+    "isolated_events": ["I checked my email"],
+    "chain_summary": "Morning routine including waking, eating, and exercise"
+}}
+
+Example 2:
+Events: ["Started a new project at work", "Researched design patterns", "Met with the client", "Created initial wireframes", "Had lunch with a colleague"]
+
+Output:
+{{
+    "primary_chain": ["Started a new project at work", "Researched design patterns", "Created initial wireframes"],
+    "secondary_chains": [["Met with the client"]],
+    "isolated_events": ["Had lunch with a colleague"],
+    "chain_summary": "Work project initiation and initial design phase"
+}}
+
+**Now analyze:**
+Events: {events}
+Output your analysis in JSON format.
+"""
 
     PROMPT_QA_ANSWER = PROMPT_QA_ANSWER_GEN
 
@@ -502,6 +662,9 @@ class Config:
         cls.GENERATION_RESULT_FILE = os.path.join(cls.OUTPUT_DIR, "generation_results.jsonl")
         cls.GENERATION_REPORT_CSV = os.path.join(cls.OUTPUT_DIR, "report_generation_qa.csv")
         cls.TOKEN_LOG_FILE = os.path.join(cls.OUTPUT_DIR, "token_stream.jsonl")
+        cls.BUILD_TRACE_FILE = os.path.join(cls.OUTPUT_DIR, "trace_build_process.jsonl")
+        cls.TIME_TRACE_FILE = os.path.join(cls.OUTPUT_DIR, "time_traces.jsonl")
+        cls.TRACE_PROMPT_LOG_FILE = os.path.join(cls.OUTPUT_DIR, "trace_prompts.jsonl")
         cls.BUILD_STATS_FILE = os.path.join(cls.OUTPUT_DIR, "build_stats.jsonl")
         cls.GEN_SUMMARY_FILE = os.path.join(cls.OUTPUT_DIR, "generation_metrics_summary.jsonl")
         cls.BUILD_CHECKPOINT_FILE = os.path.join(cls.OUTPUT_DIR, "build_checkpoint.json")
@@ -675,7 +838,7 @@ class TraceLogger:
     @staticmethod
     def log(file_path, data):
         # In parallel build, we intentionally assign numeric user_id (0,1,2,...) inside each worker.
-        # Map those to stable uuid-based ids at write time so log files stay consistent.
+        # Map those to stable uuid-based ids at write time so trace files stay consistent.
         data_to_write = data
         try:
             user_id_map = getattr(_THREAD_CTX, "user_id_map", None)
@@ -797,6 +960,14 @@ class EmbeddingStore:
                 self.path,
             )
 
+    def raw_query_key(self, question: str) -> str:
+        # Legacy question IDs may point to vectors of parser rewrites.
+        return "raw_query:" + json.dumps((
+            str(self.worker.embedding_client.base_url),
+            self.worker.embedding_model,
+            question.replace("\n", " "),
+        ), ensure_ascii=False)
+
     def get_vector(self, key: str, field: str, text: str, note: str, stage: str | None = None) -> List[float]:
         if not text:
             return []
@@ -829,8 +1000,15 @@ class LLMWorker:
         self.chat_model = Config.effective_llm_model()
         self.embedding_model = Config.effective_embedding_model()
         self.embedding_fallback_dims = 1536
+        self.ollama_num_ctx = getattr(Config, "OLLAMA_NUM_CTX", None)
+        self.ollama_num_predict = getattr(Config, "OLLAMA_NUM_PREDICT", None)
 
         self.client = OpenAI(base_url=self.base_url, api_key=self.api_key)
+        self.embedding_client = (
+            OpenAI(base_url=Config.EMBEDDING_BASE_URL or self.base_url,
+                   api_key=Config.EMBEDDING_API_KEY or self.api_key)
+            if Config.EMBEDDING_BASE_URL or Config.EMBEDDING_API_KEY else self.client
+        )
         try:
             self.encoding = tiktoken.encoding_for_model(self.chat_model)
         except Exception:
@@ -850,6 +1028,15 @@ class LLMWorker:
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
 
+        if self.provider == "ollama":
+            options: Dict[str, Any] = {}
+            if self.ollama_num_ctx is not None:
+                options["num_ctx"] = int(self.ollama_num_ctx)
+            if self.ollama_num_predict is not None:
+                options["num_predict"] = int(self.ollama_num_predict)
+            if options:
+                kwargs["extra_body"] = {"options": options}
+
         try:
             return self.client.chat.completions.create(**kwargs)
         except Exception:
@@ -862,7 +1049,7 @@ class LLMWorker:
         try:
             if not text:
                 return [0.0] * self.embedding_fallback_dims
-            resp = self.client.embeddings.create(
+            resp = self.embedding_client.embeddings.create(
                 input=text.replace("\n", " "), model=self.embedding_model
             )
             emb = None
@@ -898,6 +1085,15 @@ class LLMWorker:
             if json_mode:
                 kwargs["response_format"] = {"type": "json_object"}
 
+            if self.provider == "ollama":
+                options: Dict[str, Any] = {}
+                if self.ollama_num_ctx is not None:
+                    options["num_ctx"] = int(self.ollama_num_ctx)
+                if self.ollama_num_predict is not None:
+                    options["num_predict"] = int(self.ollama_num_predict)
+                if options:
+                    kwargs["extra_body"] = {"options": options}
+
             if enable_functions:
                 kwargs["tools"] = [{
                     "type": "function",
@@ -909,6 +1105,8 @@ class LLMWorker:
 
             # Handle function calling
             if enable_functions and resp.choices[0].message.tool_calls:
+                # The first response also consumes tokens, before tool execution.
+                TokenAnalyzer.log_usage(resp.usage, note + "_tool_request", extra)
                 # Execute function calls
                 tool_calls = resp.choices[0].message.tool_calls
                 messages.append(resp.choices[0].message)
@@ -1357,10 +1555,9 @@ def _write_boxes_jsonl(path: str, boxes: List[Dict[str, Any]]):
             f.write(json.dumps(b, ensure_ascii=False) + "\n")
 
 
-
+from trace_impl import TraceLinker
 
 from retrieval.retrieval_impl import SimpleRetriever
-
 
 from generate_impl import AnswerGenerator
 
@@ -1370,7 +1567,7 @@ def _announce_outputs(stage: str, paths: List[str]):
         logger.info("ℹ️ Stage %s will modify/append: %s", stage, ", ".join(targets))
 
 def main():
-    parser = argparse.ArgumentParser(description="Memory build/retrieve/generate pipeline")
+    parser = argparse.ArgumentParser(description="Memory build/trace/retrieve/generate pipeline")
     parser.add_argument(
         "--provider",
         choices=["openai", "ollama"],
@@ -1403,7 +1600,7 @@ def main():
     )
     parser.add_argument(
         "--stage",
-        choices=["build", "retrieve", "generate", "all"],
+        choices=["build", "trace", "retrieve", "generate", "all"],
         default="all",
         help="Which stage to run; 'all' runs the full pipeline sequentially",
     )
@@ -1412,7 +1609,7 @@ def main():
     parser.add_argument(
         "--text-modes",
         nargs="+",
-        choices=["content"],
+        choices=["content", "content_trace_event", "trace_event"],
         help="Text modes for generation; default content only",
     )
     parser.add_argument("--run-id", type=str, help="Run identifier (defaults to model name)")
@@ -1543,7 +1740,7 @@ def main():
     worker = LLMWorker()
 
     text_modes = args.text_modes or Config.GEN_TEXT_MODES
-
+    needs_trace = "content_trace_event" in text_modes or "trace_event" in text_modes
 
     logger.info("ℹ️ Using run_id=%s, output_dir=%s", Config.RUN_ID, Config.OUTPUT_DIR)
 
@@ -1556,7 +1753,7 @@ def main():
         return
 
     if args.stage in ("build", "all"):
-        _announce_outputs("build", [Config.FINAL_CONTENT_FILE, Config.TOKEN_LOG_FILE, Config.BUILD_STATS_FILE, Config.VECTOR_DIR])
+        _announce_outputs("build", [Config.FINAL_CONTENT_FILE, Config.BUILD_TRACE_FILE, Config.TOKEN_LOG_FILE, Config.BUILD_STATS_FILE, Config.VECTOR_DIR])
         TokenAnalyzer.stage_stats["build"] = {"calls": 0, "prompt": 0, "completion": 0, "total": 0}
         builder = MemoryBuilder(worker)
         if args.raw_data_dir:
@@ -1624,7 +1821,7 @@ def main():
                 local_worker = LLMWorker()
                 local_builder = MemoryBuilder(local_worker)
 
-                # Ensure logs in this worker use uuid-based sample ids.
+                # Ensure trace logs in this worker use uuid-based sample ids.
                 # (Build itself uses numeric 0..N-1 sample ids within a file.)
                 if uuid8:
                     _THREAD_CTX.user_id_map = {
@@ -1761,7 +1958,7 @@ def main():
                 for file_index, file_path in _tqdm(list(enumerate(planned, start=start_idx)), total=len(planned), desc="BUILD"):
                     try:
                         raw_list = _load_raw_conversations(file_path)
-                        # attach source id from filename for source mapping
+                        # attach source id from filename for traceability
                         source_id = pathlib.Path(file_path).stem
                         uuid8 = (source_id or "")[:8]
                         for item in raw_list:
@@ -1806,14 +2003,24 @@ def main():
         builder.summarize_and_log()
         logger.info("✅ Build done")
 
-    if args.stage in ("retrieve", "all"):
+    if args.stage in ("trace", "all"):
+        if needs_trace:
+            _announce_outputs("trace", [Config.TIME_TRACE_FILE, Config.TRACE_PROMPT_LOG_FILE, Config.VECTOR_DIR])
+            linker = TraceLinker(worker, trace_metrics=Config.TRACE_METRICS)
+            linker.run()
+        else:
+            logger.info("ℹ️ Trace skipped because text_mode excludes trace events.")
 
+    if args.stage in ("retrieve", "all"):
         _announce_outputs("retrieve", [Config.SIMPLE_RETRIEVAL_JSONL, Config.SIMPLE_RETRIEVAL_CSV, Config.VECTOR_DIR])
         retr = SimpleRetriever(worker, top_k=Config.TOP_K_RETRIEVE)
         retr.run(Config.SIMPLE_RETRIEVAL_JSONL, Config.SIMPLE_RETRIEVAL_CSV)
 
     if args.stage in ("generate", "all"):
         _announce_outputs("generate", [Config.GENERATION_RESULT_FILE, Config.GENERATION_REPORT_CSV, Config.GEN_SUMMARY_FILE, Config.TOKEN_LOG_FILE])
+
+        if needs_trace and not os.path.exists(Config.TIME_TRACE_FILE):
+            logger.warning("Trace file missing but trace text_mode requested; run trace stage first.")
 
         generator = AnswerGenerator(
             worker,

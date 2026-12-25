@@ -1,17 +1,16 @@
+
 import json
 import os
-import re
 from typing import Any, Dict, List, Tuple
 
 from sklearn.metrics.pairwise import cosine_similarity
 
-from graph_entities_extractor import GraphEntitiesExtractor, OllamaToolCaller, OpenAIToolCaller
+from graph_entities_extractor import GraphEntitiesExtractor, OllamaToolCaller
 from graph_storage import (
     GraphConfig,
     MemgraphEventGraph,
     build_graph_payload_from_memblock,
     extract_and_store_event_entities,
-    extract_and_store_block_entities,
 )
 
 
@@ -96,43 +95,25 @@ def build_graph_from_jsonl(
         username=cfg.memgraph_username,
         password=cfg.memgraph_password,
     )
-    llm_provider = str(os.getenv("GRAPH_LLM_PROVIDER") or "openai").strip().lower()
+    ollama_model = os.getenv(
+        "OLLAMA_LLM_MODEL",
+        "alibayram/Qwen3-30B-A3B-Instruct-2507:latest",
+    )
+    ollama_base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     graph_prompt_extra = os.getenv("GRAPH_RELATION_PROMPT_EXTRA")
-    if llm_provider == "ollama":
-        ollama_model = os.getenv("GRAPH_LLM_MODEL") or mx.Config.OLLAMA_LLM_MODEL
-        ollama_base_url = os.getenv("GRAPH_LLM_BASE_URL") or mx.Config.OLLAMA_BASE_URL
-        tool_caller = OllamaToolCaller(model=ollama_model, base_url=ollama_base_url)
-    else:
-        openai_model = os.getenv("GRAPH_LLM_MODEL") or "Qwen/Qwen3-30B-A3B-Instruct-2507"
-        openai_base_url = os.getenv("GRAPH_LLM_BASE_URL") or "http://localhost:8000/v1"
-        openai_api_key = os.getenv("GRAPH_LLM_API_KEY") or mx.Config.API_KEY or os.getenv("OPENAI_API_KEY")
-        tool_caller = OpenAIToolCaller(
-            model=openai_model,
-            api_key=openai_api_key,
-            base_url=openai_base_url,
-        )
-    raw_run_id = str(mx.Config.RUN_ID or "run").strip()
-    safe_run_id = re.sub(r"[^A-Za-z0-9_\-]+", "_", raw_run_id).strip("_") or "run"
-    entity_list_dir = mx.Config.OUTPUT_DIR
-    entity_list_filename = f"{safe_run_id}_entitylist.json"
     extractor = GraphEntitiesExtractor(
-        llm=tool_caller,
+        llm=OllamaToolCaller(model=ollama_model, base_url=ollama_base_url),
         custom_prompt=graph_prompt_extra,
         use_heuristic_relations=False,
         drop_weak_relations=True,
-        entity_list_dir=entity_list_dir,
-        entity_list_filename=entity_list_filename,
     )
-
-    extract_source = str(mx.Config.GRAPH_EXTRACT_SOURCE or "event").strip().lower()
 
     store_by_user: Dict[str, Any] = {}
     vec_cache_by_user: Dict[str, Dict[str, List[float]]] = {}
 
     mx.logger.info("ℹ️ Graph build from jsonl: %s", jsonl_path)
     processed = 0
-    log_path = os.path.join(os.path.dirname(jsonl_path), "graph_input.log")
-    with open(jsonl_path, "r", encoding="utf-8") as f, open(log_path, "a", encoding="utf-8") as log_f:
+    with open(jsonl_path, "r", encoding="utf-8") as f:
         for line in f:
             if max_blocks is not None and processed >= max_blocks:
                 break
@@ -148,9 +129,6 @@ def build_graph_from_jsonl(
                 continue
             block_id = block.get("block_id")
             events = block.get("events") or []
-            features = block.get("features", {}) or {}
-            content_text = str(features.get("content_text") or "").strip()
-            block_key = f"{user_id}|{block_id}" if block_id is not None else f"{user_id}|unknown"
 
             store = store_by_user.get(user_id)
             if store is None:
@@ -159,60 +137,19 @@ def build_graph_from_jsonl(
                 vec_cache_by_user[user_id] = _load_event_vector_cache(store)
             event_vec_cache = vec_cache_by_user.get(user_id, {})
 
-            if extract_source == "raw" and content_text:
-                stats = extract_and_store_block_entities(
-                    event_graph=graph,
-                    extractor=extractor,
-                    block_key=block_key,
-                    block_id=block_id,
-                    user_id=str(user_id),
-                    content_text=content_text,
-                )
-                log_f.write(
-                    json.dumps(
-                        {
-                            "user_id": user_id,
-                            "block_id": block_id,
-                            "event_id": None,
-                            "entity_tool_calls": stats.get("entity_tool_calls", 0),
-                            "relation_tool_calls": stats.get("relation_tool_calls", 0),
-                            "entity_count": stats.get("entity_count", 0),
-                            "relation_count": stats.get("relation_count", 0),
-                        },
-                        ensure_ascii=True,
-                    )
-                    + "\n"
-                )
-
             for ev in events:
                 payload = build_graph_payload_from_memblock(block=block, event=ev, user_id=user_id)
                 payload["created_at"] = payload.get("created_at") or mx.datetime.utcnow().isoformat() + "Z"
                 memory_id = str(ev.get("event_id") or "")
                 if memory_id:
                     graph.upsert_event_node(memory_id=memory_id, payload=payload)
-                    if extract_source != "raw":
-                        stats = extract_and_store_event_entities(
-                            event_graph=graph,
-                            extractor=extractor,
-                            event_id=memory_id,
-                            user_id=str(user_id),
-                            event_description=str(ev.get("description") or ""),
-                        )
-                        log_f.write(
-                            json.dumps(
-                                {
-                                    "user_id": user_id,
-                                    "block_id": block_id,
-                                    "event_id": memory_id,
-                                    "entity_tool_calls": stats.get("entity_tool_calls", 0),
-                                    "relation_tool_calls": stats.get("relation_tool_calls", 0),
-                                    "entity_count": stats.get("entity_count", 0),
-                                    "relation_count": stats.get("relation_count", 0),
-                                },
-                                ensure_ascii=True,
-                            )
-                            + "\n"
-                        )
+                    extract_and_store_event_entities(
+                        event_graph=graph,
+                        extractor=extractor,
+                        event_id=memory_id,
+                        user_id=str(user_id),
+                        event_description=str(ev.get("description") or ""),
+                    )
                 desc = str(ev.get("description") or "").strip()
                 if desc and memory_id:
                     vec = store.get_vector(
@@ -256,101 +193,153 @@ class TopicClusterManager:
         session_start_time = bg.get("start_time")
         session_end_time = bg.get("end_time", session_start_time)
 
-        # ✅ PASS 1: Extract mentions (strings only, no classification)
-        ps1_prompt = (
-            mx.Config.PROMPT_DIALOG_EXTRACT
-            .replace("{text}", content_str)
-        )
-
-        ps1_raw = self.worker.chat_completion(
-            ps1_prompt,
-            note=f"{prefix}_NotePS1_Extract",
-            json_mode=True,
-            enable_functions=True,  # Enable temporal resolution function calling
-            extra={"prompt_tokens_est": self.worker.count_tokens(ps1_prompt), "stage": "build"},
-        )
-
-        # 🔍 [DEBUG FIX] Detect empty response and log warning
-        if not ps1_raw or not str(ps1_raw).strip():
-             mx.logger.warning(f"⚠️ [WARN] Box {new_box['box_id']}: LLM returned EMPTY response (Pass 1). Likely timeout/rate-limit. Fallback triggered.")
-        elif new_box["box_id"] < 5:
-             # Verify LLM output for first few boxes
-             mx.logger.info(f"🔍 [DEBUG] Box {new_box['box_id']} Pass 1 raw output (first 500 chars): {str(ps1_raw)[:500]}...")
-
         topic = ""
         keywords_txt = ""
-        mentions: List[str] = []  # Pass 1 returns string mentions
-        try:
-            d = mx.json.loads(ps1_raw)
-            topic = str(d.get("topic", "") or "").strip()
-            kws = d.get("keywords", [])
-            if isinstance(kws, list):
-                keywords_txt = ", ".join([str(k).strip() for k in kws if str(k).strip()])
-            else:
-                keywords_txt = str(kws).strip()
+        mentions: List[str] = []  # only used by the legacy two-pass path
+        events: List[Any] = []    # holds dict events with type/start/end
 
-            # ✅ Parse "mentions" (list of strings) from Pass 1
-            mns = d.get("mentions", [])
-            if isinstance(mns, list):
-                mentions = [str(m).strip() for m in mns if str(m).strip()]
-            else:
-                mentions = []
-        except Exception as e:
-            # 🔍 [DEBUG FIX] Catch JSON parse failures
-            if ps1_raw and str(ps1_raw).strip():
-                mx.logger.error(f"❌ [ERROR] Box {new_box['box_id']} Pass 1 JSON parse failed: {e}. Raw: {str(ps1_raw)[:50]}")
-            pass
+        if mx.Config.ENABLE_MERGED_EXTRACTION:
+            # ✅ MERGED: single LLM call producing keywords/topic/events
+            merged_prompt = (
+                mx.Config.PROMPT_DIALOG_EXTRACT_MERGED
+                .replace("{session_start_time}", str(session_start_time or "Unknown"))
+                .replace("{session_end_time}", str(session_end_time or session_start_time or "Unknown"))
+                .replace("{text}", content_str)
+            )
 
-        # ✅ PASS 2: Classify mentions and assign temporal metadata
-        events: List[Any] = []  # Will hold dict events (with type, start_time, end_time)
-        if mentions:
-            if mx.Config.ENABLE_EVENT_CLASSIFICATION:
-                # Use LLM for event classification
-                mentions_json = mx.json.dumps(mentions, ensure_ascii=False)
-                ps2_prompt = (
-                    mx.Config.PROMPT_DIALOG_CLASSIFICATION
-                    .replace("{session_start_time}", str(session_start_time or "Unknown"))
-                    .replace("{session_end_time}", str(session_end_time or session_start_time or "Unknown"))
-                    .replace("{mentions_json}", mentions_json)
+            merged_raw = self.worker.chat_completion(
+                merged_prompt,
+                note=f"{prefix}_NotePS_Merged",
+                json_mode=True,
+                enable_functions=True,  # Enable temporal resolution function calling
+                extra={"prompt_tokens_est": self.worker.count_tokens(merged_prompt), "stage": "build"},
+            )
+
+            if not merged_raw or not str(merged_raw).strip():
+                mx.logger.warning(
+                    f"⚠️ [WARN] Box {new_box['box_id']}: LLM returned EMPTY response (Merged). Fallback triggered."
+                )
+            elif new_box["box_id"] < 5:
+                mx.logger.info(
+                    f"🔍 [DEBUG] Box {new_box['box_id']} Merged raw output (first 500 chars): {str(merged_raw)[:500]}..."
                 )
 
-                ps2_raw = self.worker.chat_completion(
-                    ps2_prompt,
-                    note=f"{prefix}_NotePS2_Classify",
+            try:
+                d = mx.json.loads(merged_raw)
+                topic = str(d.get("topic", "") or "").strip()
+                kws = d.get("keywords", [])
+                if isinstance(kws, list):
+                    keywords_txt = ", ".join([str(k).strip() for k in kws if str(k).strip()])
+                else:
+                    keywords_txt = str(kws).strip()
+
+                evs = d.get("events", [])
+                if isinstance(evs, list):
+                    events = [ev for ev in evs if ev]
+                else:
+                    events = []
+            except Exception as e:
+                if merged_raw and str(merged_raw).strip():
+                    mx.logger.error(
+                        f"❌ [ERROR] Box {new_box['box_id']} Merged JSON parse failed: {e}. Raw: {str(merged_raw)[:50]}"
+                    )
+
+        else:
+            # ✅ PASS 1: Extract mentions (strings only, no classification)
+            ps1_prompt = (
+                mx.Config.PROMPT_DIALOG_EXTRACT
+                .replace("{text}", content_str)
+            )
+
+            if mx.Config.BUILD_VARIANT == "b1":
+                from local_temporal import extract_pass1
+                ps1_raw = extract_pass1(self.worker, content_str, session_end_time, prefix)
+            else:
+                ps1_raw = self.worker.chat_completion(
+                    ps1_prompt,
+                    note=f"{prefix}_NotePS1_Extract",
                     json_mode=True,
-                    extra={"prompt_tokens_est": self.worker.count_tokens(ps2_prompt), "stage": "build"},
+                    enable_functions=True,  # Enable temporal resolution function calling
+                    extra={"prompt_tokens_est": self.worker.count_tokens(ps1_prompt), "stage": "build"},
                 )
 
-                if not ps2_raw or not str(ps2_raw).strip():
-                    mx.logger.warning(f"⚠️ [WARN] Box {new_box['box_id']}: LLM returned EMPTY response (Pass 2). Fallback triggered.")
-                elif new_box["box_id"] < 5:
-                    mx.logger.info(f"🔍 [DEBUG] Box {new_box['box_id']} Pass 2 raw output (first 500 chars): {str(ps2_raw)[:500]}...")
+            # 🔍 [DEBUG FIX] Detect empty response and log warning
+            if not ps1_raw or not str(ps1_raw).strip():
+                 mx.logger.warning(f"⚠️ [WARN] Box {new_box['box_id']}: LLM returned EMPTY response (Pass 1). Likely timeout/rate-limit. Fallback triggered.")
+            elif new_box["box_id"] < 5:
+                 # Verify LLM output for first few boxes
+                 mx.logger.info(f"🔍 [DEBUG] Box {new_box['box_id']} Pass 1 raw output (first 500 chars): {str(ps1_raw)[:500]}...")
 
-                try:
-                    d2 = mx.json.loads(ps2_raw)
-                    evs = d2.get("explicit_mentions", [])
-                    if isinstance(evs, list):
-                        events = [ev for ev in evs if ev]
-                    else:
-                        events = []
-                except Exception as e:
-                    if ps2_raw and str(ps2_raw).strip():
-                        mx.logger.error(f"❌ [ERROR] Box {new_box['box_id']} Pass 2 JSON parse failed: {e}. Raw: {str(ps2_raw)[:50]}")
-                    pass
-            else:
-                # Use heuristic fallback (no LLM cost)
-                mx.logger.info(f"🔍 Event classification DISABLED, using heuristic fallback for box {new_box['box_id']}")
-                events = []
-                for mention in mentions:
-                    # Create simple event with heuristic type
-                    event_type = mx.infer_event_type(mention) if hasattr(mx, 'infer_event_type') else "MISC"
-                    # Use session window as fallback for temporal metadata
-                    events.append({
-                        "description": mention,
-                        "type": event_type,
-                        "start_time": str(session_start_time or "Unknown"),
-                        "end_time": str(session_end_time or session_start_time or "Unknown")
-                    })
+            try:
+                d = mx.json.loads(ps1_raw)
+                topic = str(d.get("topic", "") or "").strip()
+                kws = d.get("keywords", [])
+                if isinstance(kws, list):
+                    keywords_txt = ", ".join([str(k).strip() for k in kws if str(k).strip()])
+                else:
+                    keywords_txt = str(kws).strip()
+
+                # ✅ Parse "mentions" (list of strings) from Pass 1
+                mns = d.get("mentions", [])
+                if isinstance(mns, list):
+                    mentions = [str(m).strip() for m in mns if str(m).strip()]
+                else:
+                    mentions = []
+            except Exception as e:
+                # 🔍 [DEBUG FIX] Catch JSON parse failures
+                if ps1_raw and str(ps1_raw).strip():
+                    mx.logger.error(f"❌ [ERROR] Box {new_box['box_id']} Pass 1 JSON parse failed: {e}. Raw: {str(ps1_raw)[:50]}")
+                pass
+
+            # ✅ PASS 2: Classify mentions and assign temporal metadata
+            if mentions:
+                if mx.Config.ENABLE_EVENT_CLASSIFICATION:
+                    # Use LLM for event classification
+                    mentions_json = mx.json.dumps(mentions, ensure_ascii=False)
+                    ps2_prompt = (
+                        mx.Config.PROMPT_DIALOG_CLASSIFICATION
+                        .replace("{session_start_time}", str(session_start_time or "Unknown"))
+                        .replace("{session_end_time}", str(session_end_time or session_start_time or "Unknown"))
+                        .replace("{mentions_json}", mentions_json)
+                    )
+
+                    ps2_raw = self.worker.chat_completion(
+                        ps2_prompt,
+                        note=f"{prefix}_NotePS2_Classify",
+                        json_mode=True,
+                        extra={"prompt_tokens_est": self.worker.count_tokens(ps2_prompt), "stage": "build"},
+                    )
+
+                    if not ps2_raw or not str(ps2_raw).strip():
+                        mx.logger.warning(f"⚠️ [WARN] Box {new_box['box_id']}: LLM returned EMPTY response (Pass 2). Fallback triggered.")
+                    elif new_box["box_id"] < 5:
+                        mx.logger.info(f"🔍 [DEBUG] Box {new_box['box_id']} Pass 2 raw output (first 500 chars): {str(ps2_raw)[:500]}...")
+
+                    try:
+                        d2 = mx.json.loads(ps2_raw)
+                        evs = d2.get("explicit_mentions", [])
+                        if isinstance(evs, list):
+                            events = [ev for ev in evs if ev]
+                        else:
+                            events = []
+                    except Exception as e:
+                        if ps2_raw and str(ps2_raw).strip():
+                            mx.logger.error(f"❌ [ERROR] Box {new_box['box_id']} Pass 2 JSON parse failed: {e}. Raw: {str(ps2_raw)[:50]}")
+                        pass
+                else:
+                    # Use heuristic fallback (no LLM cost)
+                    mx.logger.info(f"🔍 Event classification DISABLED, using heuristic fallback for box {new_box['box_id']}")
+                    events = []
+                    for mention in mentions:
+                        # Create simple event with heuristic type
+                        event_type = mx.infer_event_type(mention) if hasattr(mx, 'infer_event_type') else "MISC"
+                        # Use session window as fallback for temporal metadata
+                        events.append({
+                            "description": mention,
+                            "type": event_type,
+                            "start_time": str(session_start_time or "Unknown"),
+                            "end_time": str(session_end_time or session_start_time or "Unknown")
+                        })
 
         topic_kw_text = f"{topic} {keywords_txt}".strip()
 
@@ -432,23 +421,14 @@ class MemoryBuilder:
                 username=self.graph_config.memgraph_username,
                 password=self.graph_config.memgraph_password,
             )
+            ollama_model = os.getenv(
+                "OLLAMA_LLM_MODEL",
+                "alibayram/Qwen3-30B-A3B-Instruct-2507:latest",
+            )
+            ollama_base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
             graph_prompt_extra = os.getenv("GRAPH_RELATION_PROMPT_EXTRA")
-            graph_provider = str(os.getenv("GRAPH_LLM_PROVIDER") or "openai").strip().lower()
-            if graph_provider == "ollama":
-                ollama_model = os.getenv("GRAPH_LLM_MODEL") or mx.Config.OLLAMA_LLM_MODEL
-                ollama_base_url = os.getenv("GRAPH_LLM_BASE_URL") or mx.Config.OLLAMA_BASE_URL
-                llm = OllamaToolCaller(model=ollama_model, base_url=ollama_base_url)
-            else:
-                openai_model = os.getenv("GRAPH_LLM_MODEL") or "Qwen/Qwen3-30B-A3B-Instruct-2507"
-                openai_base_url = os.getenv("GRAPH_LLM_BASE_URL") or "http://localhost:8000/v1"
-                openai_api_key = os.getenv("GRAPH_LLM_API_KEY") or mx.Config.API_KEY or os.getenv("OPENAI_API_KEY")
-                llm = OpenAIToolCaller(
-                    model=openai_model,
-                    api_key=openai_api_key,
-                    base_url=openai_base_url,
-                )
             self.entity_extractor = GraphEntitiesExtractor(
-                llm=llm,
+                llm=OllamaToolCaller(model=ollama_model, base_url=ollama_base_url),
                 custom_prompt=graph_prompt_extra,
                 use_heuristic_relations=False,
                 drop_weak_relations=True,
@@ -618,7 +598,7 @@ class MemoryBuilder:
         do_write_incremental = mx.Config.CHECKPOINT_EVERY_SAMPLE if write_incremental is None else bool(write_incremental)
 
         for i, sample in enumerate(mx._tqdm(raw_list, total=len(raw_list), desc="BUILD locomo conversations")):
-            user_id = f"{i}"
+            user_id = f"locomo{i + 1}"
             sample_id = str((sample or {}).get("sample_id", "") or "").strip()
             conv_idx_1based = i + 1
             use_locomo_session_prefix = bool(getattr(mx.Config, "LOCOMO_SESSION_PREFIX", False))
