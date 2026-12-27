@@ -1,0 +1,82 @@
+{
+  "per_million_usd": {
+    "input": 0.15,
+    "output": 0.6,
+    "cached_input": 0.075
+  },
+  "common_build_usd": 0.7299405,
+  "api_billed_usd": null,
+  "build_missing_usage": 0,
+  "A": {
+    "retrieval_ms": {
+      "mean": 12146.193637689576,
+      "p50": 11640.265385620296,
+      "p95": 15811.111246142535
+    },
+    "estimated_retrieval_plus_reader_ms": {
+      "mean": 13543.075519017875,
+      "p50": 12988.712489139289,
+      "p95": 16955.924681806937
+    },
+    "mean_memory_tokens": 2522.95,
+    "reader_usage": {
+      "responses": 100,
+      "missing_usage": 0,
+      "models": [
+        "gpt-4o-mini-2024-07-18"
+      ],
+      "filtered": 0,
+      "prompt_tokens": 272163,
+      "completion_tokens": 273,
+      "cached_tokens": 0
+    },
+    "reader_reference_usd": 0.04098825,
+    "amortized_usd_per_query": 0.007709287499999999
+  },
+  "C": {
+    "retrieval_ms": {
+      "mean": 12266.562007199973,
+      "p50": 11816.370530053973,
+      "p95": 16598.545185569674
+    },
+    "estimated_retrieval_plus_reader_ms": {
+      "mean": 13962.664168896154,
+      "p50": 13210.784099064767,
+      "p95": 18998.86511079967
+    },
+    "mean_memory_tokens": 2523.01,
+    "reader_usage": {
+      "responses": 100,
+      "missing_usage": 0,
+      "models": [
+        "gpt-4o-mini-2024-07-18"
+      ],
+      "filtered": 0,
+      "prompt_tokens": 272171,
+      "completion_tokens": 271,
+      "cached_tokens": 0
+    },
+    "reader_reference_usd": 0.04098825,
+    "amortized_usd_per_query": 0.007709287499999999
+  },
+  "p95_ratio": 1.049802567774561,
+  "C_recall_expand_rrf_without_minilm_ms": {
+    "mean": 38.52829189039767,
+    "p50": 29.927797615528107,
+    "p95": 86.12453816458581
+  },
+  "C_mean_blocks_scored": 40.35,
+  "extra_requests": 12,
+  "extra_usage": {
+    "responses": 12,
+    "missing_usage": 0,
+    "models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "filtered": 0,
+    "prompt_tokens": 32676,
+    "completion_tokens": 32,
+    "cached_tokens": 0
+  },
+  "extra_reference_usd": 0.0049206
+}

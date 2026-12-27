@@ -1,0 +1,63 @@
+{
+  "source": "ruler_qa2_421K",
+  "paired_C_to_D": {
+    "n": 100,
+    "D": 55,
+    "wins": 0,
+    "losses": 0,
+    "ties": 100,
+    "delta_pp": 0.0,
+    "paired_95_conservative_pp": [
+      -4.287403023843848,
+      4.287403023843848
+    ],
+    "mcnemar_p": 1.0,
+    "C": 55
+  },
+  "changes_from_A": [],
+  "counts": {
+    "paths": 37,
+    "new_candidate_kept": 0,
+    "changed_without_new_candidate": 0,
+    "previous_top5_displaced": 0,
+    "changed_vs_C": 0
+  },
+  "official_correct_by_status": {
+    "unreviewed": {
+      "n": 85,
+      "A": 51,
+      "C": 51,
+      "D": 51
+    },
+    "reviewed": {
+      "n": 14,
+      "A": 4,
+      "C": 4,
+      "D": 4
+    },
+    "unsupported": {
+      "n": 1,
+      "A": false,
+      "C": false,
+      "D": false
+    }
+  },
+  "recovered_sources": [
+    {
+      "id": "ruler_qa2_421K_no1",
+      "clue": 1,
+      "block": 875,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "ruler_qa2_421K_no96",
+      "clue": 1,
+      "block": 671,
+      "direct_source": true,
+      "consecutive_sources": true
+    }
+  ],
+  "recovered_source_hits": 2,
+  "consecutive_source_hits": 2
+}

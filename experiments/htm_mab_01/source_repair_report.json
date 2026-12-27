@@ -1,0 +1,29 @@
+{
+  "factconsolidation_mh_262k": {
+    "source": "factconsolidation_mh_262k",
+    "revision": "source_repair_v1",
+    "blocks": 531,
+    "turns": 18332,
+    "prior_events": 17506,
+    "events": 17940,
+    "counts": {
+      "normalized": 16594,
+      "unchanged": 6713,
+      "spelling": 749,
+      "template": 581,
+      "restored": 434,
+      "relinked": 10793,
+      "reviewed": 16
+    },
+    "unique_turns_referenced": 17940,
+    "local_encodings": 434,
+    "api_calls": 0,
+    "input_sha256": "5d44111f9a0beb32af2ff39caf8b6cc9f4accaf64a0f7e912f62424cc535678c",
+    "original_sha256": "e653ce2c0e0c57f10a0cff0fb52c339a401fbb9fa7060203f116e61dcc889bad",
+    "files": {
+      "event-vectors-e9031bd42342bb6e0fc176ad1dacd054e702d868a08be30b5939969d4d50a20a.npy": "72fa8cf159f945cdb88a1d93055997eefc27e0f4e8a97362910c70837f773253",
+      "final_boxes_content.jsonl": "109da7c9f1d3994415760a656d610e9caf1aae23a229fbd90bad49a2600e1db7",
+      "source_changes.jsonl": "e6a1217791c273ff6fde698934d8b6f3f5142bdf832e708ad9f7c913fe19b3a6"
+    }
+  }
+}

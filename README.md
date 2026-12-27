@@ -1,3 +1,16 @@
+# SA-Mem · MemoryAgentBench
+
+This branch adds [MemoryAgentBench results, evidence analysis and reproduction instructions](experiments/htm_mab_01/README.md) to SA-Mem-M1. The comparison uses the same five-block budget and observation labels in both arms.
+
+| Accuracy | No graph | HTM + path reranking |
+|---|---:|---:|
+| MH-Doc | 54% | 59% |
+| FactCon-MH | 5% | 10% |
+| SH-Doc | 90% | 90% |
+| FactCon-SH | 68% | 70% |
+
+Run `python -m experiments.htm_mab_01.verify_results` to recompute the paired statistics and evidence coverage offline. The original SA-Mem-M1 instructions follow.
+
 # SA-Mem-M1
 
 This release contains the frozen SA-Mem memory construction and retrieval experiments for LongMemEval-S and LoCoMo. M1 makes one GPT-4o-mini extraction request per MemBlock. It records event descriptions, verbatim temporal expressions, and source turns. Local resolution preserves the distinction between session time and event time.

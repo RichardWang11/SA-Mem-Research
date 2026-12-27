@@ -1,0 +1,37 @@
+id,added_to_top5,new_candidates_kept,removed_from_top5,removed_at_fusion,pre_repair_hit,answer_changed,correct_A,correct_D
+factconsolidation_mh_262k_no2,"[49, 82]","[49, 82]","[283, 529]",[],False,True,0,0
+factconsolidation_mh_262k_no7,[260],[260],[432],[432],False,False,0,0
+factconsolidation_mh_262k_no8,[95],[],[486],[486],False,False,0,0
+factconsolidation_mh_262k_no14,[208],[208],[175],[175],False,False,0,0
+factconsolidation_mh_262k_no15,[489],[489],[492],[492],False,False,1,1
+factconsolidation_mh_262k_no22,[184],[],[9],[9],False,True,0,0
+factconsolidation_mh_262k_no23,"[104, 301]",[104],"[181, 391]","[181, 391]",False,True,0,1
+factconsolidation_mh_262k_no28,[388],[],[119],[119],False,False,0,0
+factconsolidation_mh_262k_no29,[145],[],[486],[486],False,False,0,0
+factconsolidation_mh_262k_no36,"[11, 208, 426]","[11, 208, 426]","[53, 155, 415]","[53, 155, 415]",False,False,0,0
+factconsolidation_mh_262k_no40,[391],[],[139],[139],True,False,0,0
+factconsolidation_mh_262k_no41,[173],[173],[104],[],False,True,0,0
+factconsolidation_mh_262k_no44,"[254, 481]",[],"[53, 103]","[53, 103]",False,False,0,0
+factconsolidation_mh_262k_no51,[390],[],[307],[307],False,False,0,0
+factconsolidation_mh_262k_no54,[461],[],[122],[122],False,False,0,0
+factconsolidation_mh_262k_no55,[53],[],[415],[415],False,False,0,0
+factconsolidation_mh_262k_no56,[401],[],[496],[496],False,False,0,0
+factconsolidation_mh_262k_no57,[525],[],[430],[430],False,True,0,0
+factconsolidation_mh_262k_no60,[238],[],[271],[271],False,False,0,0
+factconsolidation_mh_262k_no61,[42],[],[402],[402],False,False,0,0
+factconsolidation_mh_262k_no66,[248],[248],[478],[],False,True,0,0
+factconsolidation_mh_262k_no69,[243],[],[327],[327],False,True,0,0
+factconsolidation_mh_262k_no72,[107],[107],[323],[],False,True,0,0
+factconsolidation_mh_262k_no73,[260],[260],[189],[189],False,False,0,0
+factconsolidation_mh_262k_no74,"[260, 398]",[260],"[208, 358]","[208, 358]",False,False,0,0
+factconsolidation_mh_262k_no76,[190],[],[519],[519],False,True,0,0
+factconsolidation_mh_262k_no78,[248],[248],[293],[],False,True,0,0
+factconsolidation_mh_262k_no79,"[209, 519]","[209, 519]","[1, 380]",[1],False,True,1,0
+factconsolidation_mh_262k_no81,[140],[],[316],[316],False,False,0,0
+factconsolidation_mh_262k_no82,[440],[],[465],[465],False,True,0,0
+factconsolidation_mh_262k_no84,[124],[],[434],[434],True,False,0,0
+factconsolidation_mh_262k_no88,[426],[426],[499],[499],False,True,0,0
+factconsolidation_mh_262k_no90,[467],[467],[244],[],False,True,0,0
+factconsolidation_mh_262k_no91,[365],[365],[121],[],False,False,0,0
+factconsolidation_mh_262k_no93,[53],[],[293],[293],False,False,0,0
+factconsolidation_mh_262k_no94,[311],[],[62],[62],False,False,1,1

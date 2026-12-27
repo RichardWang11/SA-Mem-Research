@@ -1,0 +1,28 @@
+{
+  "D": {
+    "n": 64,
+    "any_conflict": 34,
+    "complete": 5,
+    "complete_with_conflict": 3,
+    "complete_with_last_conflict": 3,
+    "complete_incorrect": 3,
+    "complete_incorrect_matches_old_last": 2
+  },
+  "E": {
+    "n": 64,
+    "any_conflict": 40,
+    "complete": 17,
+    "complete_with_conflict": 16,
+    "complete_with_last_conflict": 12,
+    "complete_incorrect": 15,
+    "complete_incorrect_matches_old_last": 6
+  },
+  "two_slots": {
+    "complete_possible": 22,
+    "clean_possible": 5,
+    "complete_with_conflict": 16,
+    "fixed_conflict": 12,
+    "same_block": 1,
+    "removable": 4
+  }
+}

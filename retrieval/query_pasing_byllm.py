@@ -1156,6 +1156,9 @@ def _m_last_n(q, bt):
         s = date(s_date.year, s_date.month, 1)
         return _mk(q, m, s, today, "RELATIVE_RANGE", "RANGE")
     if unit == "year":
+        # A relative interval can predate datetime's first representable year.
+        if n > today.year:
+            return None
         s = today.replace(year=today.year - n + 1, month=1, day=1)
         return _mk(q, m, s, today, "RELATIVE_RANGE", "RANGE")
     if unit == "quarter":

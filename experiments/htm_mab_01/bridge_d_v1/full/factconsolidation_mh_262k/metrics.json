@@ -1,0 +1,89 @@
+{
+  "source": "factconsolidation_mh_262k",
+  "stage": "full",
+  "questions": 100,
+  "graph": {
+    "source": "factconsolidation_mh_262k",
+    "version": "bridge_d_v1",
+    "memory": "source_repair_v1",
+    "blocks": 531,
+    "events": 17940,
+    "keyed_events": 17940,
+    "d_edges": 46128,
+    "events_with_edges": 14799,
+    "graph_seconds": 0.7653988031670451,
+    "graph_bytes": 5940392,
+    "additional_api_tokens": 0,
+    "graph_sha256": "6ebf9a4d0f8a0bd45a413d53898307e2297f52eaef30b2d866cb2c2037b6d1ea",
+    "precheck_questions": 100,
+    "d_possible": 100
+  },
+  "expanded": 96,
+  "changed_top40_set": 94,
+  "changed_top40_order_or_set": 96,
+  "changed_final": 36,
+  "changed_reader_usage": {
+    "responses": 36,
+    "missing_usage": 0,
+    "models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "filtered": 0,
+    "prompt_tokens": 98032,
+    "completion_tokens": 84,
+    "cached_tokens": 1408
+  },
+  "reused": 64,
+  "correct_A": 3,
+  "correct_D": 3,
+  "wins": 1,
+  "losses": 1,
+  "D_ms": {
+    "common_ms": {
+      "mean": 44.45247474126518,
+      "p50": 30.03118187189102,
+      "p95": 108.0274416133761
+    },
+    "seed_ms": {
+      "mean": 6092.997583365068,
+      "p50": 5743.059024680406,
+      "p95": 7883.153309812768
+    },
+    "expand_rrf_ms": {
+      "mean": 0.3600269090384245,
+      "p50": 0.33434294164180756,
+      "p95": 0.5788267590105532
+    },
+    "rerank_pack_ms": {
+      "mean": 6688.039499633014,
+      "p50": 6372.625324875116,
+      "p95": 9259.529456030576
+    },
+    "retrieval_ms": {
+      "mean": 12825.849584648386,
+      "p50": 12361.723891459405,
+      "p95": 17304.732230398804
+    }
+  },
+  "subject_c_hits": [
+    "factconsolidation_mh_262k_no54",
+    "factconsolidation_mh_262k_no81",
+    "factconsolidation_mh_262k_no82",
+    "factconsolidation_mh_262k_no94"
+  ],
+  "pre_repair_hits": [
+    "factconsolidation_mh_262k_no40",
+    "factconsolidation_mh_262k_no84"
+  ],
+  "incremental_reader_usage": {
+    "responses": 30,
+    "missing_usage": 0,
+    "models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "filtered": 0,
+    "prompt_tokens": 81680,
+    "completion_tokens": 74,
+    "cached_tokens": 1408
+  }
+}

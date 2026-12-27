@@ -1,0 +1,78 @@
+{
+  "source": "factconsolidation_mh_262k",
+  "questions": 100,
+  "stage": "full",
+  "eligible": 93,
+  "changed_sets": 92,
+  "changed_answers": 55,
+  "changed_vs_G": 51,
+  "wins": [
+    "factconsolidation_mh_262k_no61",
+    "factconsolidation_mh_262k_no79"
+  ],
+  "losses": [
+    "factconsolidation_mh_262k_no23"
+  ],
+  "extra_usage": {
+    "responses": 92,
+    "missing_usage": 0,
+    "models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "filtered": 0,
+    "prompt_tokens": 250559,
+    "completion_tokens": 237,
+    "cached_tokens": 0
+  },
+  "extra_reference_usd": 0.03772605,
+  "prompt_D": 272213,
+  "reader_usage": {
+    "responses": 100,
+    "missing_usage": 0,
+    "models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "filtered": 0,
+    "prompt_tokens": 272323,
+    "completion_tokens": 259,
+    "cached_tokens": 0
+  },
+  "added_ms": {
+    "mean": 109.737888565287,
+    "p50": 93.65499950945377,
+    "p95": 229.52141175046563
+  },
+  "estimated_total_ms": {
+    "mean": 12935.587473213673,
+    "p50": 12479.078461416066,
+    "p95": 17510.44968520291
+  },
+  "A_to_E": {
+    "n": 100,
+    "A": 3,
+    "E": 4,
+    "wins": 1,
+    "losses": 0,
+    "ties": 99,
+    "delta_pp": 1.0,
+    "paired_95_conservative_pp": [
+      -4.274825032732627,
+      6.2119220210932875
+    ],
+    "mcnemar_p": 1.0
+  },
+  "D_to_E": {
+    "n": 100,
+    "E": 4,
+    "wins": 2,
+    "losses": 1,
+    "ties": 97,
+    "delta_pp": 1.0,
+    "paired_95_conservative_pp": [
+      -6.044115269739966,
+      7.864969363467125
+    ],
+    "mcnemar_p": 1.0,
+    "D": 3
+  }
+}

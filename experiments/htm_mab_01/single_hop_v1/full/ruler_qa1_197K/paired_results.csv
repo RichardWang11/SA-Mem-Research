@@ -1,0 +1,101 @@
+id,gold,expanded,changed,A,correct_A,finish_A,E,correct_E,finish_E
+ruler_qa1_197K_no0,"['France', 'France', 'France', 'France']",False,False,France,True,stop,France,True,stop
+ruler_qa1_197K_no1,"['10th and 11th centuries', 'in the 10th and 11th centuries', '10th and 11th centuries', '10th and 11th centuries']",False,False,The Normans were in Normandy during the 10th and 11th centuries.,True,stop,The Normans were in Normandy during the 10th and 11th centuries.,True,stop
+ruler_qa1_197K_no2,"['Denmark, Iceland and Norway', 'Denmark, Iceland and Norway', 'Denmark, Iceland and Norway', 'Denmark, Iceland and Norway']",False,False,"Denmark, Iceland, and Norway.",True,stop,"Denmark, Iceland, and Norway.",True,stop
+ruler_qa1_197K_no3,"['Rollo', 'Rollo', 'Rollo', 'Rollo']",False,False,Rollo,True,stop,Rollo,True,stop
+ruler_qa1_197K_no4,"['10th century', 'the first half of the 10th century', '10th', '10th']",False,False,10th century,True,stop,10th century,True,stop
+ruler_qa1_197K_no5,"['William the Conqueror', 'William the Conqueror', 'William the Conqueror']",False,False,Duke William II of Normandy.,False,stop,Duke William II of Normandy.,False,stop
+ruler_qa1_197K_no6,"['Richard I', 'Richard I', 'Richard I']",False,False,"Rollo was the ruler of the Duchy of Normandy, established by the treaty of Saint-Clair-sur-Epte.",False,stop,"Rollo was the ruler of the Duchy of Normandy, established by the treaty of Saint-Clair-sur-Epte.",False,stop
+ruler_qa1_197K_no7,"['Catholic', 'Catholic orthodoxy', 'Catholic']",False,False,The Normans adopted Catholicism (Christianity).,True,stop,The Normans adopted Catholicism (Christianity).,True,stop
+ruler_qa1_197K_no8,"['Viking', 'Norseman, Viking', 'Norseman, Viking']",False,False,"The original meaning of the word ""Norman"" is ""Northman"" or ""Norseman,"" derived from Old Low Franconian Nortmann or Old Norse Norðmaðr.",False,stop,"The original meaning of the word ""Norman"" is ""Northman"" or ""Norseman,"" derived from Old Low Franconian Nortmann or Old Norse Norðmaðr.",False,stop
+ruler_qa1_197K_no9,"['9th century', '9th century', '9th century']",False,False,In the 9th century.,True,stop,In the 9th century.,True,stop
+ruler_qa1_197K_no10,"['911', '911', '911']",False,False,The Duchy of Normandy was founded in 911.,True,stop,The Duchy of Normandy was founded in 911.,True,stop
+ruler_qa1_197K_no11,"['King Charles III', 'King Charles III', 'King Charles III']",False,False,King Charles III of West Francia.,True,stop,King Charles III of West Francia.,True,stop
+ruler_qa1_197K_no12,"['Seine', 'Epte', 'Seine']",False,False,The river Epte.,True,stop,The river Epte.,True,stop
+ruler_qa1_197K_no13,"['Rollo', 'Rollo', 'Rollo']",False,False,Rollo.,True,stop,Rollo.,True,stop
+ruler_qa1_197K_no14,"['Catholicism', 'Catholicism', 'Catholicism']",False,False,The Norman religion was Catholicism (Christianity).,True,stop,The Norman religion was Catholicism (Christianity).,True,stop
+ruler_qa1_197K_no15,"['north', 'the north', 'north']",False,False,Normandy.,False,stop,Normandy.,False,stop
+ruler_qa1_197K_no16,"['fighting horsemen', 'fighting horsemen', 'fighting horsemen']",False,False,Fighting horsemen.,True,stop,Fighting horsemen.,True,stop
+ruler_qa1_197K_no17,"['Seljuk Turks', 'the Pechenegs, the Bulgars, and especially the Seljuk Turks', 'the Seljuk Turks']",False,False,"The main enemy of the Normans in Italy, the Byzantine Empire, and Armenia was the Seljuk Turks.",True,stop,"The main enemy of the Normans in Italy, the Byzantine Empire, and Armenia was the Seljuk Turks.",True,stop
+ruler_qa1_197K_no18,"['1050s', 'in the 1050s', 'in the 1050s']",False,False,In the 1050s.,True,stop,In the 1050s.,True,stop
+ruler_qa1_197K_no19,"['1060s', 'In the 1060s', 'In the 1060s']",False,False,In the 1060s.,True,stop,In the 1060s.,True,stop
+ruler_qa1_197K_no20,"['Alexius Komnenos', 'Alexius Komnenos', 'Alexius Komnenos']",False,False,Byzantine general Alexius Komnenos.,True,stop,Byzantine general Alexius Komnenos.,True,stop
+ruler_qa1_197K_no21,"['Afranji', 'Afranji', 'Afranji']",False,False,Afranji,True,stop,Afranji,True,stop
+ruler_qa1_197K_no22,"['Oursel', 'Oursel', 'Oursel']",False,False,Oursel,True,stop,Oursel,True,stop
+ruler_qa1_197K_no23,"['Turkish forces', 'Turkish forces', 'Turkish forces']",False,False,The Normans teamed up with the local Armenian population in Anatolia.,False,stop,The Normans teamed up with the local Armenian population in Anatolia.,False,stop
+ruler_qa1_197K_no24,"['Norman mercenary', 'an Italo-Norman named Raoul', 'descended from an Italo-Norman named Raoul']",False,False,The Raouliii family was descended from an Italo-Norman named Raoul.,True,stop,The Raouliii family was descended from an Italo-Norman named Raoul.,True,stop
+ruler_qa1_197K_no25,"['Robert Guiscard', 'Robert Guiscard', 'Robert Guiscard']",False,False,Robert Guiscard,True,stop,Robert Guiscard,True,stop
+ruler_qa1_197K_no26,"['1082', 'February 1082', 'February 1082']",False,False,Dyrrachium fell to the Normans in February 1082.,True,stop,Dyrrachium fell to the Normans in February 1082.,True,stop
+ruler_qa1_197K_no27,"['30,000', '30,000', '30,000']",False,False,"30,000 men.",True,stop,"30,000 men.",True,stop
+ruler_qa1_197K_no28,"['Deabolis', 'Deabolis', 'Deabolis']",False,False,In the city of Deabolis.,True,stop,In the city of Deabolis.,True,stop
+ruler_qa1_197K_no29,"['Bohemond', 'Bohemond', 'Bohemond']",False,False,Bohemond.,True,stop,Bohemond.,True,stop
+ruler_qa1_197K_no30,"['Deabolis', 'the river Deabolis', 'Deabolis']",False,False,The river Deabolis.,True,stop,The river Deabolis.,True,stop
+ruler_qa1_197K_no31,"['1185', 'in 1185', '1185']",False,False,The Normans attacked Dyrrachium in 1107 and again in 1185.,True,stop,The Normans attacked Dyrrachium in 1107 and again in 1185.,True,stop
+ruler_qa1_197K_no32,"['Dyrrachium', 'Dyrrachium', 'Dyrrachium']",False,False,Blount Island Command,False,stop,Blount Island Command,False,stop
+ruler_qa1_197K_no33,"['the Adriatic', 'the Adriatic', 'Adriatic']",False,False,Dyrrachium was located in Albania.,False,stop,Dyrrachium was located in Albania.,False,stop
+ruler_qa1_197K_no34,"['King Ethelred II', 'Ethelred II', 'King Ethelred II']",False,False,Emma married King Ethelred II of England.,True,stop,Emma married King Ethelred II of England.,True,stop
+ruler_qa1_197K_no35,"['Duke Richard II', 'Duke Richard II', 'Duke Richard II']",False,False,Duke Richard II of Normandy.,True,stop,Duke Richard II of Normandy.,True,stop
+ruler_qa1_197K_no36,"['Normandy', 'Normandy', 'Normandy']",False,False,Ethelred fled to Normandy.,True,stop,Ethelred fled to Normandy.,True,stop
+ruler_qa1_197K_no37,"['Sweyn Forkbeard', 'Sweyn Forkbeard', 'Sweyn Forkbeard']",False,False,Sweyn Forkbeard.,True,stop,Sweyn Forkbeard.,True,stop
+ruler_qa1_197K_no38,"['Harthacnut', 'Harthacnut', 'Harthacnut']",False,False,Harthacnut.,True,stop,Harthacnut.,True,stop
+ruler_qa1_197K_no39,"['1041', 'in 1041', '1041']",False,False,Edward returned in 1041.,True,stop,Edward returned in 1041.,True,stop
+ruler_qa1_197K_no40,"['Robert of Jumièges', 'Robert of Jumièges', 'Robert of Jumièges']",False,False,Robert of Jumièges.,True,stop,Robert of Jumièges.,True,stop
+ruler_qa1_197K_no41,"['Battle of Hastings', 'the Battle of Hastings', 'at the Battle of Hastings']",False,False,Harold II died at the Battle of Hastings.,True,stop,Harold II died at the Battle of Hastings.,True,stop
+ruler_qa1_197K_no42,"['William II', 'Duke William II', 'Duke William II']",False,False,Duke William II of Normandy.,True,stop,Duke William II of Normandy.,True,stop
+ruler_qa1_197K_no43,"['1066', 'In 1066', '1066']",False,False,1066,True,stop,1066,True,stop
+ruler_qa1_197K_no44,"['Anglo-Saxons', 'the Anglo-Saxons', 'Anglo-Saxons']",False,False,The Anglo-Saxons.,True,stop,The Anglo-Saxons.,True,stop
+ruler_qa1_197K_no45,"['Modern English', 'Modern English', 'Modern English']",False,False,"The Anglo-Norman language was eventually absorbed into the Anglo-Saxon language, helping in the development of Middle English, which in turn evolved into Modern English.",True,stop,"The Anglo-Norman language was eventually absorbed into the Anglo-Saxon language, helping in the development of Middle English, which in turn evolved into Modern English.",True,stop
+ruler_qa1_197K_no46,"['1169', '1169', '1169']",False,False,1169,True,stop,1169,True,stop
+ruler_qa1_197K_no47,"['Ireland', 'Ireland', 'Ireland']",False,False,Ireland,True,stop,Ireland,True,stop
+ruler_qa1_197K_no48,"['Irish', 'Irish', 'Irish']",False,False,Irish culture.,True,stop,Irish culture.,True,stop
+ruler_qa1_197K_no49,"['Edgar', 'Edgar', 'Edgar Atheling']",False,False,Edgar Atheling.,True,stop,Edgar Atheling.,True,stop
+ruler_qa1_197K_no50,"['King Malcolm III of Scotland', 'King Malcolm III', 'King Malcolm III']",False,False,King Malcolm III of Scotland.,True,stop,King Malcolm III of Scotland.,True,stop
+ruler_qa1_197K_no51,"['1072', '1072', '1072']",False,False,1072,True,stop,1072,True,stop
+ruler_qa1_197K_no52,"['Duncan', 'Duncan', 'Duncan']",False,False,Duncan.,True,stop,Duncan.,True,stop
+ruler_qa1_197K_no53,"['Sybilla of Normandy', 'Sybilla of Normandy', 'Sybilla']",False,False,Sybilla of Normandy.,True,stop,Sybilla of Normandy.,True,stop
+ruler_qa1_197K_no54,"['Norman', 'Norman', 'Norman']",False,False,"The arrival of Norman culture in Scotland is known as the ""Davidian Revolution.""",True,stop,"The arrival of Norman culture in Scotland is known as the ""Davidian Revolution.""",True,stop
+ruler_qa1_197K_no55,"['Hereford', 'Hereford', 'Hereford']",False,False,Ralph was earl of Hereford.,True,stop,Ralph was earl of Hereford.,True,stop
+ruler_qa1_197K_no56,"['the Welsh', 'the Welsh', 'the Welsh']",False,False,Ralph was in charge of warring with the Welsh.,True,stop,Ralph was in charge of warring with the Welsh.,True,stop
+ruler_qa1_197K_no57,"['Edward the Confessor', 'Edward the Confessor', 'Edward the Confessor']",False,False,Edward the Confessor made Ralph earl.,True,stop,Edward the Confessor made Ralph earl.,True,stop
+ruler_qa1_197K_no58,"['Wales', 'Wales', 'Wales']",False,False,Wales,True,stop,Wales,True,stop
+ruler_qa1_197K_no59,"['1018', '1064', '1018']",False,False,1018,True,stop,1018,True,stop
+ruler_qa1_197K_no60,"['William of Montreuil', 'William of Montreuil', 'William of Montreuil']",False,False,William of Montreuil.,True,stop,William of Montreuil.,True,stop
+ruler_qa1_197K_no61,"['1097', '1097', '1097']",False,False,The Siege of Antioch took place in 1097.,True,stop,The Siege of Antioch took place in 1097.,True,stop
+ruler_qa1_197K_no62,"['Tancred', 'Tancred', 'Tancred']",False,False,Tancred,True,stop,Tancred,True,stop
+ruler_qa1_197K_no63,"['Jerusalem', 'Jerusalem', 'Jerusalem']",False,False,The conquest of Jerusalem.,True,stop,The conquest of Jerusalem.,True,stop
+ruler_qa1_197K_no64,"['380 years', '380 years', '380 years']",False,False,Western Europe controlled Cyprus for 380 years.,True,stop,Western Europe controlled Cyprus for 380 years.,True,stop
+ruler_qa1_197K_no65,"['a storm', 'a storm', 'a storm']",False,False,A storm dispersed his fleet.,True,stop,A storm dispersed his fleet.,True,stop
+ruler_qa1_197K_no66,"['Berengaria', 'Berengaria', 'Berengaria']",False,False,Berengaria.,True,stop,Berengaria.,True,stop
+ruler_qa1_197K_no67,"['1191', '1191', '1191']",False,False,1191,True,stop,1191,True,stop
+ruler_qa1_197K_no68,"['Isaac Komnenos', 'Isaac', 'Isaac Komnenos']",False,False,Isaac Komnenos.,True,stop,Isaac Komnenos.,True,stop
+ruler_qa1_197K_no69,"['Conrad of Montferrat', 'Conrad of Montferrat', 'Conrad of Montferrat']",False,False,Conrad of Montferrat.,True,stop,Conrad of Montferrat.,True,stop
+ruler_qa1_197K_no70,"['silver', 'silver', 'silver']",False,False,Silver.,True,stop,Silver.,True,stop
+ruler_qa1_197K_no71,"['Guy de Lusignan', 'Guy de Lusignan', 'Guy de Lusignan']",False,False,Guy de Lusignan led Richard's troops when Cyprus was conquered.,True,stop,Guy de Lusignan led Richard's troops when Cyprus was conquered.,True,stop
+ruler_qa1_197K_no72,"['Africa', 'Africa', 'Africa']",False,False,Africa,True,stop,Africa,True,stop
+ruler_qa1_197K_no73,"['Bethencourt', 'Bethencourt', 'Bethencourt']",False,False,Jean de Bethencourt,True,stop,Jean de Bethencourt,True,stop
+ruler_qa1_197K_no74,"['Enrique Pérez de Guzmán', 'Enrique Pérez de Guzmán', 'Enrique Pérez de Guzmán']",False,False,BSkyB bought the rights.,False,stop,BSkyB bought the rights.,False,stop
+ruler_qa1_197K_no75,"['Maciot de Bethencourt', 'Maciot de Bethencourt', 'Maciot de Bethencourt']",False,False,Maciot de Bethencourt sold the rights to the islands.,True,stop,Maciot de Bethencourt sold the rights to the islands.,True,stop
+ruler_qa1_197K_no76,"['Channel Islands', 'the Channel Islands', 'the Channel Islands']",False,False,Jersey and Guernsey are in the Channel Islands.,True,stop,Jersey and Guernsey are in the Channel Islands.,True,stop
+ruler_qa1_197K_no77,"['two', 'two', 'two']",False,False,Two customaries.,True,stop,Two customaries.,True,stop
+ruler_qa1_197K_no78,"['Romanesque', 'Romanesque', 'Romanesque']",False,False,"The Norman architecture idiom is characterized by rounded arches, particularly over windows and doorways, and massive proportions, representing a unique Romanesque style that spread to England and Italy.",True,stop,"The Norman architecture idiom is characterized by rounded arches, particularly over windows and doorways, and massive proportions, representing a unique Romanesque style that spread to England and Italy.",True,stop
+ruler_qa1_197K_no79,"['rounded', 'rounded', 'rounded']",False,False,Rounded arches.,True,stop,Rounded arches.,True,stop
+ruler_qa1_197K_no80,"['Early Gothic', 'Early Gothic', 'Early Gothic']",False,False,Early Gothic architecture.,True,stop,Early Gothic architecture.,True,stop
+ruler_qa1_197K_no81,"['Anglo-Saxon', 'Anglo-Saxon', 'Anglo-Saxon']",False,False,Anglo-Saxon architecture.,True,stop,Anglo-Saxon architecture.,True,stop
+ruler_qa1_197K_no82,"['Sicily', 'Sicily', 'Kingdom of Sicily']",False,False,The Kingdom of Sicily.,True,stop,The Kingdom of Sicily.,True,stop
+ruler_qa1_197K_no83,"['early 11th century', '11th century', 'in the early 11th century']",False,False,In the early 11th century.,True,stop,In the early 11th century.,True,stop
+ruler_qa1_197K_no84,"['dukes', 'the dukes', 'dukes']",False,False,The dukes of Normandy used the church to unify themselves.,True,stop,The dukes of Normandy used the church to unify themselves.,True,stop
+ruler_qa1_197K_no85,"['16th century', 'the 16th century', 'in the 16th century']",False,False,1562 to 1598.,False,stop,1562 to 1598.,False,stop
+ruler_qa1_197K_no86,"['embroidery', 'embroidery', 'embroidery']",False,False,Embroidery.,True,stop,Embroidery.,True,stop
+ruler_qa1_197K_no87,"['Bayeux Tapestry', 'the Bayeux Tapestry', 'the Bayeux Tapestry']",False,False,The Bayeux Tapestry.,True,stop,The Bayeux Tapestry.,True,stop
+ruler_qa1_197K_no88,"['Odo', 'Odo', 'Odo']",False,False,"Odo, the Bishop of Bayeux.",True,stop,"Odo, the Bishop of Bayeux.",True,stop
+ruler_qa1_197K_no89,"['mosaics', 'mosaics', 'mosaics']",False,False,Mosaics.,True,stop,Mosaics.,True,stop
+ruler_qa1_197K_no90,"['11th', 'the 11th', '11th']",False,False,11th century,True,stop,11th century,True,stop
+ruler_qa1_197K_no91,"['William of Volpiano and John of Ravenna', 'William of Volpiano and John of Ravenna', 'William of Volpiano and John of Ravenna']",False,False,William of Volpiano and John of Ravenna.,True,stop,William of Volpiano and John of Ravenna.,True,stop
+ruler_qa1_197K_no92,"['southern Italy', 'southern Italy', 'southern Italy']",False,False,The monks fled to southern Italy.,True,stop,The monks fled to southern Italy.,True,stop
+ruler_qa1_197K_no93,"[""Latin monastery at Sant'Eufemia."", ""a Latin monastery at Sant'Eufemia"", ""Sant'Eufemia""]",False,False,Sant'Eufemia,True,stop,Sant'Eufemia,True,stop
+ruler_qa1_197K_no94,"['Robert Guiscard', 'Robert Guiscard', 'Robert Guiscard']",False,False,Robert Guiscard.,True,stop,Robert Guiscard.,True,stop
+ruler_qa1_197K_no95,"['singing', 'singing', 'singing']",False,False,The Saint-Evroul monks were known for their tradition of singing.,True,stop,The Saint-Evroul monks were known for their tradition of singing.,True,stop
+ruler_qa1_197K_no96,"['Computational complexity theory', 'Computational complexity theory', 'Computational complexity theory']",False,False,Computational complexity theory.,True,stop,Computational complexity theory.,True,stop
+ruler_qa1_197K_no97,"['inherent difficulty', 'their inherent difficulty', 'inherent difficulty']",False,False,Computational problems are classified according to their inherent difficulty.,True,stop,Computational problems are classified according to their inherent difficulty.,True,stop
+ruler_qa1_197K_no98,"['computational problems', 'A computational problem', 'computational problem']",False,False,Computational problem.,True,stop,Computational problem.,True,stop
+ruler_qa1_197K_no99,"['if its solution requires significant resources', 'its solution requires significant resources', 'if its solution requires significant resources']",False,False,Computational complexity.,False,stop,Computational complexity.,False,stop

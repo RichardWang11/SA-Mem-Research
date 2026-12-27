@@ -1,0 +1,289 @@
+{
+  "source": "factconsolidation_mh_262k",
+  "paired_C_to_D": {
+    "n": 100,
+    "D": 3,
+    "wins": 1,
+    "losses": 1,
+    "ties": 98,
+    "delta_pp": 0.0,
+    "paired_95_conservative_pp": [
+      -6.199344029982067,
+      6.199344029982067
+    ],
+    "mcnemar_p": 1.0,
+    "C": 3
+  },
+  "changes_from_A": [
+    {
+      "id": "factconsolidation_mh_262k_no23",
+      "outcome": "win",
+      "new_candidate_kept": [
+        104
+      ],
+      "prior_top5_displaced": [
+        181,
+        391
+      ]
+    },
+    {
+      "id": "factconsolidation_mh_262k_no79",
+      "outcome": "loss",
+      "new_candidate_kept": [
+        209,
+        519
+      ],
+      "prior_top5_displaced": [
+        1
+      ]
+    }
+  ],
+  "counts": {
+    "paths": 674,
+    "new_candidate_kept": 16,
+    "changed_without_new_candidate": 20,
+    "previous_top5_displaced": 29,
+    "changed_vs_C": 34
+  },
+  "official_correct_by_status": {
+    "match": {
+      "n": 64,
+      "A": 2,
+      "C": 2,
+      "D": 3
+    },
+    "different": {
+      "n": 25,
+      "A": 1,
+      "C": 1,
+      "D": 0
+    },
+    "missing_edge": {
+      "n": 11,
+      "A": 0,
+      "C": 0,
+      "D": 0
+    }
+  },
+  "recovered_sources": [
+    {
+      "id": "factconsolidation_mh_262k_no0",
+      "clue": 1,
+      "block": 207,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no5",
+      "clue": 1,
+      "block": 372,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no13",
+      "clue": 1,
+      "block": 375,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no15",
+      "clue": 1,
+      "block": 489,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no22",
+      "clue": 1,
+      "block": 457,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no23",
+      "clue": 1,
+      "block": 104,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no29",
+      "clue": 1,
+      "block": 349,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no31",
+      "clue": 1,
+      "block": 520,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no34",
+      "clue": 1,
+      "block": 84,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no37",
+      "clue": 1,
+      "block": 437,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no41",
+      "clue": 1,
+      "block": 360,
+      "direct_source": true,
+      "consecutive_sources": false
+    },
+    {
+      "id": "factconsolidation_mh_262k_no50",
+      "clue": 1,
+      "block": 344,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no51",
+      "clue": 1,
+      "block": 330,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no52",
+      "clue": 1,
+      "block": 305,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no54",
+      "clue": 1,
+      "block": 198,
+      "direct_source": false,
+      "consecutive_sources": false
+    },
+    {
+      "id": "factconsolidation_mh_262k_no55",
+      "clue": 1,
+      "block": 354,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no58",
+      "clue": 1,
+      "block": 458,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no59",
+      "clue": 1,
+      "block": 485,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no61",
+      "clue": 1,
+      "block": 450,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no66",
+      "clue": 1,
+      "block": 269,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no67",
+      "clue": 1,
+      "block": 188,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no68",
+      "clue": 1,
+      "block": 254,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no69",
+      "clue": 1,
+      "block": 160,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no70",
+      "clue": 1,
+      "block": 339,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no73",
+      "clue": 1,
+      "block": 466,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no74",
+      "clue": 1,
+      "block": 512,
+      "direct_source": false,
+      "consecutive_sources": false
+    },
+    {
+      "id": "factconsolidation_mh_262k_no83",
+      "clue": 1,
+      "block": 70,
+      "direct_source": false,
+      "consecutive_sources": false
+    },
+    {
+      "id": "factconsolidation_mh_262k_no89",
+      "clue": 1,
+      "block": 241,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no90",
+      "clue": 1,
+      "block": 437,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no93",
+      "clue": 1,
+      "block": 344,
+      "direct_source": true,
+      "consecutive_sources": true
+    },
+    {
+      "id": "factconsolidation_mh_262k_no97",
+      "clue": 1,
+      "block": 509,
+      "direct_source": true,
+      "consecutive_sources": true
+    }
+  ],
+  "recovered_source_hits": 28,
+  "consecutive_source_hits": 27
+}

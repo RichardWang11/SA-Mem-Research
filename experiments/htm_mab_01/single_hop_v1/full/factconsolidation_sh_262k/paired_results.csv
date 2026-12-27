@@ -1,0 +1,101 @@
+id,gold,expanded,changed,status,latest_id,latest,A,correct_A,finish_A,A_top40,A_top5,E,correct_E,finish_E,E_top40,E_top5
+factconsolidation_sh_262k_no0,['Federal University of Rio de Janeiro'],False,False,match,14907,Federal University of Rio de Janeiro,Federal University of Rio de Janeiro,True,stop,True,True,Federal University of Rio de Janeiro,True,stop,True,True
+factconsolidation_sh_262k_no1,['salsa'],True,True,match,15099,salsa,salsa,True,stop,True,True,salsa,True,stop,True,True
+factconsolidation_sh_262k_no2,['Israel'],True,True,match,2697,Israel,Iceland,False,stop,True,True,Iceland,False,stop,True,True
+factconsolidation_sh_262k_no3,['Boeing'],True,True,match,16767,Boeing,Apple Inc.,False,stop,True,False,Apple Inc.,False,stop,True,False
+factconsolidation_sh_262k_no4,['Kannada'],True,True,match,7636,Kannada,English,False,stop,True,False,English,False,stop,True,False
+factconsolidation_sh_262k_no5,['Methodism'],True,True,match,14063,Methodism,Methodism,True,stop,True,True,Methodism,True,stop,True,False
+factconsolidation_sh_262k_no6,['English'],False,False,match,17004,English,English,True,stop,True,True,English,True,stop,True,True
+factconsolidation_sh_262k_no7,['placekicker'],True,True,match,16987,placekicker,first baseman,False,stop,True,False,first baseman,False,stop,True,False
+factconsolidation_sh_262k_no8,['Kūkai'],True,True,different,10513,William Waynflete,William Waynflete,False,stop,True,True,Kūkai,True,stop,True,True
+factconsolidation_sh_262k_no9,['Sega AM2'],True,True,match,14180,Sega AM2,World Wide Web Consortium,False,stop,True,True,World Wide Web Consortium,False,stop,True,True
+factconsolidation_sh_262k_no10,['Russia'],True,True,match,14463,Russia,Russia,True,stop,True,True,Russia,True,stop,True,True
+factconsolidation_sh_262k_no11,['Kingdom of the Netherlands'],True,True,match,15445,Kingdom of the Netherlands,Kingdom of the Netherlands,True,stop,True,True,Kingdom of the Netherlands,True,stop,True,True
+factconsolidation_sh_262k_no12,['United Kingdom'],True,True,match,4787,United Kingdom,United Kingdom,True,stop,True,True,United Kingdom,True,stop,True,True
+factconsolidation_sh_262k_no13,['Marc Benioff'],True,True,match,14608,Marc Benioff,Marc Benioff,True,stop,True,True,Marc Benioff,True,stop,True,True
+factconsolidation_sh_262k_no14,['Ray Bradbury'],True,True,match,17816,Ray Bradbury,Matt Groening,False,stop,True,False,Matt Groening,False,stop,True,False
+factconsolidation_sh_262k_no15,['The Church of Jesus Christ of Latter-day Saints'],True,True,match,12773,The Church of Jesus Christ of Latter-day Saints,The Church of Jesus Christ of Latter-day Saints,True,length,True,True,The Church of Jesus Christ of Latter-day Saints,True,length,True,True
+factconsolidation_sh_262k_no16,['Graham Linehan'],True,True,match,8521,Graham Linehan,Graham Linehan,True,stop,True,True,Graham Linehan,True,stop,True,True
+factconsolidation_sh_262k_no17,['Dutch'],True,True,match,12988,Dutch,Dutch,True,stop,True,True,Dutch,True,stop,True,True
+factconsolidation_sh_262k_no18,['Raytheon'],True,True,match,5009,Raytheon,Raytheon,True,stop,True,True,Raytheon,True,stop,True,True
+factconsolidation_sh_262k_no19,['association football'],True,True,match,10111,association football,association football,True,stop,True,True,association football,True,stop,True,True
+factconsolidation_sh_262k_no20,['United States of America'],True,True,match,4409,United States of America,United States of America,True,stop,True,True,United States of America,True,stop,True,True
+factconsolidation_sh_262k_no21,['Yale University'],True,True,match,3131,Yale University,Yale University,True,stop,True,True,Yale University,True,stop,True,True
+factconsolidation_sh_262k_no22,['United Kingdom'],True,True,match,5371,United Kingdom,United Kingdom,True,stop,True,True,United Kingdom,True,stop,True,True
+factconsolidation_sh_262k_no23,['United States of America'],True,True,match,9654,United States of America,United States of America,True,stop,True,True,United States of America,True,stop,True,True
+factconsolidation_sh_262k_no24,['auto racing'],True,True,match,16918,auto racing,auto racing,True,stop,True,True,association football,False,stop,True,True
+factconsolidation_sh_262k_no25,['United States of America'],True,True,match,13391,United States of America,United States of America,True,stop,True,True,United States of America,True,stop,True,True
+factconsolidation_sh_262k_no26,['United States of America'],True,True,match,17038,United States of America,United States of America,True,stop,True,True,United States of America,True,stop,True,True
+factconsolidation_sh_262k_no27,['Edi Rama'],True,True,match,6038,Edi Rama,Ilir Meta,False,stop,True,True,Edi Rama,True,stop,True,True
+factconsolidation_sh_262k_no28,['Singapore'],True,True,match,16928,Singapore,Singapore,True,stop,True,True,Singapore,True,stop,True,True
+factconsolidation_sh_262k_no29,['baseball'],True,True,match,577,baseball,baseball,True,stop,True,True,baseball,True,stop,True,True
+factconsolidation_sh_262k_no30,['Madonna'],True,True,match,7017,Madonna,Answer: Madonna,True,stop,True,True,Madonna,True,stop,True,True
+factconsolidation_sh_262k_no31,['Eric Garcetti'],True,True,match,15185,Eric Garcetti,Eric Garcetti,True,stop,True,True,Eric Garcetti,True,stop,True,True
+factconsolidation_sh_262k_no32,['Berlin'],True,True,match,14005,Berlin,Berlin,True,stop,True,True,Berlin,True,stop,True,True
+factconsolidation_sh_262k_no33,['Pál Teleki'],True,True,match,10196,Pál Teleki,Giorgio Armani,False,stop,True,True,Pál Teleki,True,stop,True,True
+factconsolidation_sh_262k_no34,['midfielder'],True,True,match,16655,midfielder,midfielder,True,stop,True,True,midfielder,True,stop,True,True
+factconsolidation_sh_262k_no35,['British Broadcasting Corporation'],True,True,match,14567,British Broadcasting Corporation,British Broadcasting Corporation,True,stop,True,True,British Broadcasting Corporation,True,stop,True,True
+factconsolidation_sh_262k_no36,['Ford Motor Company'],True,True,match,13113,Ford Motor Company,Ford Motor Company,True,stop,True,True,Ford Motor Company,True,stop,True,True
+factconsolidation_sh_262k_no37,['Catholic Church'],True,True,match,11616,Catholic Church,Methodism,False,stop,True,True,Methodism,False,stop,True,True
+factconsolidation_sh_262k_no38,['MSNBC'],True,True,match,9972,MSNBC,American Broadcasting Company,False,stop,True,False,American Broadcasting Company,False,stop,True,False
+factconsolidation_sh_262k_no39,"['Francis Russell, 4th Earl of Bedford']",True,True,match,18074,"Francis Russell, 4th Earl of Bedford","Francis Russell, 4th Earl of Bedford",True,length,True,True,"Francis Russell, 4th Earl of Bedford",True,length,True,True
+factconsolidation_sh_262k_no40,['Stephen Hillenburg'],True,True,match,4629,Stephen Hillenburg,Stephen Hillenburg,True,stop,True,True,Stephen Hillenburg,True,stop,True,True
+factconsolidation_sh_262k_no41,['Israel'],True,True,match,14389,Israel,Israel,True,stop,True,True,Israel,True,stop,True,True
+factconsolidation_sh_262k_no42,['Ecuador'],True,True,match,8975,Ecuador,Ecuador,True,stop,True,True,Ecuador,True,stop,True,True
+factconsolidation_sh_262k_no43,['post-punk'],True,True,match,13904,post-punk,country music,False,stop,True,False,country music,False,stop,True,False
+factconsolidation_sh_262k_no44,['Helsinki'],True,True,match,18069,Helsinki,Helsinki,True,stop,True,True,Helsinki,True,stop,True,True
+factconsolidation_sh_262k_no45,['French'],True,False,match,17955,French,English,False,stop,True,True,English,False,stop,True,True
+factconsolidation_sh_262k_no46,['The Church of Jesus Christ of Latter-day Saints'],True,True,match,15827,The Church of Jesus Christ of Latter-day Saints,The Church of Jesus Christ of Latter-day Saints,True,length,True,True,The Church of Jesus Christ of Latter-day Saints,True,length,True,True
+factconsolidation_sh_262k_no47,['basketball'],True,True,match,13765,basketball,basketball,True,stop,True,True,basketball,True,stop,True,True
+factconsolidation_sh_262k_no48,['France'],True,True,match,7691,France,France,True,stop,True,True,United Kingdom,False,stop,True,True
+factconsolidation_sh_262k_no49,['Providence'],True,False,different,14004,Ottawa,Ottawa,False,stop,True,True,Ottawa,False,stop,True,True
+factconsolidation_sh_262k_no50,['association football'],True,True,match,4098,association football,association football,True,stop,True,True,association football,True,stop,True,True
+factconsolidation_sh_262k_no51,['Jainism'],True,True,match,5298,Jainism,Catholic Church,False,stop,True,False,Catholic Church,False,stop,True,False
+factconsolidation_sh_262k_no52,['University of Mississippi'],True,True,match,12342,University of Mississippi,The Catholic University of America,False,stop,True,False,"University of California, Berkeley",False,stop,True,False
+factconsolidation_sh_262k_no53,['French'],True,True,match,15307,French,French,True,stop,True,True,French,True,stop,True,True
+factconsolidation_sh_262k_no54,['Walloon'],True,True,match,10175,Walloon,Spanish,False,stop,True,True,Spanish,False,stop,True,False
+factconsolidation_sh_262k_no55,['Denmark'],True,True,match,8814,Denmark,United States of America,False,stop,True,True,Denmark,True,stop,True,True
+factconsolidation_sh_262k_no56,['Asia'],True,True,match,5282,Asia,Europe,False,stop,True,False,Europe,False,stop,True,False
+factconsolidation_sh_262k_no57,['basketball'],True,True,match,10866,basketball,basketball,True,stop,True,True,basketball,True,stop,True,True
+factconsolidation_sh_262k_no58,['association football'],True,True,match,8565,association football,association football,True,stop,True,True,association football,True,stop,True,True
+factconsolidation_sh_262k_no59,['Hindi'],True,True,match,12996,Hindi,Hindi,True,stop,True,True,Hindi,True,stop,True,True
+factconsolidation_sh_262k_no60,"[""Bridget Jones's Diary""]",True,True,match,9733,Bridget Jones's Diary,Bridget Jones's Diary,True,stop,True,True,Bridget Jones's Diary,True,stop,True,True
+factconsolidation_sh_262k_no61,['WWE'],True,True,match,4612,WWE,University of Belgrade,False,stop,True,False,University of Belgrade,False,stop,True,False
+factconsolidation_sh_262k_no62,['North America'],False,False,match,3969,North America,North America,True,stop,True,True,North America,True,stop,True,True
+factconsolidation_sh_262k_no63,['Spanish'],False,False,match,8194,Spanish,Spanish,True,stop,True,True,Spanish,True,stop,True,True
+factconsolidation_sh_262k_no64,['Denmark'],True,True,match,5509,Denmark,Denmark,True,stop,True,True,Denmark,True,stop,True,True
+factconsolidation_sh_262k_no65,['Khalifa bin Zayed Al Nahyan'],True,True,match,5617,Khalifa bin Zayed Al Nahyan,Khalifa bin Zayed Al Nahyan,True,stop,True,True,Andrew Barr,False,stop,True,True
+factconsolidation_sh_262k_no66,['Lancaster'],True,True,match,17372,Lancaster,Lancaster,True,stop,True,True,Lancaster,True,stop,True,True
+factconsolidation_sh_262k_no67,['Netscape Comunications Corporation'],True,True,match,11062,Netscape Comunications Corporation,Microsoft,False,stop,True,True,Netscape Communications Corporation,False,stop,True,True
+factconsolidation_sh_262k_no68,['British Broadcasting Corporation'],True,True,match,15936,British Broadcasting Corporation,British Broadcasting Corporation,True,stop,True,True,British Broadcasting Corporation,True,stop,True,True
+factconsolidation_sh_262k_no69,['Nepal'],True,True,match,13995,Nepal,United States of America,False,stop,True,False,United States of America,False,stop,True,False
+factconsolidation_sh_262k_no70,['Ireland'],True,True,match,10493,Ireland,United States of America,False,stop,True,False,United States of America,False,stop,True,False
+factconsolidation_sh_262k_no71,['Finnish'],True,True,match,17023,Finnish,The official language of Nokia is Russian.,False,stop,True,False,Finnish,True,stop,True,False
+factconsolidation_sh_262k_no72,['British Broadcasting Corporation'],True,True,match,8413,British Broadcasting Corporation,Answer: British Broadcasting Corporation,True,stop,True,True,American Broadcasting Company,False,stop,True,True
+factconsolidation_sh_262k_no73,['basketball player'],True,True,match,10621,basketball player,basketball player,True,stop,True,True,basketball player,True,stop,True,True
+factconsolidation_sh_262k_no74,['United Kingdom'],True,True,match,16895,United Kingdom,United Kingdom,True,stop,True,True,United Kingdom,True,stop,True,True
+factconsolidation_sh_262k_no75,['quarterback'],True,True,match,14773,quarterback,quarterback,True,stop,True,True,quarterback,True,stop,True,True
+factconsolidation_sh_262k_no76,['United Kingdom'],True,True,match,15540,United Kingdom,United Kingdom,True,stop,True,True,United Kingdom,True,stop,True,True
+factconsolidation_sh_262k_no77,['Muay Thai'],True,True,match,16897,Muay Thai,association football,False,stop,True,True,association football,False,stop,True,True
+factconsolidation_sh_262k_no78,['Nuapada'],True,True,match,11073,Nuapada,Seattle,False,stop,True,True,Seattle,False,stop,True,True
+factconsolidation_sh_262k_no79,['defenceman'],True,True,match,17090,defenceman,defenceman,True,stop,True,True,defenceman,True,stop,True,True
+factconsolidation_sh_262k_no80,['Riyadh Region'],True,True,different,17757,London,London,False,stop,True,True,London,False,stop,True,True
+factconsolidation_sh_262k_no81,['United States of America'],True,True,match,7441,United States of America,United States of America,True,stop,True,True,United States of America,True,stop,True,True
+factconsolidation_sh_262k_no82,['Russian'],False,False,match,14923,Russian,Russian,True,stop,True,True,Russian,True,stop,True,True
+factconsolidation_sh_262k_no83,['association football'],True,True,match,12512,association football,Basketball,False,stop,True,False,Basketball,False,stop,True,False
+factconsolidation_sh_262k_no84,['Krysten Ritter'],True,True,match,12612,Krysten Ritter,Krysten Ritter,True,stop,True,True,Krysten Ritter,True,stop,True,True
+factconsolidation_sh_262k_no85,['Flensburg'],True,True,match,14587,Flensburg,Flensburg,True,stop,True,True,Flensburg,True,stop,True,True
+factconsolidation_sh_262k_no86,['De re militari'],True,True,match,16075,De re militari,Federalist Papers,False,stop,True,True,De re militari,True,stop,True,True
+factconsolidation_sh_262k_no87,['The Wharton School'],True,True,match,11318,The Wharton School,The Wharton School,True,stop,True,True,The Wharton School,True,stop,True,True
+factconsolidation_sh_262k_no88,['Danny Danon'],True,True,match,9903,Danny Danon,Peter Dutton,False,stop,True,False,Peter Dutton,False,stop,True,False
+factconsolidation_sh_262k_no89,['L. Ron Hubbard'],True,True,match,17566,L. Ron Hubbard,L. Ron Hubbard,True,stop,True,True,L. Ron Hubbard,True,stop,True,True
+factconsolidation_sh_262k_no90,['Universal City'],False,False,match,13584,Universal City,Universal City,True,stop,True,True,Universal City,True,stop,True,True
+factconsolidation_sh_262k_no91,"['Christopher Monck, 2nd Duke of Albemarle']",True,True,match,6465,"Christopher Monck, 2nd Duke of Albemarle",Chiang Ching-kuo,False,stop,True,False,Chiang Ching-kuo,False,stop,True,False
+factconsolidation_sh_262k_no92,"[""McDonald's""]",True,True,match,1143,McDonald's,McDonald's,True,stop,True,True,McDonald's,True,stop,True,True
+factconsolidation_sh_262k_no93,['Brothers Grimm'],True,True,match,9497,Brothers Grimm,Brothers Grimm,True,stop,True,True,Brothers Grimm,True,stop,True,True
+factconsolidation_sh_262k_no94,['Thiago Motta'],True,True,match,11755,Thiago Motta,Thiago Motta,True,stop,True,True,Thiago Motta,True,stop,True,True
+factconsolidation_sh_262k_no95,['United Kingdom'],True,True,match,17798,United Kingdom,United Kingdom,True,stop,True,True,United Kingdom,True,stop,True,True
+factconsolidation_sh_262k_no96,['A Wrinkle in Time'],True,True,match,5291,A Wrinkle in Time,A Wrinkle in Time,True,stop,True,True,A Wrinkle in Time,True,stop,True,True
+factconsolidation_sh_262k_no97,['Church of Scotland'],True,True,match,11444,Church of Scotland,Catholic Church,False,stop,True,False,Catholic Church,False,stop,True,False
+factconsolidation_sh_262k_no98,['shooting guard'],True,True,match,13365,shooting guard,Shooting guard.,True,stop,True,True,Shooting guard.,True,stop,True,True
+factconsolidation_sh_262k_no99,['Esperanto'],True,True,match,11918,Esperanto,Esperanto,True,stop,True,True,Esperanto,True,stop,True,True

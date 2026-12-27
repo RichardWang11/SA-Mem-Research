@@ -1,0 +1,14 @@
+{
+  "sa_mem": "9bef2a2039d277e607d19ffbfdef2830c4941d56",
+  "benchmark": "477003a471ba343a0ca54058c5dff2545656aae0",
+  "dataset": "7ea066982b140a19337e17e60d45d4076e042faf",
+  "chunk": 4096, "user": 512, "dialogue": 2400,
+  "sessions_per_history": 1, "speaker_labels": [],
+  "dense": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "rerank": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "top_k": 40, "rrf": 60, "prefix": 20, "seeds": 3,
+  "reader_k": 5, "memory_budget": 4000,
+  "reader": "gpt-4o-mini-2024-07-18",
+  "smoke_indices": [0,1,2,3,4,5,6,7,8,9],
+  "audit_selection": "first 15 qa_pair_ids sorted by sha256(HTM-MAB-01/ + qa_pair_id)"
+}

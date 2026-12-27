@@ -1,0 +1,248 @@
+{
+  "accuracy": {
+    "n": 100,
+    "A": 3,
+    "C": 3,
+    "wins": 0,
+    "losses": 0,
+    "ties": 100,
+    "delta_pp": 0.0,
+    "paired_95_conservative_pp": [
+      -4.287403023843848,
+      4.287403023843848
+    ],
+    "mcnemar_p": 1.0
+  },
+  "changed_requests": [
+    "factconsolidation_mh_262k_no15",
+    "factconsolidation_mh_262k_no23",
+    "factconsolidation_mh_262k_no32",
+    "factconsolidation_mh_262k_no36",
+    "factconsolidation_mh_262k_no40",
+    "factconsolidation_mh_262k_no48",
+    "factconsolidation_mh_262k_no54",
+    "factconsolidation_mh_262k_no62",
+    "factconsolidation_mh_262k_no72",
+    "factconsolidation_mh_262k_no74",
+    "factconsolidation_mh_262k_no79",
+    "factconsolidation_mh_262k_no81",
+    "factconsolidation_mh_262k_no82",
+    "factconsolidation_mh_262k_no94"
+  ],
+  "new_candidate_in_top5": [
+    "factconsolidation_mh_262k_no23",
+    "factconsolidation_mh_262k_no36",
+    "factconsolidation_mh_262k_no62",
+    "factconsolidation_mh_262k_no72",
+    "factconsolidation_mh_262k_no79"
+  ],
+  "changed_answers": [
+    "factconsolidation_mh_262k_no32",
+    "factconsolidation_mh_262k_no62",
+    "factconsolidation_mh_262k_no72",
+    "factconsolidation_mh_262k_no74",
+    "factconsolidation_mh_262k_no79",
+    "factconsolidation_mh_262k_no82"
+  ],
+  "added_blocks": 143,
+  "added_kept": 6,
+  "changed_top5_sets": 14,
+  "evidence": {
+    "reviewed": {
+      "top40": {
+        "complete": {
+          "n": 7,
+          "A": 0,
+          "C": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 7,
+          "delta_pp": 0.0,
+          "paired_95_conservative_pp": [
+            -46.52755999733033,
+            46.52755999733033
+          ],
+          "mcnemar_p": 1.0
+        },
+        "A": {
+          "mean_recall": 0.4523809523809524,
+          "questions_with_stale": 6
+        },
+        "C": {
+          "mean_recall": 0.4523809523809524,
+          "questions_with_stale": 6
+        },
+        "new": {
+          "clues": 0,
+          "questions": []
+        },
+        "lost": {
+          "clues": 0,
+          "questions": []
+        }
+      },
+      "top5": {
+        "complete": {
+          "n": 7,
+          "A": 0,
+          "C": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 7,
+          "delta_pp": 0.0,
+          "paired_95_conservative_pp": [
+            -46.52755999733033,
+            46.52755999733033
+          ],
+          "mcnemar_p": 1.0
+        },
+        "A": {
+          "mean_recall": 0.2738095238095238,
+          "questions_with_stale": 5
+        },
+        "C": {
+          "mean_recall": 0.2738095238095238,
+          "questions_with_stale": 5
+        },
+        "new": {
+          "clues": 0,
+          "questions": []
+        },
+        "lost": {
+          "clues": 0,
+          "questions": []
+        }
+      },
+      "missing_clue_paths": {
+        "missing_in_A": 10,
+        "incomplete_in_A": 7,
+        "possible": {
+          "clues": 1,
+          "questions": [
+            "factconsolidation_mh_262k_no1"
+          ],
+          "all_missing_hit": [
+            "factconsolidation_mh_262k_no1"
+          ]
+        },
+        "expanded": {
+          "clues": 0,
+          "questions": [],
+          "all_missing_hit": []
+        },
+        "kept40": {
+          "clues": 0,
+          "questions": [],
+          "all_missing_hit": []
+        },
+        "kept5": {
+          "clues": 0,
+          "questions": [],
+          "all_missing_hit": []
+        }
+      }
+    },
+    "replay_match": {
+      "top40": {
+        "complete": {
+          "n": 64,
+          "A": 11,
+          "C": 11,
+          "wins": 0,
+          "losses": 0,
+          "ties": 64,
+          "delta_pp": 0.0,
+          "paired_95_conservative_pp": [
+            -6.617774702077078,
+            6.617774702077078
+          ],
+          "mcnemar_p": 1.0
+        },
+        "A": {
+          "mean_recall": 0.546875,
+          "questions_with_stale": 57
+        },
+        "C": {
+          "mean_recall": 0.5416666666666666,
+          "questions_with_stale": 57
+        },
+        "new": {
+          "clues": 0,
+          "questions": []
+        },
+        "lost": {
+          "clues": 1,
+          "questions": [
+            "factconsolidation_mh_262k_no22"
+          ]
+        }
+      },
+      "top5": {
+        "complete": {
+          "n": 64,
+          "A": 3,
+          "C": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 64,
+          "delta_pp": 0.0,
+          "paired_95_conservative_pp": [
+            -6.617774702077078,
+            6.617774702077078
+          ],
+          "mcnemar_p": 1.0
+        },
+        "A": {
+          "mean_recall": 0.3567708333333333,
+          "questions_with_stale": 47
+        },
+        "C": {
+          "mean_recall": 0.3567708333333333,
+          "questions_with_stale": 47
+        },
+        "new": {
+          "clues": 0,
+          "questions": []
+        },
+        "lost": {
+          "clues": 0,
+          "questions": []
+        }
+      },
+      "missing_clue_paths": {
+        "missing_in_A": 74,
+        "incomplete_in_A": 53,
+        "possible": {
+          "clues": 6,
+          "questions": [
+            "factconsolidation_mh_262k_no1",
+            "factconsolidation_mh_262k_no32",
+            "factconsolidation_mh_262k_no60",
+            "factconsolidation_mh_262k_no7",
+            "factconsolidation_mh_262k_no94"
+          ],
+          "all_missing_hit": [
+            "factconsolidation_mh_262k_no1",
+            "factconsolidation_mh_262k_no60",
+            "factconsolidation_mh_262k_no94"
+          ]
+        },
+        "expanded": {
+          "clues": 0,
+          "questions": [],
+          "all_missing_hit": []
+        },
+        "kept40": {
+          "clues": 0,
+          "questions": [],
+          "all_missing_hit": []
+        },
+        "kept5": {
+          "clues": 0,
+          "questions": [],
+          "all_missing_hit": []
+        }
+      }
+    }
+  }
+}

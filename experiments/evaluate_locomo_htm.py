@@ -124,22 +124,33 @@ class Events:
         self.vectors = encoder.encode([event[4] for event in self.events])
         self.encode_seconds = perf_counter() - started
         started = perf_counter()
-        self.edges = [[] for _ in self.events]
         if graph:
-            by_subject = {}
-            for i, event in enumerate(self.events):
-                if event[3]:
-                    by_subject.setdefault(event[3], []).append(i)
-            for members in by_subject.values():
-                similarities = self.vectors[members] @ self.vectors[members].T
-                for row, source in enumerate(members):
-                    ranked = sorted(((-float(similarities[row, column]), target)
-                                     for column, target in enumerate(members)
-                                     if self.events[source][2] != self.events[target][2]
-                                     and similarities[row, column] > 0),
-                                    key=lambda pair: (pair[0], self.events[pair[1]][0]))
-                    self.edges[source] = [(target, -negative) for negative, target in ranked[:5]]
+            self.edges = self.group_edges([e[3] for e in self.events], [e[2] for e in self.events])
+        else:
+            self.edges = [[] for _ in self.events]
         self.graph_seconds = perf_counter() - started
+
+    def group_edges(self, subjects, partitions):
+        """Link same-subject events across partitions, preserving LoCoMo ranking."""
+        if len(subjects) != len(self.events) or len(partitions) != len(self.events):
+            raise ValueError("Expected one subject and partition per event")
+        edges = [[] for _ in self.events]
+        by_subject = {}
+        for i, subject in enumerate(subjects):
+            if subject:
+                by_subject.setdefault(subject, []).append(i)
+        for members in by_subject.values():
+            if len(members) < 2:
+                continue
+            similarities = self.vectors[members] @ self.vectors[members].T
+            for row, source in enumerate(members):
+                ranked = sorted(((-float(similarities[row, column]), target)
+                                 for column, target in enumerate(members)
+                                 if partitions[source] != partitions[target]
+                                 and similarities[row, column] > 0),
+                                key=lambda pair: (pair[0], self.events[pair[1]][0]))
+                edges[source] = [(target, -negative) for negative, target in ranked[:5]]
+        return edges
 
     def dense_blocks(self, scores, pool, prefix):
         best = {i: max(scores[j] for j in self.by_block[i]) for i in pool - set(prefix)

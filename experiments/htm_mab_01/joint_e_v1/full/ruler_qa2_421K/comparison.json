@@ -1,0 +1,175 @@
+{
+  "counts": {
+    "with_competition": 0,
+    "paths": 37,
+    "new_blocks": 37,
+    "same_G_request": 97,
+    "direct_win_same_G": 4,
+    "direct_loss_same_G": 0,
+    "changed_with_competition": 0,
+    "wins_with_competition": 0,
+    "losses_with_competition": 0,
+    "budget_fallback": 0,
+    "length_stops": 1
+  },
+  "official_by_status": {
+    "unreviewed": {
+      "n": 85,
+      "A": 51,
+      "D": 51,
+      "E": 53
+    },
+    "reviewed": {
+      "n": 14,
+      "A": 4,
+      "D": 4,
+      "E": 6
+    },
+    "unsupported": {
+      "n": 1,
+      "A": false,
+      "D": false,
+      "E": false
+    }
+  },
+  "samples": {
+    "reviewed": {
+      "n": 14,
+      "A": {
+        "complete": 4,
+        "mean_recall": 0.5357142857142857,
+        "with_stale": 0,
+        "correct_with_complete": 2,
+        "correct_total": 4
+      },
+      "D": {
+        "complete": 4,
+        "mean_recall": 0.5357142857142857,
+        "with_stale": 0,
+        "correct_with_complete": 2,
+        "correct_total": 4
+      },
+      "G": {
+        "complete": 6,
+        "mean_recall": 0.6071428571428571,
+        "with_stale": 0
+      },
+      "E": {
+        "complete": 6,
+        "mean_recall": 0.6071428571428571,
+        "with_stale": 0,
+        "correct_with_complete": 4,
+        "correct_total": 6
+      },
+      "A_to_E": {
+        "complete": {
+          "n": 14,
+          "A": 4,
+          "E": 6,
+          "wins": 2,
+          "losses": 0,
+          "ties": 12,
+          "delta_pp": 14.285714285714286,
+          "paired_95_conservative_pp": [
+            -25.644070867546954,
+            46.66351549090844
+          ],
+          "mcnemar_p": 0.5
+        },
+        "gained": [
+          [
+            "ruler_qa2_421K_no1",
+            1
+          ],
+          [
+            "ruler_qa2_421K_no96",
+            1
+          ]
+        ],
+        "lost": []
+      },
+      "D_to_E": {
+        "complete": {
+          "n": 14,
+          "E": 6,
+          "wins": 2,
+          "losses": 0,
+          "ties": 12,
+          "delta_pp": 14.285714285714286,
+          "paired_95_conservative_pp": [
+            -25.644070867546954,
+            46.66351549090844
+          ],
+          "mcnemar_p": 0.5,
+          "D": 4
+        },
+        "gained": [
+          [
+            "ruler_qa2_421K_no1",
+            1
+          ],
+          [
+            "ruler_qa2_421K_no96",
+            1
+          ]
+        ],
+        "lost": []
+      },
+      "D_to_G": {
+        "complete": {
+          "n": 14,
+          "G": 6,
+          "wins": 2,
+          "losses": 0,
+          "ties": 12,
+          "delta_pp": 14.285714285714286,
+          "paired_95_conservative_pp": [
+            -25.644070867546954,
+            46.66351549090844
+          ],
+          "mcnemar_p": 0.5,
+          "D": 4
+        },
+        "gained": [
+          [
+            "ruler_qa2_421K_no1",
+            1
+          ],
+          [
+            "ruler_qa2_421K_no96",
+            1
+          ]
+        ],
+        "lost": []
+      },
+      "G_to_E": {
+        "complete": {
+          "n": 14,
+          "E": 6,
+          "wins": 0,
+          "losses": 0,
+          "ties": 14,
+          "delta_pp": 0.0,
+          "paired_95_conservative_pp": [
+            -26.87514786157194,
+            26.87514786157194
+          ],
+          "mcnemar_p": 1.0,
+          "G": 6
+        },
+        "gained": [],
+        "lost": []
+      },
+      "new_in_D_40": 2,
+      "eligible_new": 2,
+      "new_kept": {
+        "D": 0,
+        "G": 2,
+        "E": 2
+      }
+    }
+  },
+  "p95_ratio_vs_A": 0.6580670800334227,
+  "p95_ratio_vs_D": 1.0005242594905497,
+  "reader_usd": 0.0342603
+}

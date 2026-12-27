@@ -1,0 +1,517 @@
+{
+  "accuracy": {
+    "n": 100,
+    "A": 3,
+    "D": 3,
+    "wins": 1,
+    "losses": 1,
+    "ties": 98,
+    "delta_pp": 0.0,
+    "paired_95_conservative_pp": [
+      -6.199344029982067,
+      6.199344029982067
+    ],
+    "mcnemar_p": 1.0
+  },
+  "changed_requests": [
+    "factconsolidation_mh_262k_no2",
+    "factconsolidation_mh_262k_no7",
+    "factconsolidation_mh_262k_no8",
+    "factconsolidation_mh_262k_no14",
+    "factconsolidation_mh_262k_no15",
+    "factconsolidation_mh_262k_no22",
+    "factconsolidation_mh_262k_no23",
+    "factconsolidation_mh_262k_no28",
+    "factconsolidation_mh_262k_no29",
+    "factconsolidation_mh_262k_no36",
+    "factconsolidation_mh_262k_no40",
+    "factconsolidation_mh_262k_no41",
+    "factconsolidation_mh_262k_no44",
+    "factconsolidation_mh_262k_no51",
+    "factconsolidation_mh_262k_no54",
+    "factconsolidation_mh_262k_no55",
+    "factconsolidation_mh_262k_no56",
+    "factconsolidation_mh_262k_no57",
+    "factconsolidation_mh_262k_no60",
+    "factconsolidation_mh_262k_no61",
+    "factconsolidation_mh_262k_no66",
+    "factconsolidation_mh_262k_no69",
+    "factconsolidation_mh_262k_no72",
+    "factconsolidation_mh_262k_no73",
+    "factconsolidation_mh_262k_no74",
+    "factconsolidation_mh_262k_no76",
+    "factconsolidation_mh_262k_no78",
+    "factconsolidation_mh_262k_no79",
+    "factconsolidation_mh_262k_no81",
+    "factconsolidation_mh_262k_no82",
+    "factconsolidation_mh_262k_no84",
+    "factconsolidation_mh_262k_no88",
+    "factconsolidation_mh_262k_no90",
+    "factconsolidation_mh_262k_no91",
+    "factconsolidation_mh_262k_no93",
+    "factconsolidation_mh_262k_no94"
+  ],
+  "new_candidate_in_top5": [
+    "factconsolidation_mh_262k_no2",
+    "factconsolidation_mh_262k_no7",
+    "factconsolidation_mh_262k_no14",
+    "factconsolidation_mh_262k_no15",
+    "factconsolidation_mh_262k_no23",
+    "factconsolidation_mh_262k_no36",
+    "factconsolidation_mh_262k_no41",
+    "factconsolidation_mh_262k_no66",
+    "factconsolidation_mh_262k_no72",
+    "factconsolidation_mh_262k_no73",
+    "factconsolidation_mh_262k_no74",
+    "factconsolidation_mh_262k_no78",
+    "factconsolidation_mh_262k_no79",
+    "factconsolidation_mh_262k_no88",
+    "factconsolidation_mh_262k_no90",
+    "factconsolidation_mh_262k_no91"
+  ],
+  "changed_answers": [
+    "factconsolidation_mh_262k_no2",
+    "factconsolidation_mh_262k_no22",
+    "factconsolidation_mh_262k_no23",
+    "factconsolidation_mh_262k_no41",
+    "factconsolidation_mh_262k_no57",
+    "factconsolidation_mh_262k_no66",
+    "factconsolidation_mh_262k_no69",
+    "factconsolidation_mh_262k_no72",
+    "factconsolidation_mh_262k_no76",
+    "factconsolidation_mh_262k_no78",
+    "factconsolidation_mh_262k_no79",
+    "factconsolidation_mh_262k_no82",
+    "factconsolidation_mh_262k_no88",
+    "factconsolidation_mh_262k_no90"
+  ],
+  "added_blocks": 607,
+  "added_kept": 20,
+  "changed_top5_sets": 36,
+  "evidence": {
+    "reviewed": {
+      "top40": {
+        "complete": {
+          "n": 7,
+          "A": 0,
+          "D": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 7,
+          "delta_pp": 0.0,
+          "paired_95_conservative_pp": [
+            -46.52755999733033,
+            46.52755999733033
+          ],
+          "mcnemar_p": 1.0
+        },
+        "A": {
+          "mean_recall": 0.4523809523809524,
+          "questions_with_stale": 6
+        },
+        "D": {
+          "mean_recall": 0.5833333333333334,
+          "questions_with_stale": 7
+        },
+        "new": {
+          "clues": 3,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no5",
+            "factconsolidation_mh_262k_no34"
+          ]
+        },
+        "lost": {
+          "clues": 0,
+          "questions": []
+        }
+      },
+      "top5": {
+        "complete": {
+          "n": 7,
+          "A": 0,
+          "D": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 7,
+          "delta_pp": 0.0,
+          "paired_95_conservative_pp": [
+            -46.52755999733033,
+            46.52755999733033
+          ],
+          "mcnemar_p": 1.0
+        },
+        "A": {
+          "mean_recall": 0.2738095238095238,
+          "questions_with_stale": 5
+        },
+        "D": {
+          "mean_recall": 0.2738095238095238,
+          "questions_with_stale": 5
+        },
+        "new": {
+          "clues": 0,
+          "questions": []
+        },
+        "lost": {
+          "clues": 0,
+          "questions": []
+        }
+      },
+      "missing_clue_paths": {
+        "missing_in_A": 10,
+        "incomplete_in_A": 7,
+        "possible": {
+          "clues": 5,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no1",
+            "factconsolidation_mh_262k_no24",
+            "factconsolidation_mh_262k_no34",
+            "factconsolidation_mh_262k_no5"
+          ],
+          "all_missing_hit": [
+            "factconsolidation_mh_262k_no1",
+            "factconsolidation_mh_262k_no24"
+          ]
+        },
+        "expanded": {
+          "clues": 3,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no34",
+            "factconsolidation_mh_262k_no5"
+          ],
+          "all_missing_hit": []
+        },
+        "kept40": {
+          "clues": 3,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no34",
+            "factconsolidation_mh_262k_no5"
+          ],
+          "all_missing_hit": []
+        },
+        "kept5": {
+          "clues": 0,
+          "questions": [],
+          "all_missing_hit": []
+        }
+      }
+    },
+    "replay_match": {
+      "top40": {
+        "complete": {
+          "n": 64,
+          "A": 11,
+          "D": 33,
+          "wins": 22,
+          "losses": 0,
+          "ties": 42,
+          "delta_pp": 34.375,
+          "paired_95_conservative_pp": [
+            14.942960156966997,
+            49.06892751337713
+          ],
+          "mcnemar_p": 4.76837158203125e-07
+        },
+        "A": {
+          "mean_recall": 0.546875,
+          "questions_with_stale": 57
+        },
+        "D": {
+          "mean_recall": 0.7513020833333334,
+          "questions_with_stale": 61
+        },
+        "new": {
+          "clues": 31,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no5",
+            "factconsolidation_mh_262k_no13",
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no22",
+            "factconsolidation_mh_262k_no23",
+            "factconsolidation_mh_262k_no29",
+            "factconsolidation_mh_262k_no31",
+            "factconsolidation_mh_262k_no34",
+            "factconsolidation_mh_262k_no37",
+            "factconsolidation_mh_262k_no41",
+            "factconsolidation_mh_262k_no50",
+            "factconsolidation_mh_262k_no51",
+            "factconsolidation_mh_262k_no52",
+            "factconsolidation_mh_262k_no54",
+            "factconsolidation_mh_262k_no55",
+            "factconsolidation_mh_262k_no58",
+            "factconsolidation_mh_262k_no59",
+            "factconsolidation_mh_262k_no61",
+            "factconsolidation_mh_262k_no66",
+            "factconsolidation_mh_262k_no67",
+            "factconsolidation_mh_262k_no68",
+            "factconsolidation_mh_262k_no69",
+            "factconsolidation_mh_262k_no70",
+            "factconsolidation_mh_262k_no73",
+            "factconsolidation_mh_262k_no74",
+            "factconsolidation_mh_262k_no83",
+            "factconsolidation_mh_262k_no89",
+            "factconsolidation_mh_262k_no90",
+            "factconsolidation_mh_262k_no93",
+            "factconsolidation_mh_262k_no97"
+          ]
+        },
+        "lost": {
+          "clues": 1,
+          "questions": [
+            "factconsolidation_mh_262k_no22"
+          ]
+        }
+      },
+      "top5": {
+        "complete": {
+          "n": 64,
+          "A": 3,
+          "D": 5,
+          "wins": 2,
+          "losses": 0,
+          "ties": 62,
+          "delta_pp": 3.125,
+          "paired_95_conservative_pp": [
+            -6.35495342725338,
+            12.09887515415174
+          ],
+          "mcnemar_p": 0.5
+        },
+        "A": {
+          "mean_recall": 0.3567708333333333,
+          "questions_with_stale": 47
+        },
+        "D": {
+          "mean_recall": 0.3723958333333333,
+          "questions_with_stale": 47
+        },
+        "new": {
+          "clues": 2,
+          "questions": [
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no23"
+          ]
+        },
+        "lost": {
+          "clues": 0,
+          "questions": []
+        }
+      },
+      "missing_clue_paths": {
+        "missing_in_A": 74,
+        "incomplete_in_A": 53,
+        "possible": {
+          "clues": 39,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no1",
+            "factconsolidation_mh_262k_no13",
+            "factconsolidation_mh_262k_no14",
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no22",
+            "factconsolidation_mh_262k_no23",
+            "factconsolidation_mh_262k_no24",
+            "factconsolidation_mh_262k_no29",
+            "factconsolidation_mh_262k_no31",
+            "factconsolidation_mh_262k_no34",
+            "factconsolidation_mh_262k_no37",
+            "factconsolidation_mh_262k_no41",
+            "factconsolidation_mh_262k_no5",
+            "factconsolidation_mh_262k_no50",
+            "factconsolidation_mh_262k_no51",
+            "factconsolidation_mh_262k_no52",
+            "factconsolidation_mh_262k_no54",
+            "factconsolidation_mh_262k_no55",
+            "factconsolidation_mh_262k_no58",
+            "factconsolidation_mh_262k_no59",
+            "factconsolidation_mh_262k_no60",
+            "factconsolidation_mh_262k_no61",
+            "factconsolidation_mh_262k_no66",
+            "factconsolidation_mh_262k_no67",
+            "factconsolidation_mh_262k_no68",
+            "factconsolidation_mh_262k_no69",
+            "factconsolidation_mh_262k_no70",
+            "factconsolidation_mh_262k_no73",
+            "factconsolidation_mh_262k_no74",
+            "factconsolidation_mh_262k_no83",
+            "factconsolidation_mh_262k_no89",
+            "factconsolidation_mh_262k_no90",
+            "factconsolidation_mh_262k_no92",
+            "factconsolidation_mh_262k_no93",
+            "factconsolidation_mh_262k_no94",
+            "factconsolidation_mh_262k_no97"
+          ],
+          "all_missing_hit": [
+            "factconsolidation_mh_262k_no1",
+            "factconsolidation_mh_262k_no13",
+            "factconsolidation_mh_262k_no14",
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no22",
+            "factconsolidation_mh_262k_no23",
+            "factconsolidation_mh_262k_no24",
+            "factconsolidation_mh_262k_no29",
+            "factconsolidation_mh_262k_no31",
+            "factconsolidation_mh_262k_no37",
+            "factconsolidation_mh_262k_no41",
+            "factconsolidation_mh_262k_no50",
+            "factconsolidation_mh_262k_no51",
+            "factconsolidation_mh_262k_no58",
+            "factconsolidation_mh_262k_no59",
+            "factconsolidation_mh_262k_no60",
+            "factconsolidation_mh_262k_no61",
+            "factconsolidation_mh_262k_no66",
+            "factconsolidation_mh_262k_no67",
+            "factconsolidation_mh_262k_no68",
+            "factconsolidation_mh_262k_no69",
+            "factconsolidation_mh_262k_no70",
+            "factconsolidation_mh_262k_no73",
+            "factconsolidation_mh_262k_no74",
+            "factconsolidation_mh_262k_no83",
+            "factconsolidation_mh_262k_no89",
+            "factconsolidation_mh_262k_no90",
+            "factconsolidation_mh_262k_no94",
+            "factconsolidation_mh_262k_no97"
+          ]
+        },
+        "expanded": {
+          "clues": 31,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no13",
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no22",
+            "factconsolidation_mh_262k_no23",
+            "factconsolidation_mh_262k_no29",
+            "factconsolidation_mh_262k_no31",
+            "factconsolidation_mh_262k_no34",
+            "factconsolidation_mh_262k_no37",
+            "factconsolidation_mh_262k_no41",
+            "factconsolidation_mh_262k_no5",
+            "factconsolidation_mh_262k_no50",
+            "factconsolidation_mh_262k_no51",
+            "factconsolidation_mh_262k_no52",
+            "factconsolidation_mh_262k_no54",
+            "factconsolidation_mh_262k_no55",
+            "factconsolidation_mh_262k_no58",
+            "factconsolidation_mh_262k_no59",
+            "factconsolidation_mh_262k_no61",
+            "factconsolidation_mh_262k_no66",
+            "factconsolidation_mh_262k_no67",
+            "factconsolidation_mh_262k_no68",
+            "factconsolidation_mh_262k_no69",
+            "factconsolidation_mh_262k_no70",
+            "factconsolidation_mh_262k_no73",
+            "factconsolidation_mh_262k_no74",
+            "factconsolidation_mh_262k_no83",
+            "factconsolidation_mh_262k_no89",
+            "factconsolidation_mh_262k_no90",
+            "factconsolidation_mh_262k_no93",
+            "factconsolidation_mh_262k_no97"
+          ],
+          "all_missing_hit": [
+            "factconsolidation_mh_262k_no13",
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no22",
+            "factconsolidation_mh_262k_no23",
+            "factconsolidation_mh_262k_no29",
+            "factconsolidation_mh_262k_no31",
+            "factconsolidation_mh_262k_no37",
+            "factconsolidation_mh_262k_no41",
+            "factconsolidation_mh_262k_no50",
+            "factconsolidation_mh_262k_no51",
+            "factconsolidation_mh_262k_no58",
+            "factconsolidation_mh_262k_no59",
+            "factconsolidation_mh_262k_no61",
+            "factconsolidation_mh_262k_no66",
+            "factconsolidation_mh_262k_no67",
+            "factconsolidation_mh_262k_no68",
+            "factconsolidation_mh_262k_no70",
+            "factconsolidation_mh_262k_no73",
+            "factconsolidation_mh_262k_no74",
+            "factconsolidation_mh_262k_no83",
+            "factconsolidation_mh_262k_no89",
+            "factconsolidation_mh_262k_no90",
+            "factconsolidation_mh_262k_no97"
+          ]
+        },
+        "kept40": {
+          "clues": 31,
+          "questions": [
+            "factconsolidation_mh_262k_no0",
+            "factconsolidation_mh_262k_no13",
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no22",
+            "factconsolidation_mh_262k_no23",
+            "factconsolidation_mh_262k_no29",
+            "factconsolidation_mh_262k_no31",
+            "factconsolidation_mh_262k_no34",
+            "factconsolidation_mh_262k_no37",
+            "factconsolidation_mh_262k_no41",
+            "factconsolidation_mh_262k_no5",
+            "factconsolidation_mh_262k_no50",
+            "factconsolidation_mh_262k_no51",
+            "factconsolidation_mh_262k_no52",
+            "factconsolidation_mh_262k_no54",
+            "factconsolidation_mh_262k_no55",
+            "factconsolidation_mh_262k_no58",
+            "factconsolidation_mh_262k_no59",
+            "factconsolidation_mh_262k_no61",
+            "factconsolidation_mh_262k_no66",
+            "factconsolidation_mh_262k_no67",
+            "factconsolidation_mh_262k_no68",
+            "factconsolidation_mh_262k_no69",
+            "factconsolidation_mh_262k_no70",
+            "factconsolidation_mh_262k_no73",
+            "factconsolidation_mh_262k_no74",
+            "factconsolidation_mh_262k_no83",
+            "factconsolidation_mh_262k_no89",
+            "factconsolidation_mh_262k_no90",
+            "factconsolidation_mh_262k_no93",
+            "factconsolidation_mh_262k_no97"
+          ],
+          "all_missing_hit": [
+            "factconsolidation_mh_262k_no13",
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no22",
+            "factconsolidation_mh_262k_no23",
+            "factconsolidation_mh_262k_no29",
+            "factconsolidation_mh_262k_no31",
+            "factconsolidation_mh_262k_no37",
+            "factconsolidation_mh_262k_no41",
+            "factconsolidation_mh_262k_no50",
+            "factconsolidation_mh_262k_no51",
+            "factconsolidation_mh_262k_no58",
+            "factconsolidation_mh_262k_no59",
+            "factconsolidation_mh_262k_no61",
+            "factconsolidation_mh_262k_no66",
+            "factconsolidation_mh_262k_no67",
+            "factconsolidation_mh_262k_no68",
+            "factconsolidation_mh_262k_no70",
+            "factconsolidation_mh_262k_no73",
+            "factconsolidation_mh_262k_no74",
+            "factconsolidation_mh_262k_no83",
+            "factconsolidation_mh_262k_no89",
+            "factconsolidation_mh_262k_no90",
+            "factconsolidation_mh_262k_no97"
+          ]
+        },
+        "kept5": {
+          "clues": 2,
+          "questions": [
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no23"
+          ],
+          "all_missing_hit": [
+            "factconsolidation_mh_262k_no15",
+            "factconsolidation_mh_262k_no23"
+          ]
+        }
+      }
+    }
+  }
+}

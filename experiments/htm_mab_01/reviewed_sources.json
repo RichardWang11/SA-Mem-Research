@@ -1,0 +1,98 @@
+[
+  {
+    "block": 4,
+    "raw_index": 5,
+    "turn": 118,
+    "fingerprint": "c75d1f39b63901c7953219e172c689f0cdabd4bdbde39e8882c569ae54eef98f"
+  },
+  {
+    "block": 58,
+    "raw_index": 2,
+    "turn": 2032,
+    "fingerprint": "7061f68cde63b3913f5f3ac2a3915f503163c7dbc14138a26d603996d339dee4"
+  },
+  {
+    "block": 82,
+    "raw_index": 17,
+    "turn": 2874,
+    "fingerprint": "d70d27d8106299c9750186932dc4316fbd306e484ba8e312a5d43d49cc17c85a"
+  },
+  {
+    "block": 82,
+    "raw_index": 28,
+    "turn": 2885,
+    "fingerprint": "88f586240ece9c5980abd3a44d8da47a7aca4e6bcc22cd97d3f531b3ac0028f0"
+  },
+  {
+    "block": 103,
+    "raw_index": 34,
+    "turn": 3618,
+    "fingerprint": "99eb4431007bbc739a6276a6387dad054d93c2d82c1af386c7c12f7bf953abce"
+  },
+  {
+    "block": 130,
+    "raw_index": 28,
+    "turn": 4545,
+    "fingerprint": "6b109f2a5a53fa897d0dff9408611d8d405a370bdeb9b5540999a73e131cc2ad"
+  },
+  {
+    "block": 183,
+    "raw_index": 0,
+    "turn": 6339,
+    "fingerprint": "237b10ff27f8e2f01d0f199a3a8edad4fa281b21e71faba0ade079e39fff7c7e"
+  },
+  {
+    "block": 209,
+    "raw_index": 3,
+    "turn": 7230,
+    "fingerprint": "3d4c5eabfbae5f6b27ffc132ac636e5a49fec123ee2bfc33000ffa8847b7919d"
+  },
+  {
+    "block": 213,
+    "raw_index": 7,
+    "turn": 7374,
+    "fingerprint": "cef42e4398752d00a643c7a976358b353f0df1047449da527245b6fc5942d525"
+  },
+  {
+    "block": 219,
+    "raw_index": 5,
+    "turn": 7580,
+    "fingerprint": "63c013e1818cff972a50cc131e8384f49d9f1701f02395c42d3918b2f6d3a6b0"
+  },
+  {
+    "block": 219,
+    "raw_index": 32,
+    "turn": 7607,
+    "fingerprint": "d05b88007b286517272778b3fd571cfa616d86f962c1c37ea81f0e88dda23b41"
+  },
+  {
+    "block": 337,
+    "raw_index": 9,
+    "turn": 11649,
+    "fingerprint": "83612c87d900471c10e3cb05be1b8fa6505658ec1737600da1ea51d83de18f8c"
+  },
+  {
+    "block": 399,
+    "raw_index": 1,
+    "turn": 13779,
+    "fingerprint": "4d3193bfbd1b3f9442b105500775a200686fef9b3d86ad3db19c329925daa9e5"
+  },
+  {
+    "block": 401,
+    "raw_index": 11,
+    "turn": 13858,
+    "fingerprint": "cd7f695e8d03aee5188d751c6151225d9a6f34d94f8227339a0dd7fb2d0c9034"
+  },
+  {
+    "block": 495,
+    "raw_index": 7,
+    "turn": 17073,
+    "fingerprint": "b625c4cf94159db31d5e0c15f58a038fc442ff047fb5f856be1d5577cf4b3d9b"
+  },
+  {
+    "block": 519,
+    "raw_index": 0,
+    "turn": 17888,
+    "fingerprint": "7fa22a389e92abc6589fa03b6930056561e7a2ed12a2d7dce260f9f999451822"
+  }
+]

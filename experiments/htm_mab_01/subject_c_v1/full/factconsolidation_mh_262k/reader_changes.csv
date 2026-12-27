@@ -1,0 +1,15 @@
+id,added_to_top5,new_candidates_kept,removed_from_top5,removed_at_fusion,pre_repair_hit,answer_changed,correct_A,correct_C
+factconsolidation_mh_262k_no15,[290],[],[492],[492],False,False,1,1
+factconsolidation_mh_262k_no23,"[152, 301]",[152],"[181, 391]","[181, 391]",False,False,0,0
+factconsolidation_mh_262k_no32,[521],[],[210],[210],True,True,0,0
+factconsolidation_mh_262k_no36,"[208, 426]","[208, 426]","[155, 460]",[155],False,False,0,0
+factconsolidation_mh_262k_no40,[391],[],[139],[139],True,False,0,0
+factconsolidation_mh_262k_no48,[311],[],[189],[189],False,False,0,0
+factconsolidation_mh_262k_no54,[461],[],[122],[122],False,False,0,0
+factconsolidation_mh_262k_no62,[342],[342],[218],[],False,True,0,0
+factconsolidation_mh_262k_no72,[512],[512],[323],[],False,True,0,0
+factconsolidation_mh_262k_no74,[398],[],[358],[358],False,True,0,0
+factconsolidation_mh_262k_no79,[207],[207],[380],[],False,True,1,1
+factconsolidation_mh_262k_no81,[140],[],[316],[316],False,False,0,0
+factconsolidation_mh_262k_no82,[440],[],[465],[465],False,True,0,0
+factconsolidation_mh_262k_no94,[311],[],[62],[62],False,False,1,1
