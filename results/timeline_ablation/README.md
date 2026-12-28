@@ -26,7 +26,9 @@
 
 - [逐题指标](scores.csv) 只保留方案、题号、类型、证据覆盖和判分。空检索指标不计入分母。
 - [汇总与配对比较](verified.json) 中 recall 为比例，其余主指标为题数。
-- [时间遗漏审计](time_omission_audit.json) 覆盖 3,247 个事件。单轮复核发现 127 个疑似漏提，其中 40 个能试算出日期，87 个未能解析。另有 124 个归属不明。试算没有写回主实验记忆。
+- [时间遗漏审计](time_omission_audit.json) 与 [127 条漏提明细](omissions_127.csv) 覆盖 3,247 个事件。单轮复核发现 127 个疑似漏提，其中 40 个能试算出日期，87 个未能解析。另有 124 个归属不明。试算没有写回主实验记忆。
+- [Timeline 时间解析完整总结与结论](Timeline时间解析实验总结与结论.md) 汇总 v0 → v2.1 四轮架构演进、全量对比、成本分析与研究结论。
+- 细粒度解析与消融数据：`v0_tider/`（v0 多窗口 TIDER 汇总与 386 题解析）、`v1_v2_diag/`（v1/v2 211 题诊断报告）、`v21_single_window/`（v2.1 五组全量 1,540 题解析及离线/端到端报告）、[recheck_p0_query_changes.json](recheck_p0_query_changes.json) 与 [recheck_p0_summary.json](recheck_p0_summary.json)（P0 修复前后逐题对照）。
 
 ## 代码范围
 
