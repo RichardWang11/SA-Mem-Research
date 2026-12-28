@@ -204,12 +204,18 @@ class Dialogue:
                     "adjacency": self.events.edges,
                 })
 
-    def retrieve(self, question, arm, reranker, encoder, *, eligible=None, reference=None):
+    def retrieve(self, question, arm, reranker, encoder, *, eligible=None, reference=None,
+                 prefiltered_pool=None):
         started = perf_counter()
-        directive = replay.FastParser.try_parse(question, reference or self.reference)
-        if eligible is None:
-            eligible = set(range(len(self.blocks)))
-        pool, _, _ = replay.candidate_pool(eligible, self.index, directive)
+        if prefiltered_pool is None:
+            directive = replay.FastParser.try_parse(question, reference or self.reference)
+            if eligible is None:
+                eligible = set(range(len(self.blocks)))
+            pool, _, _ = replay.candidate_pool(eligible, self.index, directive)
+        else:
+            if eligible is not None or reference is not None:
+                raise ValueError("Supply either a prefiltered pool or temporal filter inputs")
+            pool = prefiltered_pool
         limit = min(20 if arm == "bm25-top20" else 40, len(pool))
         if arm == "historical-c":
             lexical_scores = (self.matrix @ replay.VECTORIZER.transform([question]).T).toarray().ravel()

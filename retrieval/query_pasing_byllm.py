@@ -824,6 +824,10 @@ def _m_from_to(q, bt):
     rb = _parse_date_expr(m.group("b"))
     if not (ra and rb):
         return None
+    # A reversed "from ... to ..." is ambiguous. Never fall through to
+    # matching just its first date as a point/month.
+    if ra[0] > rb[1]:
+        return _mk(q, m, None, None, "NONE", "NONE")
     return _mk(q, m, ra[0], rb[1], "ABSOLUTE", "RANGE")
 
 
@@ -835,7 +839,7 @@ def _m_between(q, bt):
     rb = _parse_date_expr(m.group("b"))
     if not (ra and rb):
         return None
-    return _mk(q, m, ra[0], rb[1], "ABSOLUTE", "RANGE")
+    return _mk(q, m, min(ra[0], rb[0]), max(ra[1], rb[1]), "ABSOLUTE", "RANGE")
 
 
 # Full date / ISO date — consumed as POINT
@@ -1057,7 +1061,7 @@ def _m_month_only(q, bt):
 
 # N-ago / last-N
 _RE_N_AGO = re.compile(
-    r"\b(a|an|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(day|week|month|year|quarter)s?\s+ago\b", re.I,
+    r"\b(a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(day|week|month|year|quarter)s?\s+ago\b", re.I,
 )
 _RE_LAST_N = re.compile(
     r"\b(?:the\s+)?(?:last|past|previous)\s+(a|an|few|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(day|week|month|year|quarter)s?\b",
@@ -1074,7 +1078,7 @@ _WORD_TO_NUM = {
 
 def _n_to_int(tok: str) -> int:
     t = tok.lower()
-    if t in ("a", "an"):
+    if t in ("a", "an", "one"):
         return 1
     if t == "few":
         return 3
@@ -1084,6 +1088,43 @@ def _n_to_int(tok: str) -> int:
         return int(t)
     except ValueError:
         return 1
+
+
+_RE_DATE_OFFSET = re.compile(
+    rf"\b(?:(?P<weekday>{_WEEKDAYS_RE})|"
+    rf"(?P<count>\d{{1,5}}|a|one|{'|'.join(_WORD_TO_NUM)})\s+(?P<unit>days?|weeks?)|"
+    r"(?:(?:last|the|next)\s+)?(?P<period>weekend|week))"
+    rf"\s+(?P<direction>before|after)\s+(?P<ref>{_DATE_EXPR_RE})\b", re.I,
+)
+
+
+def _m_date_offset(q, bt):
+    """Resolve the whole expression before a shorter 'before/after DATE' match."""
+    m = _RE_DATE_OFFSET.search(q)
+    if not m:
+        return None
+    ref = _parse_date_expr(m["ref"])
+    if not ref or ref[0] != ref[1]:
+        return None
+    day = ref[0]
+    sign = 1 if m["direction"].lower() == "after" else -1
+    if m["weekday"]:
+        delta = (sign * (_WEEKDAY_NUM[m["weekday"].lower()] - day.weekday())) % 7 or 7
+    elif m["count"]:
+        delta = _n_to_int(m["count"]) * (7 if m["unit"].lower().startswith("week") else 1)
+    else:
+        if m["period"].lower() == "weekend":
+            # The nearest complete weekend strictly before or after the date.
+            edge = 5 if sign > 0 else 6
+            step = (sign * (edge - day.weekday())) % 7 or 7
+            endpoint = day + timedelta(days=sign * step)
+            start = endpoint if sign > 0 else endpoint - timedelta(days=1)
+            end = start + timedelta(days=1)
+        else:
+            start, end = _week_range(day + timedelta(weeks=sign))
+        return _mk(q, m, start, end, "ABSOLUTE", "RANGE")
+    target = day + timedelta(days=sign * delta)
+    return _mk(q, m, target, target, "ABSOLUTE", "POINT")
 
 
 def _m_n_ago(q, bt):
@@ -1182,11 +1223,8 @@ def _m_rel_weekmonth(q, bt):
     mod, unit = m.group(1).lower(), m.group(2).lower()
     today = bt.date()
     if unit == "weekend":
-        # Find the weekend closest to base.
-        # Saturday of base week.
-        sat = today + timedelta(days=(5 - today.weekday()) % 7)
-        if mod in ("last", "past", "previous"):
-            sat -= timedelta(days=7)
+        shift = -1 if mod in ("last", "past", "previous") else int(mod == "next")
+        sat = _week_range(today)[0] + timedelta(weeks=shift, days=5)
         sun = sat + timedelta(days=1)
         return _mk(q, m, sat, sun, "RELATIVE_RANGE", "RANGE")
     if unit == "week":
@@ -1293,6 +1331,7 @@ def _m_year_in_context(q, bt):
 
 # Priority-ordered pipeline. First matcher to return non-None wins.
 _MATCHERS = [
+    _m_date_offset,        # two weeks / the Monday before an explicit day
     _m_anchor,             # anchor subclause (before/after/since/when/while/during + subclause)
     _m_from_to,            # from X to Y
     _m_between,            # between X and Y
@@ -1342,7 +1381,7 @@ def _find_time_match(query: str, base_time: datetime) -> Optional[TimeMatch]:
     for matcher in _MATCHERS:
         tm = matcher(query, base_time)
         if tm is not None:
-            return tm
+            return None if tm.boundary == "NONE" else tm
     return None
 
 
@@ -1451,13 +1490,10 @@ class DateResolver:
 #     TimeConstraint.type="ANCHOR" without re-parsing.
 
 class FastParser:
+    _STATIC_ATTRIBUTES = ("birth date", "birthday", "my name", "blood type", "mbti", "middle name")
     INTENT_KEYWORDS = {
         # Order matters: check more specific patterns first.
-        "STATIC": [
-            "what is", "what's",
-            "birth date", "birthday", "my name", "blood type", "mbti",
-            "middle name",
-        ],
+        "STATIC": ["what is", "what's", *_STATIC_ATTRIBUTES],
         "AS_OF": [
             "as of", "as at",
             "where did i live", "was i", "who was", "where was",
@@ -1484,9 +1520,17 @@ class FastParser:
     }
 
     @staticmethod
-    def _detect_intent(q_lower: str) -> str:
+    def _detect_intent(q_lower: str, tm: Optional[TimeMatch] = None) -> str:
         for intent, phrases in FastParser.INTENT_KEYWORDS.items():
             if any(phrase in q_lower for phrase in phrases):
+                # A generic "what is" does not make a dated question timeless.
+                # Only override that weak cue when a date was actually resolved.
+                if (intent == "STATIC" and tm and (tm.start or tm.end)
+                        and not any(attr in q_lower for attr in FastParser._STATIC_ATTRIBUTES)):
+                    if ("planning to" in q_lower
+                            or any(p in q_lower for p in FastParser.INTENT_KEYWORDS["PLANNING"])):
+                        return "PLANNING"
+                    return "AS_OF" if re.search(r"\bas\s+(?:of|at)\b", q_lower) else "WINDOW"
                 return intent
         return "MISC"
 
@@ -1517,10 +1561,9 @@ class FastParser:
         bt = base_time or datetime.now()
         q_lower = query.lower()
 
-        intent = FastParser._detect_intent(q_lower)
-
         # Find the single best time match in the query.
         tm = _find_time_match(query, bt)
+        intent = FastParser._detect_intent(q_lower, tm)
 
         # Drop to LLM when we have nothing to work with.
         if intent == "MISC" and tm is None:

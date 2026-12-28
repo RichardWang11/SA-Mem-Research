@@ -12,7 +12,7 @@ import numpy as np
 from experiments import evaluate_locomo_htm as retrieval
 from experiments import evaluate_locomo_rerank_full_b as old_full
 from experiments import evaluate_locomo_rerank_qa as old
-from experiments import judge_locomo_rerank_gpt41 as gpt41
+from experiments.judge_locomo_saved_answers import MODEL as MEM0_MODEL
 from experiments.halumem_topic_fixed10.runtime import (
     API, ConnectionFailure, parse_json, read_json, read_jsonl, run_jobs, write_json, write_jsonl,
 )
@@ -93,7 +93,7 @@ def judge_requests(row, answer, template):
     mem0_prompt = template.format(question=row["question"], gold_answer=row["gold_answer"],
                                   generated_answer=answer)
     return {"strict": request(prompt, old.MODEL, judge=True),
-            "mem0": request(mem0_prompt, gpt41.MODEL, judge=True)}
+            "mem0": request(mem0_prompt, MEM0_MODEL, judge=True)}
 
 
 def summarize(rows):
@@ -135,7 +135,7 @@ def summarize(rows):
                                                int(dense[r["id"]]["strict"] == "Omission")
                                                for r in group) / len(group),
             }
-    return {"metrics": stats, "versus_c": paired}
+    return {"mem0_judge_model": MEM0_MODEL, "metrics": stats, "versus_c": paired}
 
 
 def evaluate(root, run):
@@ -143,7 +143,7 @@ def evaluate(root, run):
     rows = qa_rows(root, arms)
     output = root / "qa"
     output.mkdir(parents=True, exist_ok=True)
-    archived = [old.OUTPUT / "api_calls.jsonl", old_full.OUTPUT / "api_calls.jsonl", gpt41.OUTPUT / "api_calls.jsonl"]
+    archived = [old.OUTPUT / "api_calls.jsonl", old_full.OUTPUT / "api_calls.jsonl"]
     cache = read_cache(archived + [output / "api_calls.jsonl"])
     template = old.PROMPT.read_text(encoding="utf-8")
     reader_items = [(row["job_id"], request(retrieval.replay.PROMPT_QA_ANSWER.format(
@@ -167,7 +167,8 @@ def evaluate(root, run):
     for protocol in ("strict", "mem0"):
         items = [(row["job_id"], judge_requests(row, readers[row["job_id"]]["content"], template)[protocol])
                  for row in rows]
-        verdicts[protocol], _ = complete_jobs(items, cache, True, api, output / f"{protocol}.jsonl", protocol)
+        log = f"mem0_{MEM0_MODEL}.jsonl" if protocol == "mem0" else "strict.jsonl"
+        verdicts[protocol], _ = complete_jobs(items, cache, True, api, output / log, protocol)
     result = []
     for row in rows:
         key = row["job_id"]

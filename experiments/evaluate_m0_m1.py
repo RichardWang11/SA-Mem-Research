@@ -6,6 +6,7 @@ from contextlib import ExitStack
 from datetime import datetime
 import json
 import os
+import re
 from pathlib import Path
 from statistics import mean
 from time import sleep
@@ -171,6 +172,24 @@ def candidate_pool(eligible, index, directive):
 
     matched, mode = dispatch_temporal_filter(axis, lambda: lookup(True), lambda: lookup(False))
     return matched or eligible, mode, not matched
+
+
+def audit_locomo_sources(targets, available):
+    """Separate audit metric. Do not change the benchmark's raw evidence IDs."""
+    normalized = set()
+    for group in targets:
+        if group in available:
+            normalized.add(group)
+            continue
+        for token in re.split(r"[\s;]+", group.strip()):
+            match = re.fullmatch(r"D:?(\d+):(\d+)", token)
+            if not match:
+                return None
+            source = f"D{int(match[1])}:{int(match[2])}"
+            if source not in available:
+                return None
+            normalized.add(source)
+    return normalized or None
 
 
 def coverage(dataset, targets, indices, blocks):

@@ -5,7 +5,6 @@ from collections import Counter, defaultdict
 from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import datetime
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -420,13 +419,24 @@ def seed_checkpoints(source, manifest, checkpoints, output):
     ))
 
 
+def _lock_output(lock):
+    """Nonblocking exclusive lock. Closing the file releases it on both platforms."""
+    if os.name == "nt":
+        import msvcrt
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
 def rebuild(args, client, *, extract=extract_block):
     cohort = json.loads(args.cohort.read_text(encoding="utf-8"))
     prepared = list(prepare_sessions(cohort, args.dataset))
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with (output / ".lock").open("a+b") as lock:
+        _lock_output(lock)
         manifest_path = output / "manifest.json"
         manifest = {
             "dataset": args.dataset, "variant": "m1", "model": args.llm_model,
