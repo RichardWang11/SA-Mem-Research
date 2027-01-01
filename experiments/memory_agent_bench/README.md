@@ -1,13 +1,18 @@
 # MemoryAgentBench · 选择性图扩展 v2.1
 
-v2.1 先取无图检索的五块记忆，根据问题与记忆间的桥接实体判断是否启用一次 v2.0 图扩展。原图、重排与回答模板不变。只展示当前采用的实体桥接门控。
+v2.1 先取无图检索的五块记忆，根据问题与记忆间的桥接实体判断是否启用一次 v2.0 图扩展。原图、重排与回答模板不变。
 
-|策略|扩图 / 400|答对 / 399|Acc|净收益保留|
-|---|---:|---:|---:|---:|
-|无图|0|217|54.39%|0%|
-|全量扩图|400|242|60.65%|100%|
-|固定预算，整批排序|184|238|59.65%|84%|
-|跨历史校准，逐题判断|185|236|59.15%|76%|
+[五种策略横向对照与六张结果表](docs/results_comparison.md) · [下载汇总 CSV](results/versions.csv) · [为什么采用检索门控](docs/conditional_expansion.md) · [早期路由对照](results/routing.csv)
+
+|策略|扩图 / 400|答对 / 399|Acc|Recall@5|完整覆盖率@5|净收益保留|
+|---|---:|---:|---:|---:|---:|---:|
+|无图|0|217|54.39%|69.58%|54.91%|0%|
+|v1.0 规则图|400|229|57.39%|73.64%|61.82%|48%|
+|v2.0 全量扩图|400|242|**60.65%**|**78.55%**|**66.91%**|100%|
+|v2.1 固定预算|184|238|59.65%|76.03%|64.36%|84%|
+|v2.1 阈值校准|185|236|59.15%|76.33%|64.73%|76%|
+
+本表证据按 275 道有配对回答的核验题复算，旧版采用相同的来源组。扩图计进入扩展流程的次数，包括没有可用邻居的情况。下方 v2.0 原检索表保留 MH-Doc #7，共 276 道核验题。
 
 固定预算依赖整批分数。逐题策略只用其他历史校准阈值。扩图次数、选择准确率和端到端延迟是不同的指标。
 
@@ -61,5 +66,6 @@ FactCon-MH 的完整覆盖从 4.69% 提高到 31.25%，但 20 道完整题中只
 ```bash
 python -m experiments.memory_agent_bench.evaluation.verify
 python -m experiments.memory_agent_bench.evaluation.conditional
-python -m unittest experiments.memory_agent_bench.tests.test_release experiments.memory_agent_bench.tests.test_conditional
+python -m experiments.memory_agent_bench.evaluation.comparison
+python -m unittest experiments.memory_agent_bench.tests.test_release experiments.memory_agent_bench.tests.test_conditional experiments.memory_agent_bench.tests.test_comparison
 ```

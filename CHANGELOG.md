@@ -1,5 +1,11 @@
 # MemoryAgentBench release history
 
+## MAB-v2 branch · Documentation and evaluation follow-up
+
+- Added a [five-policy comparison](experiments/memory_agent_bench/docs/results_comparison.md) using 399 paired answers and 275 audited questions. Recomputed both retrieval cutoffs from archived v1.0 block selections using the same evidence groups.
+- Documented [single-tool and independent LLM routing experiments](experiments/memory_agent_bench/docs/conditional_expansion.md) on matched subsets, with per-question actions and a standard-library verifier.
+- Preserved the v2.0 and v2.1 release tags and the original retrieval, gate and Reader implementations.
+
 ## MAB v2.1 · Conditional HTM Expansion
 
 - Added [Entity Bridge Gating](experiments/memory_agent_bench/docs/conditional_expansion.md) and an optional fixed-threshold execution mode. The v2.0 graph, ranking and Reader remain unchanged.

@@ -2,14 +2,19 @@
 
 **MAB v2.1 · Conditional HTM Expansion** adds an optional entity-bridge gate to the v2.0 retriever. The gate evaluates the initial five blocks before deciding whether to traverse the graph once. It uses no extra LLM calls.
 
-| Retrieval policy | Graph calls / 400 | Correct / 399 | Net gain retained |
-|---|---:|---:|---:|
-| No graph | 0 | 217 | 0% |
-| Always expand | 400 | 242 | 100% |
-| Conditional, offline batch budget | 184 | 238 | 84% |
-| Conditional, threshold from other histories | 185 | 236 | 76% |
+[Five-policy comparison 中文](experiments/memory_agent_bench/docs/results_comparison.md) · [Download results](experiments/memory_agent_bench/results/versions.csv) · [Why gate retrieval?](experiments/memory_agent_bench/docs/conditional_expansion.md) · [400 decisions](experiments/memory_agent_bench/results/actions.csv) · [v2.1 release snapshot](https://github.com/RichardWang11/SA-Mem-Research/tree/MAB-v2.1)
 
-The batch policy requires all question scores in advance. The threshold policy makes individual decisions after calibration on the other histories. The reduction in graph calls does not establish an end-to-end latency improvement. [Gate design and evaluation 中文](experiments/memory_agent_bench/docs/conditional_expansion.md) · [400 decisions](experiments/memory_agent_bench/results/actions.csv) · [v2.0 snapshot](https://github.com/RichardWang11/SA-Mem-Research/tree/MAB-v2.0)
+| Retrieval policy | Graph calls / 400 | Correct / 399 | Acc | Recall@5 | Complete@5 | Net gain retained |
+|---|---:|---:|---:|---:|---:|---:|
+| No graph | 0 | 217 | 54.39% | 69.58% | 54.91% | 0% |
+| v1.0 rule-based | 400 | 229 | 57.39% | 73.64% | 61.82% | 48% |
+| v2.0 always expand | 400 | 242 | **60.65%** | **78.55%** | **66.91%** | 100% |
+| v2.1 offline batch budget | 184 | 238 | 59.65% | 76.03% | 64.36% | 84% |
+| v2.1 cross-history threshold | 185 | 236 | 59.15% | 76.33% | 64.73% | 76% |
+
+**For individual queries, use the threshold row.** It uses scores from the other histories to calibrate the gate. The batch policy needs all question scores up front. On the 399 paired answers, always expanding gained 25 correct answers over flat retrieval. The threshold policy retained 19 of those 25 net gains. Calls count attempts even when no edge is available. Fewer calls alone do not establish an end-to-end speedup.
+
+Evidence columns use the same 275 audited questions across all policies, including a fresh evaluation of the archived v1.0 block IDs. The [comparison report](experiments/memory_agent_bench/docs/results_comparison.md) also covers Top-40, per-task coverage and reranking work. The [routing study](experiments/memory_agent_bench/docs/conditional_expansion.md) compares the local gate with a single optional tool call and independent LLM routers on common subsets.
 
 ## Entity-based retrieval
 
@@ -33,7 +38,7 @@ v2.0 uses the same block-wide sentence alignment, spaCy entity extraction and gr
 | FactCon-MH | 100 | 5 | 10 | 10 |
 | **Total correct** | **399** | **217 (54.39%)** | **229 (57.39%)** | **242 (60.65%)** |
 
-All 400 questions were retrieved. The provider filtered the v2.0 answer for MH-Doc #7, so all three accuracy columns use the same 399 questions. The official metric is substring exact match. The Reader is GPT-4o mini (2024-07-18), at temperature zero. No LLM judge is used.
+All 400 questions were retrieved. The provider filtered the v2.0 answer for MH-Doc #7, so all accuracy comparisons above use the same 399 questions. The official metric is substring exact match. The Reader is GPT-4o mini (2024-07-18), at temperature zero. No LLM judge is used.
 
 The largest gain was on FactCon-SH. The flat Top-40 already contained the latest fact in all 97 audited cases. Path reranking raised final coverage from 80 to 89. [Case studies](experiments/memory_agent_bench/docs/case_studies.md) show where paths helped and where evidence still failed to produce a correct answer.
 
@@ -42,7 +47,8 @@ Run the following at the repository root to verify the saved results offline usi
 ```bash
 python -m experiments.memory_agent_bench.evaluation.verify
 python -m experiments.memory_agent_bench.evaluation.conditional
-python -m unittest experiments.memory_agent_bench.tests.test_release
+python -m experiments.memory_agent_bench.evaluation.comparison
+python -m unittest experiments.memory_agent_bench.tests.test_release experiments.memory_agent_bench.tests.test_comparison
 ```
 
 The original SA-Mem-M1 instructions follow. For MemoryAgentBench, use the separate [experiment environment](experiments/memory_agent_bench/docs/reproduction.md).

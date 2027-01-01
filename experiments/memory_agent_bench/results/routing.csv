@@ -1,0 +1,16 @@
+cohort,method,n,calls,correct,acc,wins,losses,net
+tool,flat,398,0,217,54.52%,0,0,0
+tool,entity,398,398,242,60.80%,30,5,25
+tool,tool_action,398,2,217,54.52%,0,0,0
+tool,agent,398,2,224,56.28%,10,3,7
+tool,budget,398,184,238,59.80%,22,1,21
+tool,held_out,398,185,236,59.30%,21,2,19
+common,flat,390,0,212,54.36%,0,0,0
+common,entity,390,390,237,60.77%,30,5,25
+common,tool_action,390,2,212,54.36%,0,0,0
+common,agent,390,2,219,56.15%,10,3,7
+common,question_only,390,39,213,54.62%,2,1,1
+common,with_passages,390,66,216,55.38%,4,0,4
+common,with_counts,390,49,218,55.90%,6,0,6
+common,budget,390,178,233,59.74%,22,1,21
+common,held_out,390,179,231,59.23%,21,2,19
