@@ -1,5 +1,18 @@
 # SA-Mem · MemoryAgentBench
 
+**MAB v2.1 · Conditional HTM Expansion** adds an optional entity-bridge gate to the v2.0 retriever. The gate evaluates the initial five blocks before deciding whether to traverse the graph once. It uses no extra LLM calls.
+
+| Retrieval policy | Graph calls / 400 | Correct / 399 | Net gain retained |
+|---|---:|---:|---:|
+| No graph | 0 | 217 | 0% |
+| Always expand | 400 | 242 | 100% |
+| Conditional, offline batch budget | 184 | 238 | 84% |
+| Conditional, threshold from other histories | 185 | 236 | 76% |
+
+The batch policy requires all question scores in advance. The threshold policy makes individual decisions after calibration on the other histories. The reduction in graph calls does not establish an end-to-end latency improvement. [Gate design and evaluation 中文](experiments/memory_agent_bench/docs/conditional_expansion.md) · [400 decisions](experiments/memory_agent_bench/results/actions.csv) · [v2.0 snapshot](https://github.com/RichardWang11/SA-Mem-Research/tree/MAB-v2.0)
+
+## Entity-based retrieval
+
 **MAB v2.0 · Entity-based HTM** uses entities shared across memory blocks and directed links to event subjects. It expands once, reranks event pairs and gives the Reader five original blocks. Graph construction runs locally on existing M1 memories.
 
 [Method and results 中文](experiments/memory_agent_bench/README.md) · [Pipeline](experiments/memory_agent_bench/docs/methodology.md) · [Per-question answers](experiments/memory_agent_bench/results/answers.csv) · [Reproduction](experiments/memory_agent_bench/docs/reproduction.md) · [Changelog](CHANGELOG.md)
@@ -28,6 +41,7 @@ Run the following at the repository root to verify the saved results offline usi
 
 ```bash
 python -m experiments.memory_agent_bench.evaluation.verify
+python -m experiments.memory_agent_bench.evaluation.conditional
 python -m unittest experiments.memory_agent_bench.tests.test_release
 ```
 

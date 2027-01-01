@@ -1,0 +1,401 @@
+task,id,score,rank,anchor,bridge,role,flat_correct,entity_correct,positive,positive_correct,budget,budget_correct,held_out,held_out_correct
+SH-Doc,ruler_qa1_197K_no0,0.5181185007095337,206,ruler_qa1_197K_410_e1,duchy,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no1,0.5961521863937378,155,ruler_qa1_197K_264_e1,england,subject,True,True,expand,True,expand,True,direct,True
+SH-Doc,ruler_qa1_197K_no2,0.5782884927338118,165,ruler_qa1_197K_230_e0,denmark,nominal,True,True,expand,True,expand,True,direct,True
+SH-Doc,ruler_qa1_197K_no3,0.4056416071096252,246,ruler_qa1_197K_230_e0,denmark,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no4,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no5,0.6776682138442993,94,ruler_qa1_197K_443_e2,england,subject,False,False,expand,False,expand,False,expand,False
+SH-Doc,ruler_qa1_197K_no6,0.6724382376329167,97,ruler_qa1_197K_479_e2,french,subject,False,False,expand,False,expand,False,expand,False
+SH-Doc,ruler_qa1_197K_no7,0.5832607422625526,163,ruler_qa1_197K_230_e0,denmark,nominal,True,True,expand,True,expand,True,direct,True
+SH-Doc,ruler_qa1_197K_no8,0.5704405903816223,173,ruler_qa1_197K_180_e4,england,subject,False,False,expand,False,expand,False,direct,False
+SH-Doc,ruler_qa1_197K_no9,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no10,0.6706347150515136,98,ruler_qa1_197K_479_e2,french,subject,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no11,0.5695061274608814,174,ruler_qa1_197K_410_e2,french,subject,True,True,expand,True,expand,True,direct,True
+SH-Doc,ruler_qa1_197K_no12,0.3445538112638998,254,ruler_qa1_197K_410_e1,duchy of normandy,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no13,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no14,0.5426524877548218,192,ruler_qa1_197K_264_e1,england,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no15,0.5777338799967189,166,ruler_qa1_197K_230_e1,normandy,subject,False,False,expand,False,expand,False,direct,False
+SH-Doc,ruler_qa1_197K_no16,0.41974693536758423,244,ruler_qa1_197K_264_e1,england,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no17,0.4732432961463928,224,ruler_qa1_197K_216_e0,southern italy,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no18,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no19,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no20,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no21,0.5578271150588989,185,ruler_qa1_197K_479_e5,england,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no22,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no23,0.48141338249703297,218,ruler_qa1_197K_230_e0,denmark,nominal,False,True,expand,True,direct,False,direct,False
+SH-Doc,ruler_qa1_197K_no24,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no25,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no26,0.48015384686220725,219,ruler_qa1_197K_230_e1,normandy,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no27,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no28,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no29,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no30,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no31,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no32,0.0,,,,,False,False,direct,False,direct,False,direct,False
+SH-Doc,ruler_qa1_197K_no33,0.0,,,,,False,False,direct,False,direct,False,direct,False
+SH-Doc,ruler_qa1_197K_no34,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no35,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no36,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no37,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no38,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no39,0.2384687537258254,257,ruler_qa1_197K_260_e4,french,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no40,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no41,0.5746984481811523,169,ruler_qa1_197K_443_e2,england,subject,True,True,expand,True,expand,True,direct,True
+SH-Doc,ruler_qa1_197K_no42,0.6431941986083984,127,ruler_qa1_197K_443_e2,england,subject,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no43,0.7018985748291016,81,ruler_qa1_197K_479_e5,england,subject,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no44,0.5066543750008039,211,ruler_qa1_197K_230_e1,normandy,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no45,0.0,,,,,True,False,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no46,0.7333019323965511,59,ruler_qa1_197K_239_e0,ireland,nominal,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no47,0.6267164152996532,140,ruler_qa1_197K_239_e0,ireland,nominal,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no48,0.8813143372535706,10,ruler_qa1_197K_239_e2,irish,nominal,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no49,0.44662413001060486,234,ruler_qa1_197K_31_e1,scotland,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no50,0.42778319120407104,241,ruler_qa1_197K_31_e1,scotland,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no51,0.4675426185131073,225,ruler_qa1_197K_443_e2,england,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no52,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no53,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no54,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no55,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no56,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no57,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no58,0.6315948963165283,135,ruler_qa1_197K_479_e0,europe,subject,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no59,0.5400320887565613,194,ruler_qa1_197K_114_e3,state,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no60,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no61,0.12941039224553214,260,ruler_qa1_197K_77_e9,poland,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no62,0.4752470140090125,222,ruler_qa1_197K_386_e1,asia,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no63,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no64,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no65,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no66,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no67,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no68,0.5004449486732483,212,ruler_qa1_197K_229_e3,port,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no69,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no70,0.22936752438545227,258,ruler_qa1_197K_115_e0,gravity,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no71,0.5419263243675232,193,ruler_qa1_197K_229_e3,port,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no72,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no73,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no74,0.0,,,,,False,False,direct,False,direct,False,direct,False
+SH-Doc,ruler_qa1_197K_no75,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no76,0.4177096870581031,245,ruler_qa1_197K_390_e0,normandy,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no77,0.4008775055408478,249,ruler_qa1_197K_264_e1,england,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no78,0.7128150463104248,75,ruler_qa1_197K_180_e4,england,subject,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no79,0.5949715375900269,156,ruler_qa1_197K_180_e4,england,subject,True,True,expand,True,expand,True,direct,True
+SH-Doc,ruler_qa1_197K_no80,0.5439951419830322,190,ruler_qa1_197K_479_e0,europe,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no81,0.5360337495803833,198,ruler_qa1_197K_479_e0,europe,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no82,0.6450081033272543,121,ruler_qa1_197K_459_e3,islamic,nominal,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no83,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no84,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no85,0.4623570740222931,227,ruler_qa1_197K_317_e5,new france,subject,False,False,expand,False,direct,False,direct,False
+SH-Doc,ruler_qa1_197K_no86,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no87,0.5299783850048202,202,ruler_qa1_197K_124_e3,britain,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no88,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no89,0.6046200631036491,150,ruler_qa1_197K_124_e3,britain,subject,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no90,0.42237764596939087,242,ruler_qa1_197K_410_e1,duchy,subject,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no91,0.4738417198592565,223,ruler_qa1_197K_185_e1,education,nominal,True,True,expand,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no92,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no93,0.8278019428253174,19,ruler_qa1_197K_357_e8,southern italy,nominal,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no94,0.5728111267089844,171,ruler_qa1_197K_357_e8,southern italy,nominal,True,True,expand,True,expand,True,direct,True
+SH-Doc,ruler_qa1_197K_no95,0.6617850661277771,108,ruler_qa1_197K_357_e8,southern italy,nominal,True,True,expand,True,expand,True,expand,True
+SH-Doc,ruler_qa1_197K_no96,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no97,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no98,0.0,,,,,True,True,direct,True,direct,True,direct,True
+SH-Doc,ruler_qa1_197K_no99,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no0,0.35617363253232165,253,ruler_qa2_421K_546_e0,american,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no1,0.7570620179176331,51,ruler_qa2_421K_100_e0,shirley temple,subject,False,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no2,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no3,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no4,0.5577948759674353,186,ruler_qa2_421K_697_e4,american,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no5,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no6,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no7,0.0,,,,,False,,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no8,0.4024953544139862,248,ruler_qa2_421K_388_e0,lady gaga,subject,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no9,0.18587318062782288,259,ruler_qa2_421K_981_e3,chicago,subject,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no10,0.0,,,,,False,True,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no11,0.4363442659378052,238,ruler_qa2_421K_206_e9,time,subject,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no12,0.4031824825940531,247,ruler_qa2_421K_166_e2,american,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no13,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no14,0.5433265288055639,191,ruler_qa2_421K_402_e2,matt busby,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no15,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no16,0.564741150476366,178,ruler_qa2_421K_880_e0,university,nominal,False,True,expand,True,expand,True,direct,False
+MH-Doc,ruler_qa2_421K_no17,0.5922940969467163,158,ruler_qa2_421K_70_e4,french,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no18,0.9142849445343018,4,ruler_qa2_421K_998_e6,nixon,nominal,False,False,expand,False,expand,False,expand,False
+MH-Doc,ruler_qa2_421K_no19,0.6440675258636475,125,ruler_qa2_421K_867_e3,irish,nominal,False,False,expand,False,expand,False,expand,False
+MH-Doc,ruler_qa2_421K_no20,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no21,0.0,,,,,False,True,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no22,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no23,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no24,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no25,0.6391317844390869,131,ruler_qa2_421K_76_e6,ep,subject,False,False,expand,False,expand,False,expand,False
+MH-Doc,ruler_qa2_421K_no26,0.0,,,,,False,True,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no27,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no28,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no29,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no30,0.45176002778137614,233,ruler_qa2_421K_474_e0,american,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no31,0.5742686986923218,170,ruler_qa2_421K_63_e3,japanese,nominal,False,False,expand,False,expand,False,direct,False
+MH-Doc,ruler_qa2_421K_no32,0.644116997718811,124,ruler_qa2_421K_348_e0,paris,nominal,False,False,expand,False,expand,False,expand,False
+MH-Doc,ruler_qa2_421K_no33,0.5383838415145874,195,ruler_qa2_421K_991_e0,australian,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no34,0.5175036787986755,207,ruler_qa2_421K_561_e4,boston,subject,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no35,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no36,0.42988227412276897,240,ruler_qa2_421K_264_e0,university,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no37,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no38,0.43977233389242165,237,ruler_qa2_421K_592_e3,university,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no39,0.9157770872116089,3,ruler_qa2_421K_308_e2,columbia university,subject,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no40,0.7520869970321655,55,ruler_qa2_421K_473_e3,scotland,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no41,0.7793727517127991,40,ruler_qa2_421K_102_e3,tata consultancy services,subject,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no42,0.4633296728134155,226,ruler_qa2_421K_123_e0,adventures,subject,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no43,0.5773754715919495,167,ruler_qa2_421K_714_e8,italians,subject,True,True,expand,True,expand,True,direct,True
+MH-Doc,ruler_qa2_421K_no44,0.44357952813557316,236,ruler_qa2_421K_858_e0,american,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no45,0.6654976606369019,103,ruler_qa2_421K_211_e4,parish,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no46,0.4798067510128021,220,ruler_qa2_421K_896_e1,beatles,subject,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no47,0.5095683336257935,209,ruler_qa2_421K_381_e3,death,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no48,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no49,0.4767116904258728,221,ruler_qa2_421K_922_e0,allied,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no50,0.5379240445331871,197,ruler_qa2_421K_902_e7,university,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no51,0.8031282424926758,30,ruler_qa2_421K_215_e3,french,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no52,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no53,0.5140920877456665,208,ruler_qa2_421K_90_e6,gianni schicchi,subject,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no54,0.7855134010314941,35,ruler_qa2_421K_379_e0,polydor records,subject,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no55,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no56,0.6363893747329712,133,ruler_qa2_421K_705_e0,new zealand,subject,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no57,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no58,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no59,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no60,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no61,0.6630427837371826,105,ruler_qa2_421K_640_e5,alien,subject,False,False,expand,False,expand,False,expand,False
+MH-Doc,ruler_qa2_421K_no62,0.4604398130085115,229,ruler_qa2_421K_710_e2,american,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no63,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no64,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no65,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no66,0.7985871434211731,32,ruler_qa2_421K_619_e2,ibf,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no67,0.45770150423049927,230,ruler_qa2_421K_68_e0,madonna,subject,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no68,0.4605097763277451,228,ruler_qa2_421K_580_e3,american,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no69,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no70,0.45504480817163157,231,ruler_qa2_421K_396_e2,united states,subject,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no71,0.6505143642425537,118,ruler_qa2_421K_794_e0,strasbourg,subject,False,False,expand,False,expand,False,expand,False
+MH-Doc,ruler_qa2_421K_no72,0.6604852676391602,111,ruler_qa2_421K_819_e6,orange,subject,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no73,0.48530229315381584,217,ruler_qa2_421K_910_e0,american,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no74,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no75,0.6533924341201782,116,ruler_qa2_421K_65_e0,supertubos,subject,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no76,0.0,,,,,False,True,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no77,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no78,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no79,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no80,0.7690956592559814,46,ruler_qa2_421K_759_e1,town,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no81,0.5381420587527701,196,ruler_qa2_421K_900_e10,american,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no82,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no83,0.3757665455341339,251,ruler_qa2_421K_622_e2,new york,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no84,0.0,,,,,True,False,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no85,0.430393248796463,239,ruler_qa2_421K_423_e4,donald trump s,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no86,0.6597884297370911,113,ruler_qa2_421K_830_e0,books,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no87,0.6437302827835083,126,ruler_qa2_421K_603_e4,spain,nominal,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no88,0.5964180222242292,154,ruler_qa2_421K_854_e3,best,nominal,False,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no89,0.2704123854637146,256,ruler_qa2_421K_792_e3,british,subject,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no90,0.6787562370300293,93,ruler_qa2_421K_828_e8,chief,subject,True,True,expand,True,expand,True,expand,True
+MH-Doc,ruler_qa2_421K_no91,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no92,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no93,0.507004976272583,210,ruler_qa2_421K_753_e5,spanish,nominal,True,True,expand,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no94,0.0,,,,,False,False,direct,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no95,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no96,0.7680037021636963,49,ruler_qa2_421K_717_e2,british,subject,False,False,expand,False,expand,False,expand,False
+MH-Doc,ruler_qa2_421K_no97,0.4536726224147909,232,ruler_qa2_421K_900_e0,american,nominal,False,False,expand,False,direct,False,direct,False
+MH-Doc,ruler_qa2_421K_no98,0.0,,,,,True,True,direct,True,direct,True,direct,True
+MH-Doc,ruler_qa2_421K_no99,0.4918361306190491,215,ruler_qa2_421K_807_e6,beijing,nominal,True,True,expand,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no0,0.7623038535589414,50,0232.031,florida,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no1,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no2,0.7033914942171815,79,0077.013,israel,subject,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no3,0.781935162202115,38,0084.025,apple inc,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no4,0.8904541730880737,9,0194.033,english,subject,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no5,0.8396743146271559,17,0055.025,catholic church,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no6,0.8981481790542603,7,0493.011,english,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no7,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-SH,factconsolidation_sh_262k_no8,0.8743853569030762,11,0246.026,kūkai,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no9,0.6685587688844539,99,0356.031,world wide web consortium,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no10,0.5622937094139314,181,0401.004,united states,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no11,0.6470275063829513,120,0255.009,united kingdom,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no12,0.621502979921554,146,0052.015,united states,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no13,0.662616078263758,106,0423.008,marc benioff,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no14,0.6660518511290271,102,0268.015,matt groening,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no15,0.8114874275306155,26,0322.010,catholic church,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no16,0.6441197080938638,123,0246.017,graham linehan,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no17,0.8941206932067871,8,0099.005,english,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no18,0.7170845667316342,70,0144.016,raytheon,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no19,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no20,0.5628587906298395,179,0122.006,city,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no21,0.6054274083465974,149,0089.033,yale university,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no22,0.5843613740468581,162,0155.002,united kingdom,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no23,0.6223617659060415,144,0274.005,united kingdom,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no24,0.49683229976057663,213,0152.007,brisbane roar fc,nominal,True,True,expand,True,direct,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no25,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no26,0.5672745752947392,176,0494.003,united states,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no27,0.6988646407063277,82,0174.011,edi rama,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no28,0.6646836843166862,104,0491.003,singapore,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no29,0.8992689847946167,6,0016.020,baseball,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no30,0.8654886484146118,12,0202.028,madonna,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no31,0.7216589969370742,67,0440.006,eric garcetti,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no32,0.5899736477975682,159,0405.022,berlin,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no33,0.7057334780693054,77,0294.033,pál teleki,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no34,0.7778031313832472,42,0483.001,midfielder,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no35,0.7260684760799845,63,0009.013,american broadcasting company,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no36,0.6009386945860088,153,0379.032,ford motor company,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no37,0.8411538499533421,16,0336.011,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no38,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-SH,factconsolidation_sh_262k_no39,0.8272196054458618,20,0246.035,salome,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no40,0.8215941190719604,23,0074.007,christopher nolan,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no41,0.8052702932605483,29,0116.002,france,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no42,0.7725630402565002,45,0259.016,ecuador,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no43,0.0,,,,,False,True,direct,False,direct,False,direct,False
+FactCon-SH,factconsolidation_sh_262k_no44,0.6933334034037039,85,0524.007,helsinki,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no45,0.854229211807251,14,0230.032,english,subject,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no46,0.8267671398522789,21,0399.002,catholic church,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no47,0.7898449285757458,33,0398.020,basketball,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no48,0.6895406625272195,88,0222.016,france,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no49,0.6284885406494141,136,0297.000,spanish,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no50,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no51,0.8425974891565412,15,0085.004,catholic church,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no52,0.7549280221313646,52,0164.011,berkeley,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no53,0.6506365470064934,117,0443.022,french,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no54,0.9295966029167175,2,0232.024,spanish,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no55,0.6853874227730566,90,0254.032,denmark,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no56,0.5712270941845504,172,0208.001,england,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no57,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no58,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no59,0.9387880563735962,1,0193.023,english,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no60,0.6228574369765438,143,0281.019,bridget jones s,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no61,0.8238443732261658,22,0070.021,belgrade,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no62,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no63,0.9058099389076233,5,0181.028,english,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no64,0.7688933637104524,48,0071.022,italy,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no65,0.7287836520279507,60,0098.012,stephen mcneil,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no66,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no67,0.7281820774078369,62,0320.011,netscape communications corporation,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no68,0.7256680159312304,64,0044.026,central intelligence agency,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no69,0.5614959516475817,182,0357.010,united states,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no70,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-SH,factconsolidation_sh_262k_no71,0.0,,,,,False,True,direct,False,direct,False,direct,False
+FactCon-SH,factconsolidation_sh_262k_no72,0.7235011109708678,66,0032.012,american broadcasting company,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no73,0.6925891288418606,86,0147.016,city,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no74,0.6277889802106745,139,0490.004,united kingdom,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no75,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no76,0.6218799970171847,145,0450.018,united kingdom,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no77,0.7188836486866957,68,0490.006,muay thai,subject,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no78,0.7147733570265054,72,0101.019,seattle,nominal,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no79,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no80,0.810946705725267,27,0515.006,london,subject,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no81,0.5765386082984356,168,0215.006,united states,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no82,0.8377929925918579,18,0393.013,spanish,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no83,0.8141225847186935,25,0310.021,basketball,nominal,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no84,0.7400819795141478,57,0365.011,krysten ritter,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no85,0.7851005427725704,36,0116.010,london,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no86,0.7750016450881958,43,0466.002,de re militari,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no87,0.7888000703784328,34,0299.022,chile,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no88,0.7030995348613767,80,0239.023,peter dutton,subject,False,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no89,0.49606361598139187,214,0509.024,l ron hubbard,subject,True,True,expand,True,direct,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no90,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-SH,factconsolidation_sh_262k_no91,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-SH,factconsolidation_sh_262k_no92,0.7996322689687138,31,0032.008,mcdonald,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no93,0.857871413230896,13,0100.002,robert hooke,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no94,0.6683340836479275,100,0289.017,bruce bochy,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no95,0.6341048245218892,134,0516.012,united kingdom,subject,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no96,0.6245337912222685,142,0152.021,wrinkle,subject,True,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no97,0.8171683999164228,24,0073.027,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-SH,factconsolidation_sh_262k_no98,0.6618497463825551,107,0141.006,basketball,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-SH,factconsolidation_sh_262k_no99,0.7690840320387553,47,0345.002,esperanto,subject,True,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no0,0.5593466758728027,184,0315.019,cornerback,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no1,0.6447344537334391,122,0034.015,austria hungary,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no2,0.5198437869904026,205,0264.003,philip roth,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no3,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no4,0.565759907866518,177,0326.022,ramayana,subject,False,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no5,0.3644863836464129,252,0010.022,les moonves,subject,False,False,expand,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no6,0.0,,,,,True,True,direct,True,direct,True,direct,True
+FactCon-MH,factconsolidation_mh_262k_no7,0.32440520786616006,255,0341.015,toyota,subject,False,False,expand,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no8,0.4438842851136112,235,0433.001,terrance dicks,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no9,0.5227559283494386,203,0032.018,city,nominal,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no10,0.5318884428651702,200,0300.029,lenovo,nominal,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no11,0.7133005025149373,74,0307.021,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no12,0.6045767133329621,151,0440.034,wttw,nominal,False,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no13,0.694563150494452,84,0330.001,john lennon,subject,False,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no14,0.8065428733825684,28,0378.017,paraguay,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no15,0.6753969192504883,95,0443.000,california state university,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no16,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no17,0.6369885263849628,132,0003.013,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no18,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no19,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no20,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no21,0.7083455650066196,76,0249.021,finland,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no22,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no23,0.6593768905718229,114,0143.033,carl sagan,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no24,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no25,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no26,0.0,,,,,True,False,direct,True,direct,True,direct,True
+FactCon-MH,factconsolidation_mh_262k_no27,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no28,0.6538487815871552,115,0433.029,japan,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no29,0.6429362297058105,128,0171.023,sheridan le fanu,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no30,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no31,0.6252142268888735,141,0105.025,x prize foundation,nominal,False,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no32,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no33,0.647991615971384,119,0517.017,catholic university,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no34,0.6817944170447138,92,0067.005,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no35,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no36,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no37,0.7522250493726805,54,0379.010,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no38,0.7420482635498047,56,0351.026,sweden,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no39,0.6601491609282557,112,0169.004,fernando de rojas,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no40,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no41,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no42,0.41980330255061316,243,0341.008,linebacker,subject,False,False,expand,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no43,0.5597495076932396,183,0030.001,altaf hussain,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no44,0.6672841118732185,101,0183.026,india,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no45,0.7835779190063477,37,0140.018,james joyce,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no46,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no47,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no48,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no49,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no50,0.6862328109339193,89,0217.025,peugeot,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no51,0.7735802531242371,44,0356.015,julius malema,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no52,0.6061515808105469,148,0331.010,electronic arts,subject,False,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no53,0.5499260425567627,187,0523.012,music,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no54,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no55,0.6608240047296614,110,0066.018,american broadcasting company,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no56,0.6732289234140966,96,0367.002,central intelligence agency,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no57,0.7146157746372628,73,0298.005,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no58,0.5852889781824367,161,0087.024,thomas paine,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no59,0.7148412466049194,71,0039.009,lisa madigan,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no60,0.7787885515393957,41,0044.018,catholic church,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no61,0.6408738972863486,129,0256.031,walter scott,subject,False,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no62,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no63,0.5818060113025596,164,0365.021,british broadcasting corporation,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no64,0.5337909194873114,199,0408.029,united kingdom,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no65,0.6042732664912276,152,0026.024,heretics,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no66,0.5487931859679043,188,0281.033,los angeles,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no67,0.7178283929824829,69,0480.004,sweden,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no68,0.6283571275584937,137,0441.000,boeing,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no69,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no70,0.548396495217122,189,0195.020,charles darwin,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no71,0.5693410423939338,175,0084.010,harvard university,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no72,0.4861137076029067,216,0384.021,american broadcasting company,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no73,0.6403784565578551,130,0247.003,france,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no74,0.6920282585479818,87,0009.002,japan,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no75,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no76,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no77,0.530617948175356,201,0250.019,gene roddenberry,subject,False,False,expand,False,direct,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no78,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no79,0.6080968663685663,147,0461.021,academy of fine arts vienna,nominal,True,True,expand,True,expand,True,expand,True
+FactCon-MH,factconsolidation_mh_262k_no80,0.5894409580928711,160,0101.007,godfather,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no81,0.6832222025687799,91,0529.017,italy,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no82,0.7050761015862035,78,0474.021,christian science,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no83,0.5938382052143474,157,0245.033,india,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no84,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no85,0.7284134595828428,61,0325.005,aristotle,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no86,0.0,,,,,False,True,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no87,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no88,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no89,0.6280841530521605,138,0401.016,british broadcasting corporation,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no90,0.7796338866779202,39,0192.019,islam,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no91,0.6611893531598039,109,0238.001,basketball,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no92,0.7235995614942375,65,0062.008,basketball,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no93,0.56285757111606,180,0239.025,defender,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no94,0.5226199218765069,204,0029.032,united states,nominal,True,False,expand,False,direct,True,expand,False
+FactCon-MH,factconsolidation_mh_262k_no95,0.37953466976564154,250,0142.023,shigeru miyamoto,subject,False,False,expand,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no96,0.0,,,,,False,False,direct,False,direct,False,direct,False
+FactCon-MH,factconsolidation_mh_262k_no97,0.694630488864014,83,0256.007,midfielder,subject,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no98,0.7344999313354492,58,0516.011,church of scotland,nominal,False,False,expand,False,expand,False,expand,False
+FactCon-MH,factconsolidation_mh_262k_no99,0.7525339575152536,53,0319.009,catholic church,subject,False,False,expand,False,expand,False,expand,False

@@ -86,3 +86,28 @@ python -m "$m.evaluation.replay" "$d" --rerank 1
 ```
 
 发布前使用既有 M1 回执、同一批文本的缓存向量和新解析的实体重建三张图，核对全部路径与请求。独立重算了每项首题的完整重排，另对两项 Doc 的全部 1,506 条候选路径完成来源范围对照。
+
+## 6　v2.1 选择性图扩展
+
+第一组命令只依赖标准库。读取冻结的桥接候选和两条检索分支，复算各预算下的动作、留出阈值、答对数、证据和随机对照。字段定义及比较口径见[门控说明](conditional_expansion.md)。
+
+```bash
+python -m experiments.memory_agent_bench.evaluation.conditional
+python -m unittest experiments.memory_agent_bench.tests.test_conditional
+```
+
+第二组命令沿用第 2 至 4 节的环境和本地索引。额外建立主语短语索引。新运行先完成基础检索，只在门控得分严格高于指定阈值时访问图邻居。此例用 0.5 展示接口，默认 0。均不等于整批 184 次预算。命令默认不生成模型回答，追加 `--live` 会发起计费请求。
+
+```bash
+"$nlp" -m "$m.graph.nominal"
+python -m "$m.run" "$d" --mode conditional --nlp-python "$nlp" --threshold 0.5 --limit 2
+```
+
+第三组命令要求与发布实验相同的 M1 和向量。固定无图选块，从每条问题及主语索引重算门控分数，逐字节比较候选和分数文件。模型环境不同时，浮点误差可能引起差异。
+
+```bash
+python -m "$m.evaluation.score_gate" "$d" "$nlp"
+cmp out/memory_agent_bench/scores.jsonl "$folder/results/bridge_scores.jsonl"
+```
+
+门控复用了双分支已经固定的回答，不重新采样。温度为零也不保证未来重新运行 API 得到相同输出。选择率和答对率以冻结结果为准。

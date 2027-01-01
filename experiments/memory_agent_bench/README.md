@@ -1,4 +1,19 @@
-# MemoryAgentBench · 实体图扩展 v2.0
+# MemoryAgentBench · 选择性图扩展 v2.1
+
+v2.1 先取无图检索的五块记忆，根据问题与记忆间的桥接实体判断是否启用一次 v2.0 图扩展。原图、重排与回答模板不变。只展示当前采用的实体桥接门控。
+
+|策略|扩图 / 400|答对 / 399|Acc|净收益保留|
+|---|---:|---:|---:|---:|
+|无图|0|217|54.39%|0%|
+|全量扩图|400|242|60.65%|100%|
+|固定预算，整批排序|184|238|59.65%|84%|
+|跨历史校准，逐题判断|185|236|59.15%|76%|
+
+固定预算依赖整批分数。逐题策略只用其他历史校准阈值。扩图次数、选择准确率和端到端延迟是不同的指标。
+
+[门控流程、证据与案例](docs/conditional_expansion.md) · [400 题选择](results/actions.csv) · [候选及分数](results/bridge_scores.jsonl) · [版本记录](../../CHANGELOG.md)
+
+## 实体图扩展 v2.0
 
 在相同的五块记忆预算下，全量扩图答对 242/399 题，无图检索答对 217/399 题。30 题转对、5 题转错，净增 **25 题，即 6.27 个百分点**。最明显的变化来自单跳事实更新。多跳任务的证据覆盖提升，回答仍有较大改进空间。
 
@@ -45,5 +60,6 @@ FactCon-MH 的完整覆盖从 4.69% 提高到 31.25%，但 20 道完整题中只
 
 ```bash
 python -m experiments.memory_agent_bench.evaluation.verify
-python -m unittest experiments.memory_agent_bench.tests.test_release
+python -m experiments.memory_agent_bench.evaluation.conditional
+python -m unittest experiments.memory_agent_bench.tests.test_release experiments.memory_agent_bench.tests.test_conditional
 ```

@@ -1,5 +1,10 @@
 # MemoryAgentBench release history
 
+## MAB v2.1 · Conditional HTM Expansion
+
+- Added [Entity Bridge Gating](experiments/memory_agent_bench/docs/conditional_expansion.md) and an optional fixed-threshold execution mode. The v2.0 graph, ranking and Reader remain unchanged.
+- Published 400 gate decisions, all 552 scored candidates, paired answer comparisons, and separate offline-budget and held-out-history analyses. The two FactCon tasks share one calibration group.
+
 ## MAB v2.0 · Entity-based HTM
 
 - Replaced the FactCon relation templates and document title index with shared entities, subject links and block-wide source enrichment.

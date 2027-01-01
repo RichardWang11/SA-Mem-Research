@@ -1,0 +1,644 @@
+{
+  "thresholds": {
+    "factconsolidation_mh_262k": 0.430137761459616,
+    "ruler_qa1_197K": 0.6026059805386181,
+    "ruler_qa2_421K": 0.5838110581547054
+  },
+  "policies": {
+    "flat": {
+      "overall": {
+        "n": 399,
+        "correct": 217,
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_p": 1,
+        "top40": {
+          "n": 275,
+          "recall": 0.8781818181818182,
+          "complete": 213
+        },
+        "top5": {
+          "n": 275,
+          "recall": 0.6957575757575758,
+          "complete": 151
+        },
+        "calls": 0,
+        "avoided": 5,
+        "opportunities": 35,
+        "correct_actions": 5,
+        "retained": 0.0,
+        "extra_blocks": 0,
+        "path_pairs": 0,
+        "all_calls": 0
+      },
+      "tasks": {
+        "SH-Doc": {
+          "n": 100,
+          "correct": 90,
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "top5": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "calls": 0,
+          "avoided": 1,
+          "opportunities": 2,
+          "correct_actions": 1,
+          "retained": null,
+          "extra_blocks": 0,
+          "path_pairs": 0
+        },
+        "MH-Doc": {
+          "n": 99,
+          "correct": 54,
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 99,
+            "recall": 0.9545454545454546,
+            "complete": 90
+          },
+          "top5": {
+            "n": 99,
+            "recall": 0.7424242424242424,
+            "complete": 53
+          },
+          "calls": 0,
+          "avoided": 1,
+          "opportunities": 8,
+          "correct_actions": 1,
+          "retained": 0.0,
+          "extra_blocks": 0,
+          "path_pairs": 0
+        },
+        "FactCon-SH": {
+          "n": 100,
+          "correct": 68,
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 97,
+            "recall": 1,
+            "complete": 97
+          },
+          "top5": {
+            "n": 97,
+            "recall": 0.8247422680412371,
+            "complete": 80
+          },
+          "calls": 0,
+          "avoided": 1,
+          "opportunities": 16,
+          "correct_actions": 1,
+          "retained": 0.0,
+          "extra_blocks": 0,
+          "path_pairs": 0
+        },
+        "FactCon-MH": {
+          "n": 100,
+          "correct": 5,
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 64,
+            "recall": 0.546875,
+            "complete": 11
+          },
+          "top5": {
+            "n": 64,
+            "recall": 0.3567708333333333,
+            "complete": 3
+          },
+          "calls": 0,
+          "avoided": 2,
+          "opportunities": 9,
+          "correct_actions": 2,
+          "retained": 0.0,
+          "extra_blocks": 0,
+          "path_pairs": 0
+        }
+      }
+    },
+    "entity": {
+      "overall": {
+        "n": 399,
+        "correct": 242,
+        "wins": 30,
+        "losses": 5,
+        "mcnemar_p": 2.2361520677804947e-05,
+        "top40": {
+          "n": 275,
+          "recall": 0.9181818181818182,
+          "complete": 233
+        },
+        "top5": {
+          "n": 275,
+          "recall": 0.7854545454545454,
+          "complete": 184
+        },
+        "calls": 399,
+        "avoided": 0,
+        "opportunities": 35,
+        "correct_actions": 30,
+        "retained": 1.0,
+        "extra_blocks": 2358,
+        "path_pairs": 3028,
+        "all_calls": 400
+      },
+      "tasks": {
+        "SH-Doc": {
+          "n": 100,
+          "correct": 90,
+          "wins": 1,
+          "losses": 1,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "top5": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "calls": 100,
+          "avoided": 0,
+          "opportunities": 2,
+          "correct_actions": 1,
+          "retained": null,
+          "extra_blocks": 529,
+          "path_pairs": 750
+        },
+        "MH-Doc": {
+          "n": 99,
+          "correct": 60,
+          "wins": 7,
+          "losses": 1,
+          "mcnemar_p": 0.0703125,
+          "top40": {
+            "n": 99,
+            "recall": 0.9747474747474747,
+            "complete": 94
+          },
+          "top5": {
+            "n": 99,
+            "recall": 0.7777777777777778,
+            "complete": 60
+          },
+          "calls": 99,
+          "avoided": 0,
+          "opportunities": 8,
+          "correct_actions": 7,
+          "retained": 1.0,
+          "extra_blocks": 429,
+          "path_pairs": 746
+        },
+        "FactCon-SH": {
+          "n": 100,
+          "correct": 82,
+          "wins": 15,
+          "losses": 1,
+          "mcnemar_p": 0.000518798828125,
+          "top40": {
+            "n": 97,
+            "recall": 1,
+            "complete": 97
+          },
+          "top5": {
+            "n": 97,
+            "recall": 0.9175257731958762,
+            "complete": 89
+          },
+          "calls": 100,
+          "avoided": 0,
+          "opportunities": 16,
+          "correct_actions": 15,
+          "retained": 1.0,
+          "extra_blocks": 613,
+          "path_pairs": 765
+        },
+        "FactCon-MH": {
+          "n": 100,
+          "correct": 10,
+          "wins": 7,
+          "losses": 2,
+          "mcnemar_p": 0.1796875,
+          "top40": {
+            "n": 64,
+            "recall": 0.6875,
+            "complete": 27
+          },
+          "top5": {
+            "n": 64,
+            "recall": 0.546875,
+            "complete": 20
+          },
+          "calls": 100,
+          "avoided": 0,
+          "opportunities": 9,
+          "correct_actions": 7,
+          "retained": 1.0,
+          "extra_blocks": 787,
+          "path_pairs": 767
+        }
+      }
+    },
+    "positive": {
+      "overall": {
+        "n": 399,
+        "correct": 238,
+        "wins": 23,
+        "losses": 2,
+        "mcnemar_p": 1.9431114196777344e-05,
+        "top40": {
+          "n": 275,
+          "recall": 0.9209090909090909,
+          "complete": 234
+        },
+        "top5": {
+          "n": 275,
+          "recall": 0.7678787878787878,
+          "complete": 179
+        },
+        "calls": 260,
+        "avoided": 3,
+        "opportunities": 35,
+        "correct_actions": 26,
+        "retained": 0.84,
+        "extra_blocks": 1554,
+        "path_pairs": 2011,
+        "all_calls": 260
+      },
+      "tasks": {
+        "SH-Doc": {
+          "n": 100,
+          "correct": 91,
+          "wins": 1,
+          "losses": 0,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "top5": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "calls": 51,
+          "avoided": 1,
+          "opportunities": 2,
+          "correct_actions": 2,
+          "retained": null,
+          "extra_blocks": 235,
+          "path_pairs": 390
+        },
+        "MH-Doc": {
+          "n": 99,
+          "correct": 57,
+          "wins": 3,
+          "losses": 0,
+          "mcnemar_p": 0.25,
+          "top40": {
+            "n": 99,
+            "recall": 0.9747474747474747,
+            "complete": 94
+          },
+          "top5": {
+            "n": 99,
+            "recall": 0.7727272727272727,
+            "complete": 59
+          },
+          "calls": 58,
+          "avoided": 1,
+          "opportunities": 8,
+          "correct_actions": 4,
+          "retained": 0.5,
+          "extra_blocks": 244,
+          "path_pairs": 434
+        },
+        "FactCon-SH": {
+          "n": 100,
+          "correct": 80,
+          "wins": 13,
+          "losses": 1,
+          "mcnemar_p": 0.0018310546875,
+          "top40": {
+            "n": 97,
+            "recall": 1,
+            "complete": 97
+          },
+          "top5": {
+            "n": 97,
+            "recall": 0.8865979381443299,
+            "complete": 86
+          },
+          "calls": 83,
+          "avoided": 0,
+          "opportunities": 16,
+          "correct_actions": 13,
+          "retained": 0.8571428571428571,
+          "extra_blocks": 518,
+          "path_pairs": 646
+        },
+        "FactCon-MH": {
+          "n": 100,
+          "correct": 10,
+          "wins": 6,
+          "losses": 1,
+          "mcnemar_p": 0.125,
+          "top40": {
+            "n": 64,
+            "recall": 0.69921875,
+            "complete": 28
+          },
+          "top5": {
+            "n": 64,
+            "recall": 0.5260416666666666,
+            "complete": 19
+          },
+          "calls": 68,
+          "avoided": 1,
+          "opportunities": 9,
+          "correct_actions": 7,
+          "retained": 1.0,
+          "extra_blocks": 557,
+          "path_pairs": 541
+        }
+      }
+    },
+    "budget": {
+      "overall": {
+        "n": 399,
+        "correct": 238,
+        "wins": 22,
+        "losses": 1,
+        "mcnemar_p": 5.7220458984375e-06,
+        "top40": {
+          "n": 275,
+          "recall": 0.9151515151515152,
+          "complete": 231
+        },
+        "top5": {
+          "n": 275,
+          "recall": 0.7603030303030303,
+          "complete": 177
+        },
+        "calls": 184,
+        "avoided": 4,
+        "opportunities": 35,
+        "correct_actions": 26,
+        "retained": 0.84,
+        "extra_blocks": 1112,
+        "path_pairs": 1393,
+        "all_calls": 184,
+        "random": {
+          "observed": 21,
+          "mean": 15.626363636363637,
+          "p_ge": 0.024144703297872872
+        }
+      },
+      "tasks": {
+        "SH-Doc": {
+          "n": 100,
+          "correct": 90,
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "top5": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "calls": 23,
+          "avoided": 1,
+          "opportunities": 2,
+          "correct_actions": 1,
+          "retained": null,
+          "extra_blocks": 96,
+          "path_pairs": 172
+        },
+        "MH-Doc": {
+          "n": 99,
+          "correct": 57,
+          "wins": 3,
+          "losses": 0,
+          "mcnemar_p": 0.25,
+          "top40": {
+            "n": 99,
+            "recall": 0.9696969696969697,
+            "complete": 93
+          },
+          "top5": {
+            "n": 99,
+            "recall": 0.7727272727272727,
+            "complete": 59
+          },
+          "calls": 27,
+          "avoided": 1,
+          "opportunities": 8,
+          "correct_actions": 4,
+          "retained": 0.5,
+          "extra_blocks": 107,
+          "path_pairs": 196
+        },
+        "FactCon-SH": {
+          "n": 100,
+          "correct": 80,
+          "wins": 13,
+          "losses": 1,
+          "mcnemar_p": 0.0018310546875,
+          "top40": {
+            "n": 97,
+            "recall": 1,
+            "complete": 97
+          },
+          "top5": {
+            "n": 97,
+            "recall": 0.8865979381443299,
+            "complete": 86
+          },
+          "calls": 81,
+          "avoided": 0,
+          "opportunities": 16,
+          "correct_actions": 13,
+          "retained": 0.8571428571428571,
+          "extra_blocks": 503,
+          "path_pairs": 628
+        },
+        "FactCon-MH": {
+          "n": 100,
+          "correct": 11,
+          "wins": 6,
+          "losses": 0,
+          "mcnemar_p": 0.03125,
+          "top40": {
+            "n": 64,
+            "recall": 0.6822916666666666,
+            "complete": 26
+          },
+          "top5": {
+            "n": 64,
+            "recall": 0.4934895833333333,
+            "complete": 17
+          },
+          "calls": 53,
+          "avoided": 2,
+          "opportunities": 9,
+          "correct_actions": 8,
+          "retained": 1.2,
+          "extra_blocks": 406,
+          "path_pairs": 397
+        }
+      }
+    },
+    "held_out": {
+      "overall": {
+        "n": 399,
+        "correct": 236,
+        "wins": 21,
+        "losses": 2,
+        "mcnemar_p": 6.604194641113281e-05,
+        "top40": {
+          "n": 275,
+          "recall": 0.9181818181818182,
+          "complete": 233
+        },
+        "top5": {
+          "n": 275,
+          "recall": 0.7633333333333333,
+          "complete": 178
+        },
+        "calls": 185,
+        "avoided": 3,
+        "opportunities": 35,
+        "correct_actions": 24,
+        "retained": 0.76,
+        "extra_blocks": 1188,
+        "path_pairs": 1436,
+        "all_calls": 185,
+        "random": {
+          "observed": 19,
+          "mean": 16.274545454545454,
+          "p_ge": 0.17478415597098446
+        }
+      },
+      "tasks": {
+        "SH-Doc": {
+          "n": 100,
+          "correct": 90,
+          "wins": 0,
+          "losses": 0,
+          "mcnemar_p": 1,
+          "top40": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "top5": {
+            "n": 15,
+            "recall": 1,
+            "complete": 15
+          },
+          "calls": 14,
+          "avoided": 1,
+          "opportunities": 2,
+          "correct_actions": 1,
+          "retained": null,
+          "extra_blocks": 58,
+          "path_pairs": 108
+        },
+        "MH-Doc": {
+          "n": 99,
+          "correct": 56,
+          "wins": 2,
+          "losses": 0,
+          "mcnemar_p": 0.5,
+          "top40": {
+            "n": 99,
+            "recall": 0.9696969696969697,
+            "complete": 93
+          },
+          "top5": {
+            "n": 99,
+            "recall": 0.7676767676767676,
+            "complete": 59
+          },
+          "calls": 24,
+          "avoided": 1,
+          "opportunities": 8,
+          "correct_actions": 3,
+          "retained": 0.3333333333333333,
+          "extra_blocks": 101,
+          "path_pairs": 179
+        },
+        "FactCon-SH": {
+          "n": 100,
+          "correct": 80,
+          "wins": 13,
+          "losses": 1,
+          "mcnemar_p": 0.0018310546875,
+          "top40": {
+            "n": 97,
+            "recall": 1,
+            "complete": 97
+          },
+          "top5": {
+            "n": 97,
+            "recall": 0.8865979381443299,
+            "complete": 86
+          },
+          "calls": 83,
+          "avoided": 0,
+          "opportunities": 16,
+          "correct_actions": 13,
+          "retained": 0.8571428571428571,
+          "extra_blocks": 518,
+          "path_pairs": 646
+        },
+        "FactCon-MH": {
+          "n": 100,
+          "correct": 10,
+          "wins": 6,
+          "losses": 1,
+          "mcnemar_p": 0.125,
+          "top40": {
+            "n": 64,
+            "recall": 0.6953125,
+            "complete": 28
+          },
+          "top5": {
+            "n": 64,
+            "recall": 0.5143229166666666,
+            "complete": 18
+          },
+          "calls": 64,
+          "avoided": 1,
+          "opportunities": 9,
+          "correct_actions": 7,
+          "retained": 1.0,
+          "extra_blocks": 511,
+          "path_pairs": 503
+        }
+      }
+    }
+  }
+}
