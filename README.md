@@ -1,15 +1,37 @@
 # SA-Mem · MemoryAgentBench
 
-This branch adds [MemoryAgentBench results, evidence analysis and reproduction instructions](experiments/htm_mab_01/README.md) to SA-Mem-M1. The comparison uses the same five-block budget and observation labels in both arms.
+**MAB v2.0 · Entity-based HTM** uses entities shared across memory blocks and directed links to event subjects. It expands once, reranks event pairs and gives the Reader five original blocks. Graph construction runs locally on existing M1 memories.
 
-| Accuracy | No graph | HTM + path reranking |
-|---|---:|---:|
-| MH-Doc | 54% | 59% |
-| FactCon-MH | 5% | 10% |
-| SH-Doc | 90% | 90% |
-| FactCon-SH | 68% | 70% |
+[Method and results 中文](experiments/memory_agent_bench/README.md) · [Pipeline](experiments/memory_agent_bench/docs/methodology.md) · [Per-question answers](experiments/memory_agent_bench/results/answers.csv) · [Reproduction](experiments/memory_agent_bench/docs/reproduction.md) · [Changelog](CHANGELOG.md)
 
-Run `python -m experiments.htm_mab_01.verify_results` to recompute the paired statistics and evidence coverage offline. The original SA-Mem-M1 instructions follow.
+## What changed since v1.0
+
+The [original MAB release](https://github.com/RichardWang11/SA-Mem-Research/tree/722b2680d9bc478aaa015f89aa159def83947088) used hand-written FactCon relation patterns and document title matching. These assumptions depend on the benchmark's wording and formatting. A history without usable titles could produce no edges. The old MH-Doc evidence audit covered only 14 verifiable questions.
+
+v2.0 uses the same block-wide sentence alignment, spaCy entity extraction and graph algorithm across the four tasks. Input adapters still handle document and fact numbering differently. Frequency filters and path budgets are heuristics. These histories were used during development, so generalization remains open.
+
+## Paired answer accuracy
+
+| Task | Questions scored | No graph | v1.0 rule-based | v2.0 entity-based |
+|---|---:|---:|---:|---:|
+| SH-Doc | 100 | 90 | 90 | 90 |
+| MH-Doc | 99 | 54 | 59 | 60 |
+| FactCon-SH | 100 | 68 | 70 | 82 |
+| FactCon-MH | 100 | 5 | 10 | 10 |
+| **Total correct** | **399** | **217 (54.39%)** | **229 (57.39%)** | **242 (60.65%)** |
+
+All 400 questions were retrieved. The provider filtered the v2.0 answer for MH-Doc #7, so all three accuracy columns use the same 399 questions. The official metric is substring exact match. The Reader is GPT-4o mini (2024-07-18), at temperature zero. No LLM judge is used.
+
+The largest gain was on FactCon-SH. The flat Top-40 already contained the latest fact in all 97 audited cases. Path reranking raised final coverage from 80 to 89. [Case studies](experiments/memory_agent_bench/docs/case_studies.md) show where paths helped and where evidence still failed to produce a correct answer.
+
+Run the following at the repository root to verify the saved results offline using Python 3.10+ and the standard library.
+
+```bash
+python -m experiments.memory_agent_bench.evaluation.verify
+python -m unittest experiments.memory_agent_bench.tests.test_release
+```
+
+The original SA-Mem-M1 instructions follow. For MemoryAgentBench, use the separate [experiment environment](experiments/memory_agent_bench/docs/reproduction.md).
 
 # SA-Mem-M1
 

@@ -1,0 +1,187 @@
+{
+  "SH-Doc": {
+    "flat": {
+      "n": 100,
+      "correct": 90,
+      "wins": 0,
+      "losses": 0,
+      "mcnemar_p": 1,
+      "top40": {
+        "n": 15,
+        "recall": 1,
+        "complete": 15
+      },
+      "top5": {
+        "n": 15,
+        "recall": 1,
+        "complete": 15
+      }
+    },
+    "entity": {
+      "n": 100,
+      "correct": 90,
+      "wins": 1,
+      "losses": 1,
+      "mcnemar_p": 1,
+      "top40": {
+        "n": 15,
+        "recall": 1,
+        "complete": 15
+      },
+      "top5": {
+        "n": 15,
+        "recall": 1,
+        "complete": 15
+      }
+    },
+    "legacy_correct": 90
+  },
+  "MH-Doc": {
+    "flat": {
+      "n": 99,
+      "correct": 54,
+      "wins": 0,
+      "losses": 0,
+      "mcnemar_p": 1,
+      "top40": {
+        "n": 100,
+        "recall": 0.955,
+        "complete": 91
+      },
+      "top5": {
+        "n": 100,
+        "recall": 0.745,
+        "complete": 54
+      }
+    },
+    "entity": {
+      "n": 99,
+      "correct": 60,
+      "wins": 7,
+      "losses": 1,
+      "mcnemar_p": 0.0703125,
+      "top40": {
+        "n": 100,
+        "recall": 0.975,
+        "complete": 95
+      },
+      "top5": {
+        "n": 100,
+        "recall": 0.78,
+        "complete": 61
+      }
+    },
+    "legacy_correct": 59
+  },
+  "FactCon-SH": {
+    "flat": {
+      "n": 100,
+      "correct": 68,
+      "wins": 0,
+      "losses": 0,
+      "mcnemar_p": 1,
+      "top40": {
+        "n": 97,
+        "recall": 1,
+        "complete": 97
+      },
+      "top5": {
+        "n": 97,
+        "recall": 0.8247422680412371,
+        "complete": 80
+      }
+    },
+    "entity": {
+      "n": 100,
+      "correct": 82,
+      "wins": 15,
+      "losses": 1,
+      "mcnemar_p": 0.000518798828125,
+      "top40": {
+        "n": 97,
+        "recall": 1,
+        "complete": 97
+      },
+      "top5": {
+        "n": 97,
+        "recall": 0.9175257731958762,
+        "complete": 89
+      }
+    },
+    "legacy_correct": 70
+  },
+  "FactCon-MH": {
+    "flat": {
+      "n": 100,
+      "correct": 5,
+      "wins": 0,
+      "losses": 0,
+      "mcnemar_p": 1,
+      "top40": {
+        "n": 64,
+        "recall": 0.546875,
+        "complete": 11
+      },
+      "top5": {
+        "n": 64,
+        "recall": 0.3567708333333333,
+        "complete": 3
+      }
+    },
+    "entity": {
+      "n": 100,
+      "correct": 10,
+      "wins": 7,
+      "losses": 2,
+      "mcnemar_p": 0.1796875,
+      "top40": {
+        "n": 64,
+        "recall": 0.6875,
+        "complete": 27
+      },
+      "top5": {
+        "n": 64,
+        "recall": 0.546875,
+        "complete": 20
+      }
+    },
+    "legacy_correct": 10
+  },
+  "Overall": {
+    "flat": {
+      "n": 399,
+      "correct": 217,
+      "wins": 0,
+      "losses": 0,
+      "mcnemar_p": 1,
+      "top40": {
+        "n": 276,
+        "recall": 0.8786231884057971,
+        "complete": 214
+      },
+      "top5": {
+        "n": 276,
+        "recall": 0.6968599033816425,
+        "complete": 152
+      }
+    },
+    "entity": {
+      "n": 399,
+      "correct": 242,
+      "wins": 30,
+      "losses": 5,
+      "mcnemar_p": 2.2361520677804947e-05,
+      "top40": {
+        "n": 276,
+        "recall": 0.9184782608695652,
+        "complete": 234
+      },
+      "top5": {
+        "n": 276,
+        "recall": 0.7862318840579711,
+        "complete": 185
+      }
+    },
+    "legacy_correct": 229
+  }
+}

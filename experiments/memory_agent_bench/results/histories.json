@@ -1,0 +1,46 @@
+{
+  "ruler_qa1_197K": {
+    "chunks": 50,
+    "turns": 1204,
+    "blocks": 485,
+    "content_tokens": 332260,
+    "context_sha256": "d6d85ecc896724ed1bca17db169dfb947808adcdc0362598c79194acfbd2faa8",
+    "events": 3054,
+    "edges": 11684,
+    "sha256": "34583aaf8810b00176fb29ad396cb59b6b1851ab984c0bb6feaf3a3f77988872",
+    "scope_check": {
+      "larger_pools": 2801,
+      "changed_sentence": 0,
+      "changed_additions": 0,
+      "changed_rows": 0,
+      "matched_after": 3047
+    }
+  },
+  "ruler_qa2_421K": {
+    "chunks": 106,
+    "turns": 3307,
+    "blocks": 1002,
+    "content_tokens": 718642,
+    "context_sha256": "0ee60a212be86fb26f706db99ee3d1ea3fc6c690f9042856c83ea8ed9d8ee754",
+    "events": 6591,
+    "edges": 22959,
+    "sha256": "466f8e3c87b95c5500c34bafd5c9f7b45fd5e7c53e1cc55ab93096e777ee8f78",
+    "scope_check": {
+      "larger_pools": 6261,
+      "changed_sentence": 0,
+      "changed_additions": 0,
+      "changed_rows": 0,
+      "matched_after": 6584
+    }
+  },
+  "factconsolidation_mh_262k": {
+    "chunks": 67,
+    "turns": 18332,
+    "blocks": 531,
+    "content_tokens": 731093,
+    "context_sha256": "9c8ce1ed911d25a3c9d52e5758d9a8d23fa769ded88c5e59dbc1e1a3f6eb1f10",
+    "edges": 72893,
+    "events": 17940,
+    "sha256": "15e24478050f895696232ed3b32e5ad33c2e736b286a4d37dcc3778d061fc041"
+  }
+}
